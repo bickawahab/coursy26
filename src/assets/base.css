@@ -1,6 +1,8 @@
 :root {
   --foreground-color: red;
   --background-color: green;
+  --theme-bg-color: #9022ef;
+  --theme-fg-color: #f2f2f2;
 }
 body {
   margin: 0;

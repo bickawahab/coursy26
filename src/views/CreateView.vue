@@ -21,6 +21,9 @@
     <button v-on:click="addQuestion">
       Add question
     </button>
+    <button v-on:click="getRandomCourseQuestion">
+      {{ uiLabels.randomCourseQuestion }}
+    </button>
     <input type="number" v-model="questionNumber">
     <button v-on:click="startPoll">
       Start poll
@@ -54,6 +57,11 @@ export default {
     socket.on( "uiLabels", labels => this.uiLabels = labels );
     socket.on( "pollData", data => this.pollData = data );
     socket.on( "participantsUpdate", p => this.pollData.participants = p );
+    socket.on( "randomCourseQuestion", question => {
+      this.question = question.q;
+      this.answers = question.a;
+      this.addQuestion();
+    });
     socket.emit( "getUILabels", this.lang );
   },
   methods: {
@@ -66,6 +74,9 @@ export default {
     },
     addQuestion: function () {
       socket.emit("addQuestion", {pollId: this.pollId, q: this.question, a: this.answers } )
+    },
+    getRandomCourseQuestion: function () {
+      socket.emit("getRandomCourseQuestion", this.lang);
     },
     addAnswer: function () {
       this.answers.push("");

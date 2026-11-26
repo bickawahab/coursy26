@@ -1,0 +1,323 @@
+{
+    "BASAR_AMNE": [
+        "Tekniskt-naturvetenskapligt basår – Reserverad plats på ämneslärarprogrammet, matematik, teknik och naturvetenskapliga ämnen"
+    ],
+    "BASAR_CING": [
+        "Tekniskt-naturvetenskapligt basår – Reserverad plats på ett civilingenjörsprogram"
+    ],
+    "BASAR_HING": [
+        "Tekniskt-naturvetenskapligt basår – Reserverad plats på ett högskoleingenjörsprogram"
+    ],
+    "BASAR_KAND": [
+        "Tekniskt-naturvetenskapligt basår – Reserverad plats på ett naturvetenskapligt kandidatprogram"
+    ],
+    "BASTN_CING": [
+        "Teknisk-naturvetenskaplig bastermin – Reserverad plats på ett civilingenjörsprogram"
+    ],
+    "BASTN_HING": [
+        "Teknisk-naturvetenskaplig bastermin – Reserverad plats på ett högskoleingenjörsprogram"
+    ],
+    "BASTN_KBKG": [
+        "Teknisk-naturvetenskaplig bastermin – Reserverad plats på kandidatprogram i biologi, kemi eller geovetenskap"
+    ],
+    "BASTN_KDFM": [
+        "Teknisk-naturvetenskaplig bastermin – Reserverad plats på kandidatprogram i datavetenskap, fysik eller matematik"
+    ],
+    "TAK2M": [
+        "Masterprogram i analytisk kemi - EACH"
+    ],
+    "TAT2M": [
+        "Masterprogram i additiv tillverkning"
+    ],
+    "TBI2M": [
+        "Masterprogram i biologi"
+    ],
+    "TBK2M": [
+        "Masterprogram i bioinformatik"
+    ],
+    "TBK2M_BIOL": [
+        "Masterprogram i bioinformatik – Biologibakgrund"
+    ],
+    "TBK2M_DATA": [
+        "Masterprogram i bioinformatik – Datavetenskaplig bakgrund"
+    ],
+    "TBM1K": [
+        "Kandidatprogram i biologi/molekylärbiologi"
+    ],
+    "TBM1K_BIKG": [
+        "Kandidatprogram i biologi/molekylärbiologi – Ingång för samhällsvetare"
+    ],
+    "TBM1K_BIOL": [
+        "Kandidatprogram i biologi/molekylärbiologi – Biologi/molekylärbiologi"
+    ],
+    "TBT2M": [
+        "Masterprogram i batteriteknik och energilagring"
+    ],
+    "TBY1Y": [
+        "Högskoleingenjörsprogrammet i byggteknik"
+    ],
+    "TDA2M_BIMA": [
+        "Masterprogram i dataanalys – Bild- och maskininlärning"
+    ],
+    "TDA2M_DAEN": [
+        "Masterprogram i dataanalys – Data engineering"
+    ],
+    "TDA2M_MAST": [
+        "Masterprogram i dataanalys – Maskininlärning och statistik"
+    ],
+    "TDV1K": [
+        "Kandidatprogram i datavetenskap"
+    ],
+    "TDV2M": [
+        "Masterprogram i datavetenskap"
+    ],
+    "TDV2M_COPA": [
+        "Masterprogram i datavetenskap – Concurrency och parallellprogrammering"
+    ],
+    "TDV2M_DATA": [
+        "Masterprogram i datavetenskap – Datavetenskap"
+    ],
+    "TDV2M_SKPU": [
+        "Masterprogram i datavetenskap – Svensk-kinesisk master i datavetenskap - programvaruutveckling"
+    ],
+    "TEB2M": [
+        "Masterprogram i evolutionsbiologi - MEME"
+    ],
+    "TEF2M": [
+        "Masterprogram i elektriska framdrivningssystem"
+    ],
+    "TEL1Y": [
+        "Högskoleingenjörsprogrammet i elektroteknik"
+    ],
+    "TEL2Y": [
+        "Civilingenjörsprogrammet i elektroteknik"
+    ],
+    "TEO1K": [
+        "Kandidatprogram i energiomställning - hållbarhet och ledarskap"
+    ],
+    "TES2Y": [
+        "Civilingenjörsprogrammet i energisystem"
+    ],
+    "TFE2M": [
+        "Masterprogram i förnybar elgenerering"
+    ],
+    "TFY1K": [
+        "Kandidatprogram i fysik"
+    ],
+    "TFY1K_ASTR": [
+        "Kandidatprogram i fysik – Astronomi"
+    ],
+    "TFY1K_FYSI": [
+        "Kandidatprogram i fysik – Fysik"
+    ],
+    "TFY1K_GEOF": [
+        "Kandidatprogram i fysik – Geofysik"
+    ],
+    "TFY1K_MEKL": [
+        "Kandidatprogram i fysik – Meteorologi och klimatfysik"
+    ],
+    "TFY1K_METE": [
+        "Kandidatprogram i fysik – Meteorologi"
+    ],
+    "TFY2M_ASTR": [
+        "Masterprogram i fysik – Astronomi och rymdfysik"
+    ],
+    "TFY2M_ENER": [
+        "Masterprogram i fysik – Energifysik"
+    ],
+    "TFY2M_FYSI": [
+        "Masterprogram i fysik – Fysik"
+    ],
+    "TFY2M_GEOF": [
+        "Masterprogram i fysik – Geofysik"
+    ],
+    "TFY2M_HALL": [
+        "Masterprogram i fysik – Fysik för hållbar energi och komplexa system"
+    ],
+    "TFY2M_KARN": [
+        "Masterprogram i fysik – Kärn- och partikelfysik"
+    ],
+    "TFY2M_MAFY": [
+        "Masterprogram i fysik – Materialfysik"
+    ],
+    "TFY2M_MATE": [
+        "Masterprogram i fysik – Materialteori"
+    ],
+    "TFY2M_MATF": [
+        "Masterprogram i fysik – Matematisk fysik"
+    ],
+    "TFY2M_MEKL": [
+        "Masterprogram i fysik – Meteorologi och klimatfysik"
+    ],
+    "TFY2M_METE": [
+        "Masterprogram i fysik – Meteorologi"
+    ],
+    "TFY2M_TEOR": [
+        "Masterprogram i fysik – Teoretisk fysik - kvantfält- och strängteori"
+    ],
+    "TGE1K": [
+        "Kandidatprogram i geovetenskap"
+    ],
+    "TGE1K_BIKG": [
+        "Kandidatprogram i geovetenskap – Ingång för samhällsvetare"
+    ],
+    "TGE1K_GEOV": [
+        "Kandidatprogram i geovetenskap – Geovetenskap"
+    ],
+    "TGV2M_EURO": [
+        "Masterprogram i geovetenskap – Europeisk paleobiologiinriktning (Uppsala-Lille)"
+    ],
+    "TGV2M_GEOL": [
+        "Masterprogram i geovetenskap – Geologi"
+    ],
+    "TGV2M_HALL": [
+        "Masterprogram i geovetenskap – Hållbar hantering av naturresurser"
+    ],
+    "TGV2M_HYDR": [
+        "Masterprogram i geovetenskap – Hydrologi/hydrogeologi"
+    ],
+    "TGV2M_NAGE": [
+        "Masterprogram i geovetenskap – Naturgeografi"
+    ],
+    "TGV2M_PALE": [
+        "Masterprogram i geovetenskap – Paleobiologi"
+    ],
+    "THH2M": [
+        "Masterprogram i hållbar och innovativ hantering av naturresurser - SINReM"
+    ],
+    "THU2M": [
+        "Masterprogram i hållbar utveckling"
+    ],
+    "TIE2Y": [
+        "Civilingenjörsprogrammet i industriell ekonomi"
+    ],
+    "TIL2M": [
+        "Masterprogram i industriell ledning och innovation"
+    ],
+    "TIS2M": [
+        "Masterprogram i inbyggda system"
+    ],
+    "TIT2Y": [
+        "Civilingenjörsprogrammet i informationsteknologi"
+    ],
+    "TKE1K": [
+        "Kandidatprogram i kemi"
+    ],
+    "TKE2M_AKKS": [
+        "Masterprogram i kemi – Analytisk kemi för komplexa system"
+    ],
+    "TKE2M_ANKE": [
+        "Masterprogram i kemi – Analytisk kemi"
+    ],
+    "TKE2M_BIKE": [
+        "Masterprogram i kemi – Biokemi"
+    ],
+    "TKE2M_BINA": [
+        "Masterprogram i kemi – Bio- och nanomaterial"
+    ],
+    "TKE2M_EACH": [
+        "Masterprogram i kemi – Erasmus Mundus-master i analytisk kemi (EACH)"
+    ],
+    "TKE2M_FYBE": [
+        "Masterprogram i kemi – Fysikalisk kemi och beräkningskemi"
+    ],
+    "TKE2M_FYKE": [
+        "Masterprogram i kemi – Fysikalisk kemi"
+    ],
+    "TKE2M_KEAL": [
+        "Masterprogram i kemi – Kemi, allmän inriktning"
+    ],
+    "TKE2M_KEBI": [
+        "Masterprogram i kemi – Kemisk biologi"
+    ],
+    "TKE2M_KEFE": [
+        "Masterprogram i kemi – Kemi för förnybar energi"
+    ],
+    "TKE2M_ORKE": [
+        "Masterprogram i kemi – Organisk kemi"
+    ],
+    "TKE2M_TEBE": [
+        "Masterprogram i kemi – Teoretisk kemi och beräkningskemi"
+    ],
+    "TKE2M_TEKE": [
+        "Masterprogram i kemi – Teoretisk kemi"
+    ],
+    "TKK1Y": [
+        "Högskoleingenjörsprogrammet i kärnkraftteknik"
+    ],
+    "TKT2M": [
+        "Masterprogram i kvantteknologi"
+    ],
+    "TKT2Y": [
+        "Civilingenjörsprogrammet i kemiteknik"
+    ],
+    "TKV1K": [
+        "Kandidatprogram i ledarskap - kvalitet - förbättring"
+    ],
+    "TKV1K_CAMP": [
+        "Kandidatprogram i ledarskap - kvalitet - förbättring – Campus"
+    ],
+    "TKV1K_DIST": [
+        "Kandidatprogram i ledarskap - kvalitet - förbättring – Distans"
+    ],
+    "TMA1K": [
+        "Kandidatprogram i matematik"
+    ],
+    "TMA1Y": [
+        "Högskoleingenjörsprogrammet i maskinteknik"
+    ],
+    "TMA2M": [
+        "Masterprogram i matematik"
+    ],
+    "TMA2M_ALLM": [
+        "Masterprogram i matematik – Allmän inriktning"
+    ],
+    "TMA2M_FINM": [
+        "Masterprogram i matematik – Finansiell matematik"
+    ],
+    "TMA2M_MATE": [
+        "Masterprogram i matematik – Matematik"
+    ],
+    "TMA2M_STAT": [
+        "Masterprogram i matematik – Matematisk statistik"
+    ],
+    "TMA2M_TILL": [
+        "Masterprogram i matematik – Tillämpad logik"
+    ],
+    "TMA2M_TILM": [
+        "Masterprogram i matematik – Tillämpad matematik"
+    ],
+    "TMA2M_TIMS": [
+        "Masterprogram i matematik – Tillämpad matematik och statistik"
+    ],
+    "TMB2Y": [
+        "Civilingenjörsprogrammet i molekylär bioteknik"
+    ],
+    "TME1Y": [
+        "Högskoleingenjörsprogrammet i medicinsk teknik"
+    ],
+    "TMV2M": [
+        "Masterprogram i materialvetenskap"
+    ],
+    "TMV2Y": [
+        "Civilingenjörsprogrammet i miljö- och vattenteknik"
+    ],
+    "TPA2M": [
+        "Masterprogram i paleobiologi - PANGEA"
+    ],
+    "TST2Y": [
+        "Civilingenjörsprogrammet i system i teknik och samhälle"
+    ],
+    "TTF2Y": [
+        "Civilingenjörsprogrammet i teknisk fysik"
+    ],
+    "TTM2Y": [
+        "Civilingenjörsprogrammet i teknisk fysik med materialvetenskap"
+    ],
+    "TVP2M": [
+        "Masterprogram i vindkraftsprojektering"
+    ],
+    "TVP2N": [
+        "Magisterprogram i vindkraftsprojektering"
+    ]
+}

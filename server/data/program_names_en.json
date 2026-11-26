@@ -1,0 +1,323 @@
+{
+    "BASAR_AMNE": [
+        "Science and Technology Foundation Year Programme – Reserved Place on the Teacher Education Programme, Mathematics, Technology or Natural Science Subjects"
+    ],
+    "BASAR_CING": [
+        "Science and Technology Foundation Year Programme – Reserved Place on a Master's Programme in Engineering"
+    ],
+    "BASAR_HING": [
+        "Science and Technology Foundation Year Programme – Reserved Place on a Bachelor's Programme in Engineering"
+    ],
+    "BASAR_KAND": [
+        "Science and Technology Foundation Year Programme – Reserved Place on a Bachelor's Programme in Natural Sciences"
+    ],
+    "BASTN_CING": [
+        "Science and Technology Foundation Semester Programme – Reserved Place on a Master's Programme in Engineering"
+    ],
+    "BASTN_HING": [
+        "Science and Technology Foundation Semester Programme – Reserved Place on a Bachelor's Programme in Engineering"
+    ],
+    "BASTN_KBKG": [
+        "Science and Technology Foundation Semester Programme – Reserved Place on the Bachelor's Programme in Biology, Chemistry or Earth Science"
+    ],
+    "BASTN_KDFM": [
+        "Science and Technology Foundation Semester Programme – Reserved Place on the Bachelor's Programme in Computer Science, Physics or Mathematics"
+    ],
+    "TAK2M": [
+        "Master's Programme in Analytical Chemistry - EACH"
+    ],
+    "TAT2M": [
+        "Master's Programme in Additive Manufacturing"
+    ],
+    "TBI2M": [
+        "Master's Programme in Biology"
+    ],
+    "TBK2M": [
+        "Master's Programme in Bioinformatics"
+    ],
+    "TBK2M_BIOL": [
+        "Master's Programme in Bioinformatics – Biology Background"
+    ],
+    "TBK2M_DATA": [
+        "Master's Programme in Bioinformatics – Computer Science Background"
+    ],
+    "TBM1K": [
+        "Bachelor's Programme in Biology/Molecular Biology"
+    ],
+    "TBM1K_BIKG": [
+        "Bachelor's Programme in Biology/Molecular Biology – Including Preparatory Course in Bioscience"
+    ],
+    "TBM1K_BIOL": [
+        "Bachelor's Programme in Biology/Molecular Biology"
+    ],
+    "TBT2M": [
+        "Master's Programme in Battery Technology and Energy Storage"
+    ],
+    "TBY1Y": [
+        "Bachelor's Programme in Construction Engineering"
+    ],
+    "TDA2M_BIMA": [
+        "Master's Programme in Data Science – Image Analysis and Machine Learning"
+    ],
+    "TDA2M_DAEN": [
+        "Master's Programme in Data Science – Data Engineering"
+    ],
+    "TDA2M_MAST": [
+        "Master's Programme in Data Science – Machine Learning and Statistics"
+    ],
+    "TDV1K": [
+        "Bachelor's Programme in Computer Science"
+    ],
+    "TDV2M": [
+        "Master's Programme in Computer Science"
+    ],
+    "TDV2M_COPA": [
+        "Master's Programme in Computer Science – Concurrency and Parallel Programming"
+    ],
+    "TDV2M_DATA": [
+        "Master's Programme in Computer Science – Computer Science"
+    ],
+    "TDV2M_SKPU": [
+        "Master's Programme in Computer Science – Sino-Swedish Master in Computer Science - Software Engineering"
+    ],
+    "TEB2M": [
+        "Master's Programme in Evolutionary Biology - MEME"
+    ],
+    "TEF2M": [
+        "Master's Programme in All-Electric Propulsion Systems"
+    ],
+    "TEL1Y": [
+        "Bachelor's Programme in Electrical Engineering"
+    ],
+    "TEL2Y": [
+        "Master's Programme in Electrical Engineering"
+    ],
+    "TEO1K": [
+        "Bachelor's Programme in Energy Transition - Sustainability and Leadership"
+    ],
+    "TES2Y": [
+        "Master's Programme in Energy Systems Engineering"
+    ],
+    "TFE2M": [
+        "Master's Programme in Renewable Electricity Production"
+    ],
+    "TFY1K": [
+        "Bachelor's Programme in Physics"
+    ],
+    "TFY1K_ASTR": [
+        "Bachelor's Programme in Physics – Astronomy"
+    ],
+    "TFY1K_FYSI": [
+        "Bachelor's Programme in Physics – Physics"
+    ],
+    "TFY1K_GEOF": [
+        "Bachelor's Programme in Physics – Geophysics"
+    ],
+    "TFY1K_MEKL": [
+        "Bachelor's Programme in Physics – Meteorology and Climate Physics"
+    ],
+    "TFY1K_METE": [
+        "Bachelor's Programme in Physics – Meteorology"
+    ],
+    "TFY2M_ASTR": [
+        "Master's Programme in Physics – Astronomy and Space Physics"
+    ],
+    "TFY2M_ENER": [
+        "Master's Programme in Physics – Energy Physics"
+    ],
+    "TFY2M_FYSI": [
+        "Master's Programme in Physics – Physics"
+    ],
+    "TFY2M_GEOF": [
+        "Master's Programme in Physics – Geophysics"
+    ],
+    "TFY2M_HALL": [
+        "Master's Programme in Physics – Physics of Sustainable Energy and Complex Systems"
+    ],
+    "TFY2M_KARN": [
+        "Master's Programme in Physics – Nuclear and Particle Physics"
+    ],
+    "TFY2M_MAFY": [
+        "Master's Programme in Physics – Materials Physics"
+    ],
+    "TFY2M_MATE": [
+        "Master's Programme in Physics – Materials Theory"
+    ],
+    "TFY2M_MATF": [
+        "Master's Programme in Physics – Mathematical Physics"
+    ],
+    "TFY2M_MEKL": [
+        "Master's Programme in Physics – Meteorology and Climate Physics"
+    ],
+    "TFY2M_METE": [
+        "Master's Programme in Physics – Meteorology"
+    ],
+    "TFY2M_TEOR": [
+        "Master's Programme in Physics – Theoretical Physics: Quantum Fields and Strings"
+    ],
+    "TGE1K": [
+        "Bachelor's Programme in Earth Science"
+    ],
+    "TGE1K_BIKG": [
+        "Bachelor's Programme in Earth Science – Including Preparatory Course in Bioscience"
+    ],
+    "TGE1K_GEOV": [
+        "Bachelor's Programme in Earth Science – Earth Science"
+    ],
+    "TGV2M_EURO": [
+        "Master's Programme in Earth Science – European Palaeobiology Specialisation (Uppsala-Lille)"
+    ],
+    "TGV2M_GEOL": [
+        "Master's Programme in Earth Science – Geology"
+    ],
+    "TGV2M_HALL": [
+        "Master's Programme in Earth Science – Sustainable and Innovative Natural Resource Management"
+    ],
+    "TGV2M_HYDR": [
+        "Master's Programme in Earth Science – Hydrology/Hydrogeology"
+    ],
+    "TGV2M_NAGE": [
+        "Master's Programme in Earth Science – Physical Geography"
+    ],
+    "TGV2M_PALE": [
+        "Master's Programme in Earth Science – Palaeobiology"
+    ],
+    "THH2M": [
+        "Master's Programme in Sustainable and Innovative Natural Resource Management - SINReM"
+    ],
+    "THU2M": [
+        "Master's Programme in Sustainable Development"
+    ],
+    "TIE2Y": [
+        "Master's Programme in Industrial Engineering and Management"
+    ],
+    "TIL2M": [
+        "Master's Programme in Industrial Management and Innovation"
+    ],
+    "TIS2M": [
+        "Master's Programme in Embedded Systems"
+    ],
+    "TIT2Y": [
+        "Master's Programme in Computer and Information Engineering"
+    ],
+    "TKE1K": [
+        "Bachelor's Programme in Chemistry"
+    ],
+    "TKE2M_AKKS": [
+        "Master's Programme in Chemistry – Analytical Chemistry for Complex Systems"
+    ],
+    "TKE2M_ANKE": [
+        "Master's Programme in Chemistry"
+    ],
+    "TKE2M_BIKE": [
+        "Master's Programme in Chemistry – Biochemistry"
+    ],
+    "TKE2M_BINA": [
+        "Master's Programme in Chemistry – Bio and Nano Materials"
+    ],
+    "TKE2M_EACH": [
+        "Master's Programme in Chemistry – EACH - Excellence in Analytical Chemistry"
+    ],
+    "TKE2M_FYBE": [
+        "Master's Programme in Chemistry – Physical and Computational Chemistry"
+    ],
+    "TKE2M_FYKE": [
+        "Master's Programme in Chemistry – Physical Chemistry"
+    ],
+    "TKE2M_KEAL": [
+        "Master's Programme in Chemistry – Chemistry"
+    ],
+    "TKE2M_KEBI": [
+        "Master's Programme in Chemistry – Chemical Biology"
+    ],
+    "TKE2M_KEFE": [
+        "Master's Programme in Chemistry – Chemistry for Renewable Energy"
+    ],
+    "TKE2M_ORKE": [
+        "Master's Programme in Chemistry – Organic Chemistry"
+    ],
+    "TKE2M_TEBE": [
+        "Master's Programme in Chemistry – Theoretical and Computational Chemistry"
+    ],
+    "TKE2M_TEKE": [
+        "Master's Programme in Chemistry – Theoretical Chemistry"
+    ],
+    "TKK1Y": [
+        "Bachelor's Programme in Nuclear Engineering"
+    ],
+    "TKT2M": [
+        "Master's Programme in Quantum Technology"
+    ],
+    "TKT2Y": [
+        "Master's Programme in Chemical Engineering"
+    ],
+    "TKV1K": [
+        "Bachelor's Programme in Leadership - Quality Management - Improvement"
+    ],
+    "TKV1K_CAMP": [
+        "Bachelor's Programme in Leadership - Quality Management - Improvement – Campus"
+    ],
+    "TKV1K_DIST": [
+        "Bachelor's Programme in Leadership - Quality Management - Improvement – Distance"
+    ],
+    "TMA1K": [
+        "Bachelor's Programme in Mathematics"
+    ],
+    "TMA1Y": [
+        "Bachelor's Programme in Mechanical Engineering"
+    ],
+    "TMA2M": [
+        "Master's Programme in Mathematics"
+    ],
+    "TMA2M_ALLM": [
+        "Master's Programme in Mathematics – Pure Mathematics"
+    ],
+    "TMA2M_FINM": [
+        "Master's Programme in Mathematics – Financial Mathematics"
+    ],
+    "TMA2M_MATE": [
+        "Master's Programme in Mathematics – Mathematics"
+    ],
+    "TMA2M_STAT": [
+        "Master's Programme in Mathematics – Mathematical Statistics"
+    ],
+    "TMA2M_TILL": [
+        "Master's Programme in Mathematics – Applied Logic"
+    ],
+    "TMA2M_TILM": [
+        "Master's Programme in Mathematics – Applied Mathematics"
+    ],
+    "TMA2M_TIMS": [
+        "Master's Programme in Mathematics – Applied Mathematics and Statistics"
+    ],
+    "TMB2Y": [
+        "Master's Programme in Molecular Biotechnology Engineering"
+    ],
+    "TME1Y": [
+        "Bachelor's Programme in Biomedical Engineering"
+    ],
+    "TMV2M": [
+        "Master's Programme in Materials Science"
+    ],
+    "TMV2Y": [
+        "Master's Programme in Environmental and Water Engineering"
+    ],
+    "TPA2M": [
+        "Master's Programme in Paleobiology - PANGEA"
+    ],
+    "TST2Y": [
+        "Master's Programme in Sociotechnical Systems Engineering"
+    ],
+    "TTF2Y": [
+        "Master's Programme in Engineering Physics"
+    ],
+    "TTM2Y": [
+        "Master's Programme in Materials Engineering"
+    ],
+    "TVP2M": [
+        "Master's Programme in Wind Power Project Management"
+    ],
+    "TVP2N": [
+        "Master's Programme in Wind Power Project Management"
+    ]
+}

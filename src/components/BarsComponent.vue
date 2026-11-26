@@ -1,7 +1,7 @@
 <template>
 <div class="wrapper">
-  <div class="bar" v-for="(item, index) in labels" v-bind:key="'a' + index">
-    <div v-bind:style="{height: (data?.[item]||0) + 'px'}">
+  <div class="bar-container" v-for="(item, index) in labels" v-bind:key="'a' + index">
+    <div class="bar" v-bind:style="{height: (data?.[item]||0) + 'px'}">
       <span> {{ data?.[item]||0 }} </span>
     </div>
     <div class="label"> 
@@ -24,13 +24,11 @@ export default {
 <!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
 
-span {
-  color:var(--background-color);
-}
-.bar {
+.bar-container {
   display: inline-block;
   width: 50px;
   vertical-align: bottom;
+  position: relative;
 }
 
 .bar span {
@@ -38,26 +36,37 @@ span {
   top: -1.2em;
 }
 
-.bar div {
+.bar-container .bar {
   background-color: red;
 }
-.bar:nth-child(n) div:nth-child(1) {
+.bar-container:nth-child(n) .bar {
   background-color:red;
+  color: red;
 }
-.bar:nth-child(2n) div:nth-child(1) {
+.bar-container:nth-child(2n) .bar {
   background-color:blue;
+  color: blue;
 }
-.bar:nth-child(3n) div:nth-child(1) {
+.bar-container:nth-child(3n) .bar {
   background-color:teal;
+  color: teal;
 }
-.bar:nth-child(4n) div:nth-child(1) {
+.bar-container:nth-child(4n) .bar {
   background-color:purple;
+  color: purple;
 }
-.bar:nth-child(5n) div:nth-child(1) {
+.bar-container:nth-child(5n) .bar {
   background-color:yellow;
+  color: yellow;
 }
-.bar .label {
-  background-color: white;
+.bar-container .label {
+  position: absolute;
+  width:20em;
+  text-align: right;
+  transform: translateX(-18em) rotate(-45deg);
+  transform-origin: right top;
+  font-size: 0.8em;
+  color: black;
 }
 
 .wrapper {

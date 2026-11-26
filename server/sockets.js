@@ -1,7 +1,11 @@
-function sockets(io, socket, data) {
+function sockets(io, socket, data, staticData) {
   
   socket.on('getUILabels', function(lang) {
-    socket.emit('uiLabels', data.getUILabels(lang));
+    socket.emit('uiLabels', staticData.getUILabels(lang));
+  });
+
+  socket.on('getRandomCourseQuestion', function(lang) {
+    socket.emit('randomCourseQuestion', staticData.getRandomCourseQuestion(lang));
   });
 
   socket.on('createPoll', function(d) {

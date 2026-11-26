@@ -16,7 +16,7 @@ export default {
 </script>
 <style scoped>
   nav {
-    background-color: lightgray;
+    background-color: var(--theme-bg-color);
     width:100%;
     height: 4em;
     display: grid;
@@ -25,10 +25,11 @@ export default {
 
   nav ::v-slotted(a) {
     text-transform: uppercase;
+    color: var(--theme-fg-color);
     font-size: 0.8rem;
     letter-spacing: 0.1em;
+    font-weight: bold;
     text-decoration: none;
-    color: gray;
     display: grid;
     align-items: center;
     justify-content: center;

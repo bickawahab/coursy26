@@ -1,5 +1,4 @@
 'use strict';
-import {readFileSync} from "fs";
 
 // Store data in an object to keep the global namespace clean. In an actual implementation this would be interfacing a database...
 function Data() {
@@ -28,14 +27,6 @@ https://developer.mozilla.org/en-US/docs/Web/JavaScript/Closures
 
 Data.prototype.pollExists = function (pollId) {
   return typeof this.polls[pollId] !== "undefined"
-}
-
-Data.prototype.getUILabels = function (lang) {
-  //check if lang is valid before trying to load the dictionary file
-  if (!["en", "sv"].some( el => el === lang))
-    lang = "en";
-  const labels = readFileSync("./server/data/labels-" + lang + ".json");
-  return JSON.parse(labels);
 }
 
 Data.prototype.createPoll = function(pollId, lang="en") {

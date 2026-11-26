@@ -10,18 +10,19 @@ const io = new Server(httpServer, {
   }
 });
 
-// Read in the "class" to store all our data on the server side
-// If you need to change how data is handled, check the Data.js file!
+// Initialize mutable poll state and static catalog data separately.
 
 import { Data } from "./Data.js";
+import { StaticData } from "./StaticData.js";
 
 //
 import { sockets } from "./sockets.js";
 
 let data = new Data();
+let staticData = new StaticData();
 
 io.on('connection', function (socket) {
-  sockets(this, socket, data);
+  sockets(this, socket, data, staticData);
 });
 
 const PORT = process.env.PORT || 3000;
