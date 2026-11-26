@@ -1,6 +1,6 @@
-# polly24
+# coursy26
 
-This is skeleton code for building "real-time" quiz and polling tools. The code is intended for quick prototyping and for learning (user) interface programming.
+This is skeleton code for building "real-time" quiz and polling tools about course data. The code is intended for quick prototyping and for learning (user) interface programming.
 
 
 ## Customize configuration
