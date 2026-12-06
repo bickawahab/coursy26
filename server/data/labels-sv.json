@@ -8,5 +8,9 @@
 	"randomCourseQuestion": "Skapa slumpad kursfråga",
 	"changeLanguage": "Change to English",
 	"about": "Om oss",
-	"participateInPoll": "Delta i enkäten"
+	"participateInPoll": "Delta i enkäten",
+	"individualQuiz": "Enkelperson quiz",
+	"classroomQuiz": "Klassrums quiz",
+	"homeHeading": "Vilken civilingegörs utbildning passar dig?",
+	"homeSubHeading": "Känner du dig osäker? Gör detta quiz!"
 }

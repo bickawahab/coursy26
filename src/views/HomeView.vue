@@ -1,10 +1,45 @@
 <template>
-    <h1>Vilken civilingegörs utbildning passar dig?</h1>
-    <p>Känner du dig osäker? Gör detta quiz!</p>
+    <h1>{{ uiLabels.homeHeading }}</h1>
+    <p>{{ uiLabels.homeSubHeading }}</p>
     <router-link to="/Solo mode/">
-        <button>Gör quizet själv</button>
+        <button>{{ uiLabels.individualQuiz }}</button>
     </router-link>
     <router-link to="/classroom">
-        <button>Gör quizet i klassen</button>
+        <button>{{ uiLabels.classroomQuiz }}</button>
     </router-link>
+    <button v-on:click="switchLanguage">
+        {{ uiLabels.changeLanguage }}</button>
 </template>
+
+<script>
+import io from 'socket.io-client';
+const socket = io("localhost:3000");
+
+export default {
+  name: 'HomeView',
+  data: function () {
+    return {
+      uiLabels: {},
+      lang: localStorage.getItem( "lang") || "en",
+      
+    }
+  },
+  created: function () {
+    socket.on( "uiLabels", labels => this.uiLabels = labels );
+    socket.emit( "getUILabels", this.lang );
+  },
+  
+  methods: {
+    switchLanguage: function() {
+      if (this.lang === "en") {
+        this.lang = "sv"
+      }
+      else {
+        this.lang = "en"
+      }
+      localStorage.setItem( "lang", this.lang );
+      socket.emit( "getUILabels", this.lang );
+    },
+  }
+}
+</script>
