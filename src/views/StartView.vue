@@ -91,7 +91,7 @@ export default {
     margin-right: 0.5rem; 
   }
   .hamburger {
-    color:white;
+    color:rgb(209, 58, 58);
     width:1em;
     display: flex;
     align-items: center;
