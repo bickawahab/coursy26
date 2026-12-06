@@ -5,7 +5,7 @@
     </div>
     <div class="logo">
       <img src="/img/logo.png">
-      Coursy course polling tool 
+      Hitta din civilingenjörsutbildning
       <img src="../assets/logo.svg">
     </div>
   </header>
@@ -21,7 +21,7 @@
     </a>
     <a href="">FAQ</a>
   </ResponsiveNav>
-  <h1>{{ uiLabels["sales-pitch"] }}</h1>
+  <h1>QUIZ I KLASSEN</h1>
   <h2>{{ uiLabels.subHeading }}</h2>
   <label>
     Write poll id: 
@@ -30,6 +30,15 @@
   <router-link v-bind:to="'/lobby/' + newPollId">
     {{ uiLabels.participatePoll }}
   </router-link>
+<h2> Gå med i ett klassrum</h2>
+<h4>Skriv in koden från din lärare</h4>
+<form>
+        <input type="text" id="street" name="st" required="required" placeholder="Klassrums-koden">
+</form>
+<button>Gå med</button>
+<h2> Skapa ett klassrum</h2>
+<h4>Skapa ett quiz för dina studenter</h4>
+<button>Skapa klassrum</button>
 </template>
 
 <script>
