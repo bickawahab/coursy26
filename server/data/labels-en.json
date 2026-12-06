@@ -6,7 +6,11 @@
 	"participatePoll": "Join poll",
 	"question": "Question",
 	"randomCourseQuestion": "Generate random course question",
-	"changeLanguage": "Byt till svenska",
+	"changeLanguage": "Change to Swedish",
 	"about": "About",
-	"participateInPoll": "Participate in poll"
+	"participateInPoll": "Participate in poll",
+	"individualQuiz": "Solo editon",
+	"classroomQuiz": "Classroom edition",
+	"homeHeading": "Which engineering program suits you?",
+	"homeSubHeading": "Are you unsure? Take this quiz!"
 }
