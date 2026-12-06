@@ -13,7 +13,7 @@
     <button v-on:click="switchLanguage">
       {{ uiLabels.changeLanguage }}
     </button>
-    <router-link to="/create/">
+    <router-link class="poll-button" to="/create/">
       {{ uiLabels.createPoll }}
     </router-link>
     <a href="">
@@ -21,24 +21,30 @@
     </a>
     <a href="">FAQ</a>
   </ResponsiveNav>
-  <h1>QUIZ I KLASSEN</h1>
-  <h2>{{ uiLabels.subHeading }}</h2>
+  <h1>QUIZ FOR CLASSROOM</h1>
+  <div class="classroom-options">
+  <section>
+  <h2>Join a classroom</h2>
   <label>
-    Write poll id: 
-    <input type="text" v-model="newPollId">
+    <p>
+      <h4>Write the poll-ID your teacher has given you</h4>
+      </p>
+    <input type="text" v-model="newPollId" placeholder="Poll-ID">
   </label>
-  <router-link v-bind:to="'/lobby/' + newPollId">
-    {{ uiLabels.participatePoll }}
+  <router-link class="poll-button" v-bind:to="'/lobby/' + newPollId">
+    <p>
+    <button>{{ uiLabels.participatePoll }} </button> </p>
   </router-link>
-<h2> Gå med i ett klassrum</h2>
-<h4>Skriv in koden från din lärare</h4>
-<form>
-        <input type="text" id="street" name="st" required="required" placeholder="Klassrums-koden">
-</form>
-<button>Gå med</button>
-<h2> Skapa ett klassrum</h2>
-<h4>Skapa ett quiz för dina studenter</h4>
-<button>Skapa klassrum</button>
+  </section>
+  
+  <section>
+<h2> Create a classroom</h2>
+<h4> Make a quiz for your students</h4>
+    <router-link to="/create/">
+      <button>{{ uiLabels.createPoll }}</button>
+    </router-link>
+</section>
+</div>
 </template>
 
 <script>
@@ -112,6 +118,41 @@ export default {
     cursor: pointer;
     font-size: 1.5rem;
   }
+
+  .classroom-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1rem;
+  text-align: center;
+  border-radius: 30px;
+  padding: 2px 2px;
+}
+
+.classroom-options section {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 1rem;
+
+  border: 2px solid #006926;
+  border-radius: 30px;
+  padding: 1.5rem;
+  background-color: #d3ffe7;
+}
+
+.poll-button {
+  font-weight: 700;
+  color: white;
+}
+
+@media (max-width: 600px) {
+  .classroom-options {
+    grid-template-columns: 1fr;
+  }
+}
 
 @media screen and (max-width:50em) {
   .logo {
