@@ -13,9 +13,6 @@
     <button v-on:click="switchLanguage">
       {{ uiLabels.changeLanguage }}
     </button>
-    <router-link class="poll-button" to="/create/">
-      {{ uiLabels.createPoll }}
-    </router-link>
     <a href="">
       {{ uiLabels.about }}
     </a>
