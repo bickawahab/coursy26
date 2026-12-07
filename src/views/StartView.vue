@@ -1,3 +1,4 @@
+//Första sidan klassrum
 <template>
   <header>
     <div v-bind:class="['hamburger', {'close': !hideNav}]" 

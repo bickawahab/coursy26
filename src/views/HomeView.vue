@@ -1,3 +1,4 @@
+//Första sidan
 <template>
     <h1>{{ uiLabels.homeHeading }}</h1>
     <p>{{ uiLabels.homeSubHeading }}</p>
