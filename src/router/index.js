@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import StartView from '../views/StartView.vue'
+import ClassroomStartView from '../views/ClassroomStartView.vue'
 import HomeView from '../views/HomeView.vue'
 
 const router = createRouter({
@@ -12,8 +12,8 @@ const router = createRouter({
     },
     {
       path: '/classroom',
-      name: 'Start',
-      component: StartView
+      name: 'ClassroomStartView',
+      component: ClassroomStartView
     },
       {
       path: '/poll/:id',

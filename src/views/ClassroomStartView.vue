@@ -17,7 +17,7 @@
     <a href="">
       {{ uiLabels.about }}
     </a>
-    <a href="">FAQQQQQ</a>
+    <a href="">FAQ</a>
   </ResponsiveNav>
   <h1>QUIZ FOR CLASSROOM</h1>
   <div class="classroom-options">
@@ -51,7 +51,7 @@ import io from 'socket.io-client';
 const socket = io("localhost:3000");
 
 export default {
-  name: 'StartView',
+  name: 'ClassroomStartView',
   components: {
     ResponsiveNav
   },

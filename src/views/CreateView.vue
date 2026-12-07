@@ -1,39 +1,40 @@
 <template>
-  <div>
-    Poll link: 
-    <input type="text" v-model="pollId">
-    <button v-on:click="createPoll">
-      Create poll
-    </button>
-    <div>
-      {{ uiLabels.question }}:
-      <input type="text" v-model="question">
+  <main class="teacher-view">
+    <h1> CLASSROOM LOBBY </h1>
+
+    <p v-if="!pollId" role="status">Creating poll…</p>
+
+    <template v-else>. </template>
+    <p>
+      <h2 class="poll-code">
+          Poll-ID: <strong>{{ pollId }} </strong> 
+      </h2>
+    </p>
+
+    <section>
+      <h2> Participants ({{ pollData.participants?.length || 0 }})</h2>
+      
+      <p v-if="!pollData.participants?.length">
+          Waiting for participants to join..
+      </p>
+
+      <ul v-else class="player-list">
+          <li v-for="(player, index) in pollData.participants" :key="index">
+              <h3> {{ player.name }} </h3>
+          </li>
+      </ul>
+    </section>
       <div>
-        Answers:
-        <input v-for="(_, i) in answers" 
-               v-model="answers[i]" 
-               v-bind:key="'answer' + i">
-        <button v-on:click="addAnswer">
-          Add answer alternative
-        </button>
-      </div>
-    </div>
-    <button v-on:click="addQuestion">
-      Add question
+      <p>
+    <button v-on:click="startPoll" :disabled="!pollId">
+        Start quiz
     </button>
-    <button v-on:click="getRandomCourseQuestion">
-      {{ uiLabels.randomCourseQuestion }}
-    </button>
-    <input type="number" v-model="questionNumber">
-    <button v-on:click="startPoll">
-      Start poll
-    </button>
-    <button v-on:click="runQuestion">
-      Run question
-    </button>
-    <router-link v-bind:to="'/result/' + pollId">Check result</router-link>
-    Data: {{ pollData }}
+      </p>
+      <p>
+    <router-link v-bind:to="'/result/' + pollId">Check result</router-link> 
+      </p>
   </div>
+  </main>
 </template>
 
 <script>
@@ -55,7 +56,11 @@ export default {
   },
   created: function () {
     socket.on( "uiLabels", labels => this.uiLabels = labels );
-    socket.on( "pollData", data => this.pollData = data );
+    socket.on("pollData", (data, pollId) => {
+    this.pollData = data;
+    this.pollId = pollId;
+      socket.emit("joinPoll", pollId);
+});
     socket.on( "participantsUpdate", p => this.pollData.participants = p );
     socket.on( "randomCourseQuestion", question => {
       this.question = question.q;
@@ -63,13 +68,15 @@ export default {
       this.addQuestion();
     });
     socket.emit( "getUILabels", this.lang );
+    // Skapa pollen direkt när lärarvyn öppnas.
+    this.createPoll();
   },
   methods: {
     createPoll: function () {
-      socket.emit("createPoll", {pollId: this.pollId, lang: this.lang })
-      socket.emit("joinPoll", this.pollId);
+      // Be servern skapa en poll. Servern väljer koden.
+      socket.emit("createPoll", { lang: this.lang });
     },
-    startPoll: function () {
+      startPoll: function () {
       socket.emit("startPoll", this.pollId)
     },
     addQuestion: function () {
