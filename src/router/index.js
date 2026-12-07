@@ -10,12 +10,25 @@ const router = createRouter({
       component: HomeView
 
     },
-    {
+  {
       path: '/classroom',
       name: 'Start',
       component: StartView
+  },
+
+    {
+    path: '/single',
+    name: 'SingleStartView',
+    component: () => import('../views/SingleStartView.vue')
     },
-      {
+
+    {
+    path: '/single/quiz',
+    name: 'SingleQuizView',
+    component: () => import('../views/SingleQuizView.vue')
+    },
+
+    {
       path: '/poll/:id',
       name: 'PollView',
       component: () => import('../views/PollView.vue')

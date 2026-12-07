@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "q": {
+      "sv": "Vilket ämne tycker du bäst om?",
+      "en": "Which subject do you like the most?"
+    },
+    "a": [
+      { "id": 1, "sv": "Matematik", "en": "Mathematics" },
+      { "id": 2, "sv": "Fysik", "en": "Physics" },
+      { "id": 3, "sv": "Programmering", "en": "Programming" }
+    ]
+  },
+  {
+    "id": 2,
+    "q": {
+      "sv": "Vad skulle du helst vilja arbeta med?",
+      "en": "What would you prefer to work with?"
+    },
+    "a": [
+      { "id": 1, "sv": "Teknik", "en": "Technology" },
+      { "id": 2, "sv": "Miljö", "en": "Environment" },
+      { "id": 3, "sv": "Ekonomi", "en": "Economics" }
+    ]
+  }
+]

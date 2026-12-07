@@ -12,5 +12,14 @@
 	"individualQuiz": "Solo editon",
 	"classroomQuiz": "Classroom edition",
 	"homeHeading": "Which engineering program suits you?",
-	"homeSubHeading": "Are you unsure? Take this quiz!"
+	"homeSubHeading": "Are you unsure? Take this quiz!",
+	"backToHome": "Back to home",
+	"singleHeading": "Which engineering program suits you?",
+	"singleDescription": "Find the program that matches your interests!",
+	"quizInstructions": "How the quiz works",
+	"singleInstruction1": "Answer questions about your interests.",
+	"singleInstruction2": "Take the quiz at your own pace.",
+	"singleInstruction3": "Discover which engineering programs match your interests.",
+	"startQuiz": "Start quiz",
+	"singleNote": "There are no right or wrong answers."
 }
