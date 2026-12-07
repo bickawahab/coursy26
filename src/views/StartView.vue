@@ -16,7 +16,7 @@
     <a href="">
       {{ uiLabels.about }}
     </a>
-    <a href="">FAQQQQQ</a>
+    <a href="">FAQ</a>
   </ResponsiveNav>
   <h1>QUIZ FOR CLASSROOM</h1>
   <div class="classroom-options">
