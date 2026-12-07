@@ -8,9 +8,16 @@ function sockets(io, socket, data, staticData) {
     socket.emit('randomCourseQuestion', staticData.getRandomCourseQuestion(lang));
   });
 
-  socket.on('createPoll', function(d) {
-    data.createPoll(d.pollId, d.lang)
-    socket.emit('pollData', data.getPoll(d.pollId));
+  socket.on("createPoll", function ({ lang }) {
+    let pollId;
+
+  do {
+    // Slumpa en sexsiffrig kod tills vi hittar en ledig.
+    pollId = String(Math.floor(100000 + Math.random() * 900000));
+  } while (data.pollExists(pollId));
+
+  const poll = data.createPoll(pollId, lang);
+  socket.emit("pollData", poll, pollId);
   });
 
   socket.on('addQuestion', function(d) {
