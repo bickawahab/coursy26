@@ -12,5 +12,14 @@
 	"individualQuiz": "Enkelperson quiz",
 	"classroomQuiz": "Klassrums quiz",
 	"homeHeading": "Vilken civilingegörs utbildning passar dig?",
-	"homeSubHeading": "Känner du dig osäker? Gör detta quiz!"
+	"homeSubHeading": "Känner du dig osäker? Gör detta quiz!",
+	"backToHome": "Tillbaka till startsidan",
+	"singleHeading": "Vilken civilingenjör är du?",
+	"singleDescription": "Hitta utbildningen som passar dina intressen!",
+	"quizInstructions": "Så fungerar quizet",
+	"singleInstruction1": "Svara på frågor om dina intressen.",
+	"singleInstruction2": "Gör quizet i din egen takt.",
+	"singleInstruction3": "Upptäck vilka utbildningar som matchar dina intressen.",
+	"startQuiz": "Starta quizet",
+	"singleNote": "Det finns inga rätt eller fel svar."
 }

@@ -1,0 +1,80 @@
+<template>
+  <div>
+    <div v-if="currentQuestion">
+      <p>{{ currentQuestionIndex + 1 }} / {{ questions.length }}</p>
+
+      <QuestionComponent
+        v-bind:question="currentQuestion"
+        v-on:answer="selectAnswer"
+      />
+    </div>
+
+    <div v-else>
+      <p>{{ lang === "sv" ? "Quizet är klart!" : "Quiz completed!" }}</p>
+    </div>
+  </div>
+</template>
+
+<script>
+import QuestionComponent from '../components/QuestionComponent.vue';
+import questions from '../../server/data/questions.json';
+
+export default {
+  name: 'SingleQuizView',
+
+  components: {
+    QuestionComponent
+  },
+
+  data: function () {
+    return {
+      questions: questions,
+      currentQuestionIndex: 0,
+      answers: [],
+      lang: localStorage.getItem("lang") || "en"
+    }
+  },
+
+  computed: {
+    currentQuestion: function () {
+      const question = this.questions[this.currentQuestionIndex];
+
+      if (!question) {
+        return null;
+      }
+
+      return {
+        q: question.q[this.lang],
+        a: question.a.map(a => a[this.lang])
+      }
+    }
+  },
+
+  methods: {
+    selectAnswer: function (answer) {
+      const question = this.questions[this.currentQuestionIndex];
+
+      if (!question) {
+        return;
+      }
+
+      const selectedAnswer = question.a.find(a => a[this.lang] === answer);
+
+      if (!selectedAnswer) {
+        return;
+      }
+
+      this.answers.push({
+        questionId: question.id,
+        answerId: selectedAnswer.id
+      });
+
+      this.currentQuestionIndex++;
+
+      if (this.currentQuestionIndex === this.questions.length) {
+        console.log(this.answers);
+      }
+    }
+  }
+}
+</script>
