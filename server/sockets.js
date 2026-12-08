@@ -24,6 +24,11 @@ function sockets(io, socket, data, staticData) {
     data.addQuestion(d.pollId, {q: d.q, a: d.a});
     socket.emit('questionUpdate', data.activateQuestion(d.pollId));
   });
+  
+socket.on('checkPoll', function(pollId, callback) {
+    callback(data.pollExists(pollId));
+});
+
 
   socket.on('joinPoll', function(pollId) {
     socket.join(pollId);
