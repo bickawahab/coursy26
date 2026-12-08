@@ -1,3 +1,4 @@
+//Första sidan klassrum
 <template>
   <header>
     <div v-bind:class="['hamburger', {'close': !hideNav}]" 
@@ -13,9 +14,6 @@
     <button v-on:click="switchLanguage">
       {{ uiLabels.changeLanguage }}
     </button>
-    <router-link class="poll-button" to="/create/">
-      {{ uiLabels.createPoll }}
-    </router-link>
     <a href="">
       {{ uiLabels.about }}
     </a>
@@ -31,10 +29,11 @@
       </p>
     <input type="text" v-model="newPollId" placeholder="Poll-ID">
   </label>
-  <router-link class="poll-button" v-bind:to="'/lobby/' + newPollId">
-    <p>
-    <button>{{ uiLabels.participatePoll }} </button> </p>
-  </router-link>
+  <!-- istället för att skickas vidare direkt med router-link kontrollerar vi id med en metod -->
+   <button v-on:click="controllPollId"> <!--lyssnar efter klick, anropar controllPollId-->
+    {{ uiLabels.participateInPoll }} <!--vad som står på knappen-->
+   </button>
+   <p v-if="errorMessage" style="color:red">{{ errorMessage }}</p>
   </section>
   
   <section>
@@ -53,7 +52,7 @@ import io from 'socket.io-client';
 const socket = io("localhost:3000");
 
 export default {
-  name: 'StartView',
+  name: 'ClassroomStartView',
   components: {
     ResponsiveNav
   },
@@ -62,7 +61,8 @@ export default {
       uiLabels: {},
       newPollId: "",
       lang: localStorage.getItem( "lang") || "en",
-      hideNav: true
+      hideNav: true,
+      errorMessage: "" //startvärde errorMessages
     }
   },
   created: function () {
@@ -82,9 +82,24 @@ export default {
     },
     toggleNav: function () {
       this.hideNav = ! this.hideNav;
+    },
+    controllPollId: function (){
+      const pollId = this.newPollId.trim(); //ta bort whitespace, lokal variabel
+      if (pollId === "") {
+        this.errorMessage = "Please enter a poll ID"; //om tomt, visa fel
+        return;
+      
     }
-  }
-}
+  socket.emit("checkPoll", pollId, (isValid) => {
+    if (isValid) {
+      this.errorMessage = "";
+      this.$router.push("/lobby/" + pollId); //om giltigt, skicka vidare till lobby 
+    } else {
+      this.errorMessage = "Invalid poll ID"; //om ogiltigt, visa fel
+    }
+  })
+  }}}
+
 </script>
 <style scoped>
   header {

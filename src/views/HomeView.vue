@@ -1,7 +1,8 @@
+//Första sidan
 <template>
     <h1>{{ uiLabels.homeHeading }}</h1>
     <p>{{ uiLabels.homeSubHeading }}</p>
-    <router-link to="/Solo mode/">
+    <router-link to="/single">
         <button>{{ uiLabels.individualQuiz }}</button>
     </router-link>
     <router-link to="/classroom">

@@ -15,8 +15,21 @@
 	"homeSubHeading": "Känner du dig osäker? Gör detta quiz!",
 	"singleQuizResultTitle": "Dina programförslag",
 	"singleQuizResultSubtitle": "Här är de två civilingenjörsprogrammen som bäst passar dina intressen och färdigheter!",
+	
 	"comparePrograms": "Jämför utbildningar",
+
 	"chooseProgram": "Lägg till ett program",
 	"changeProgram": "Byt program",
-	"cancelProgramChange": "Avbryt"
+	"cancelProgramChange": "Avbryt",
+	"backToHome": "Tillbaka till startsidan",
+	"singleHeading": "Vilken civilingenjör är du?",
+	"singleDescription": "Hitta utbildningen som passar dina intressen!",
+	"quizInstructions": "Så fungerar quizet",
+	"singleInstruction1": "Svara på frågor om dina intressen.",
+	"singleInstruction2": "Gör quizet i din egen takt.",
+	"singleInstruction3": "Upptäck vilka utbildningar som matchar dina intressen.",
+	"startQuiz": "Starta quizet",
+	"singleNote": "Det finns inga rätt eller fel svar.",
+	"WelcomeMultiPlayer": "Välkommen till detta klassrumsquiz! Vänligen skriv in ditt namn för att delta i enkäten.",
+	"ThisClassroomQuiz": "Klassrums ID"
 }
