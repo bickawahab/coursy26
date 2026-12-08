@@ -49,7 +49,6 @@
 <script>
 import ResponsiveNav from '@/components/ResponsiveNav.vue';
 import io from 'socket.io-client';
-import { errorMessages } from 'vue/compiler-sfc';
 const socket = io("localhost:3000");
 
 export default {

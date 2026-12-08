@@ -21,5 +21,7 @@
 	"singleInstruction2": "Take the quiz at your own pace.",
 	"singleInstruction3": "Discover which engineering programs match your interests.",
 	"startQuiz": "Start quiz",
-	"singleNote": "There are no right or wrong answers."
+	"singleNote": "There are no right or wrong answers.",
+	"WelcomeMultiPlayer": "Welcome to this classroom quiz! Please enter your name to join the poll.",
+	"ThisClassroomQuiz": "Classroom ID"
 }

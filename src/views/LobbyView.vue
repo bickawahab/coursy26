@@ -1,7 +1,8 @@
 <template>
   <div>
-    {{pollId}}
+   <p>{{ this.uiLabels.ThisClassroomQuiz }}: {{ pollId }}</p>
     <div v-if="!joined">
+      <h2>{{ this.uiLabels.WelcomeMultiPlayer }}</h2>
       <input type="text" v-model="userName">
       <button v-on:click="participateInPoll">
         {{ this.uiLabels.participateInPoll }}

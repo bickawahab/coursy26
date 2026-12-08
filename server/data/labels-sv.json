@@ -21,5 +21,7 @@
 	"singleInstruction2": "Gör quizet i din egen takt.",
 	"singleInstruction3": "Upptäck vilka utbildningar som matchar dina intressen.",
 	"startQuiz": "Starta quizet",
-	"singleNote": "Det finns inga rätt eller fel svar."
+	"singleNote": "Det finns inga rätt eller fel svar.",
+	"WelcomeMultiPlayer": "Välkommen till detta klassrumsquiz! Vänligen skriv in ditt namn för att delta i enkäten.",
+	"ThisClassroomQuiz": "Klassrums ID"
 }
