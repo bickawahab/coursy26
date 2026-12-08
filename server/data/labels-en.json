@@ -12,5 +12,11 @@
 	"individualQuiz": "Solo editon",
 	"classroomQuiz": "Classroom edition",
 	"homeHeading": "Which engineering program suits you?",
-	"homeSubHeading": "Are you unsure? Take this quiz!"
+	"homeSubHeading": "Are you unsure? Take this quiz!",
+	"singleQuizResultTitle": "Your suggested programmes",
+	"singleQuizResultSubtitle": "Here are the two engineering programs that best suit your interests and skills!",
+	"comparePrograms": "Compare programmes", 
+	"chooseProgram": "Add a programme",
+	"changeProgram": "Change programme",
+	"cancelProgramChange": "Cancel"
 }

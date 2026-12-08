@@ -34,7 +34,17 @@ const router = createRouter({
       path: '/result/:id',
       name: 'ResultView',
       component: () => import('../views/ResultView.vue')
-    }
+    },
+    {
+      path: "/quiz/resultat",
+      name: "SingleQuizResult",
+      component: () => import("../views/SingleQuizResultView.vue")
+    },
+    {
+      path: "/jamfor",
+      name: "Compare",
+      component: () => import("../views/CompareView.vue")
+    } 
   ]
 })
 
