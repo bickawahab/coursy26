@@ -1,3 +1,4 @@
+
 <template>
   <div>
     <div v-if="currentQuestion">
@@ -5,8 +6,16 @@
 
       <QuestionComponent
         v-bind:question="currentQuestion"
+        v-bind:selectedAnswer="previouslySelectedAnswer"
         v-on:answer="selectAnswer"
       />
+
+      <button
+        v-if="currentQuestionIndex > 0"
+        v-on:click="previousQuestion"
+      >
+        {{ lang === "sv" ? "Föregående fråga" : "Previous question" }}
+      </button>
     </div>
 
     <div v-else>
@@ -47,10 +56,31 @@ export default {
         q: question.q[this.lang],
         a: question.a.map(a => a[this.lang])
       }
+    },
+
+    previouslySelectedAnswer: function () {
+      const question = this.questions[this.currentQuestionIndex];
+      const savedAnswer = this.answers[this.currentQuestionIndex];
+
+      if (!question || !savedAnswer) {
+        return null;
+      }
+
+      const selectedAnswer = question.a.find(
+        a => a.id === savedAnswer.answerId
+      );
+
+      return selectedAnswer ? selectedAnswer[this.lang] : null;
     }
   },
 
   methods: {
+    previousQuestion: function () {
+      if (this.currentQuestionIndex > 0) {
+        this.currentQuestionIndex--;
+      }
+    },
+
     selectAnswer: function (answer) {
       const question = this.questions[this.currentQuestionIndex];
 
@@ -64,10 +94,10 @@ export default {
         return;
       }
 
-      this.answers.push({
+      this.answers[this.currentQuestionIndex] = {
         questionId: question.id,
         answerId: selectedAnswer.id
-      });
+      };
 
       this.currentQuestionIndex++;
 
