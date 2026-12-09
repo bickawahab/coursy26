@@ -20,6 +20,10 @@
 
     <div v-else>
       <p>{{ lang === "sv" ? "Quizet är klart!" : "Quiz completed!" }}</p>
+
+      <RouterLink to="/quiz/resultat">
+        {{ lang === "sv" ? "Se mitt resultat" : "See my results" }}
+      </RouterLink>
     </div>
   </div>
 </template>
@@ -102,7 +106,7 @@ export default {
       this.currentQuestionIndex++;
 
       if (this.currentQuestionIndex === this.questions.length) {
-        console.log(this.answers);
+        sessionStorage.setItem("singleQuizAnswers", JSON.stringify(this.answers));
       }
     }
   }

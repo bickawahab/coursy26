@@ -37,7 +37,9 @@ export default {
     return {
       programs: ["Program A", "Program B"],
       uiLabels: {},
-      lang: localStorage.getItem("lang") || "en"
+      lang: localStorage.getItem("lang") || "en",
+
+      quizAnswers: JSON.parse(sessionStorage.getItem("singleQuizAnswers") || "[]"),
     }
   },
 
