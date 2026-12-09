@@ -1,0 +1,100 @@
+<template>
+  <main>
+    <button type="button" @click="switchLanguage">
+      {{ uiLabels.changeLanguage }}
+    </button>
+
+    <h1>{{ uiLabels.comparePrograms }}</h1>
+
+<div class="comparison">
+      <section class="program-field">
+        <h2 v-if="leftProgram">{{ leftProgram }}</h2>
+
+        <button v-if="!editingLeft" type="button" @click="editingLeft = true">
+          {{ leftProgram ? uiLabels.changeProgram : uiLabels.chooseProgram }}
+        </button>
+
+        <template v-else>
+          <select
+            v-model="leftProgram"
+            :aria-label="uiLabels.firstProgram"
+            @change="editingLeft = false"
+        >
+            <option value="" disabled>{{ uiLabels.chooseProgram }}</option>
+            <option v-for="program in programs" :key="program" :value="program">
+              {{ program }}
+            </option>
+        </select>
+        <button type="button" @click="editingLeft = false">
+          {{ uiLabels.cancelProgramChange }}
+        </button>
+      </template>
+    </section>
+
+    <section class="program-field">
+      <h2 v-if="rightProgram">{{ rightProgram }}</h2>
+
+      <button v-if="!editingRight" type="button" @click="editingRight = true">
+        {{ rightProgram ? uiLabels.changeProgram : uiLabels.chooseProgram }}
+      </button>
+
+      <template v-else>
+        <select
+          v-model="rightProgram"
+          :aria-label="uiLabels.secondProgram"
+          @change="editingRight = false"
+        >
+          <option value="" disabled>{{ uiLabels.chooseProgram }}</option>
+          <option v-for="program in programs" :key="program" :value="program">
+            {{ program }}
+          </option>
+        </select>
+        <button type="button" @click="editingRight = false">
+          {{ uiLabels.cancelProgramChange }}
+        </button>
+      </template>
+    </section>
+</div>
+
+  </main>
+</template>
+
+<script>
+import io from 'socket.io-client';
+const socket = io("localhost:3000");
+
+export default {
+  data() {
+  const programs = ["Program A", "Program B", "Test för att byta"]
+  const { left, right } = this.$route.query
+
+  return {
+    editingLeft: false,
+    editingRight: false,
+    programs,
+    leftProgram: programs.includes(left) ? left : "",
+    rightProgram: programs.includes(right) ? right : "",
+    uiLabels: {},
+    lang: localStorage.getItem("lang") || "en"
+  }
+},
+
+  created: function () {
+    socket.on( "uiLabels", labels => this.uiLabels = labels );
+    socket.emit( "getUILabels", this.lang );
+  },
+  
+  methods: {
+    switchLanguage: function() {
+      if (this.lang === "en") {
+        this.lang = "sv"
+      }
+      else {
+        this.lang = "en"
+      }
+      localStorage.setItem( "lang", this.lang );
+      socket.emit( "getUILabels", this.lang );
+    },
+  }
+}
+</script>

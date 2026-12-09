@@ -13,6 +13,14 @@
 	"classroomQuiz": "Klassrums quiz",
 	"homeHeading": "Vilken civilingegörs utbildning passar dig?",
 	"homeSubHeading": "Känner du dig osäker? Gör detta quiz!",
+	"singleQuizResultTitle": "Dina programförslag",
+	"singleQuizResultSubtitle": "Här är de två civilingenjörsprogrammen som bäst passar dina intressen och färdigheter!",
+	
+	"comparePrograms": "Jämför utbildningar",
+
+	"chooseProgram": "Lägg till ett program",
+	"changeProgram": "Byt program",
+	"cancelProgramChange": "Avbryt",
 	"backToHome": "Tillbaka till startsidan",
 	"singleHeading": "Vilken civilingenjör är du?",
 	"singleDescription": "Hitta utbildningen som passar dina intressen!",
