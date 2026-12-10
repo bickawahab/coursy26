@@ -12,7 +12,7 @@
 // @ is an alias to /src
 import BarsComponent from '@/components/BarsComponent.vue';
 import io from 'socket.io-client';
-const socket = io("localhost:3000");
+const socket = io();
 
 export default {
   name: 'ResultView',
