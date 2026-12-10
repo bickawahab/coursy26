@@ -1,0 +1,64 @@
+[
+  {
+    "id": 1,
+    "q": {
+      "sv": "Vilket ämne tycker du bäst om?",
+      "en": "Which subject do you like the most?"
+    },
+    "a": [
+      { "id": 1, "sv": "Matematik", "en": "Mathematics" },
+      { "id": 2, "sv": "Fysik", "en": "Physics" },
+      { "id": 3, "sv": "Programmering", "en": "Programming" }
+    ]
+  },
+  {
+    "id": 2,
+    "q": {
+      "sv": "Vad skulle du helst vilja arbeta med?",
+      "en": "What would you prefer to work with?"
+    },
+    "a": [
+      { "id": 1, "sv": "Teknik", "en": "Technology" },
+      { "id": 2, "sv": "Miljö", "en": "Environment" },
+      { "id": 3, "sv": "Ekonomi", "en": "Economics" }
+    ]
+  },
+  {
+    "id": 3,
+    "q": {
+      "sv": "Vad skulle du helst vilja utveckla?",
+      "en": "What would you prefer to develop?"
+    },
+    "a": [
+      { "id": 1, "sv": "Nya läkemedel", "en": "New medicines" },
+      { "id": 2, "sv": "Hållbara material", "en": "Sustainable materials" },
+      { "id": 3, "sv": "Digitala tjänster", "en": "Digital services" },
+      { "id": 4, "sv": "Energisystem", "en": "Energy systems" }
+    ]
+  },
+  {
+    "id": 4,
+    "q": {
+      "sv": "Vad skulle du helst vilja förstå bättre?",
+      "en": "What would you like to understand better?"
+    },
+    "a": [
+      { "id": 1, "sv": "Universum", "en": "The universe" },
+      { "id": 2, "sv": "Samhället", "en": "Society" },
+      { "id": 3, "sv": "Elektronik", "en": "Electronics" }
+    ]
+  },
+  {
+    "id": 5,
+    "q": {
+      "sv": "Vilken arbetsuppgift lockar dig mest?",
+      "en": "Which task appeals to you the most?"
+    },
+    "a": [
+      { "id": 1, "sv": "Experimentera", "en": "Experimenting" },
+      { "id": 2, "sv": "Analysera data", "en": "Analysing data" },
+      { "id": 3, "sv": "Utveckla produkter", "en": "Developing products" },
+      { "id": 4, "sv": "Förbättra verksamheter", "en": "Improving organisations" }
+    ]
+  }
+]
