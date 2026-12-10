@@ -59,6 +59,7 @@ export default {
     socket.on("pollData", (data, pollId) => {
     this.pollData = data;
     this.pollId = pollId;
+    this.$router.replace({ query: { pollId } });
       socket.emit("joinPoll", pollId);
 });
     socket.on( "participantsUpdate", p => this.pollData.participants = p );
@@ -68,9 +69,26 @@ export default {
       this.addQuestion();
     });
     socket.emit( "getUILabels", this.lang );
-    // Skapa pollen direkt när lärarvyn öppnas.
-    this.createPoll();
+    
+    // Läs Poll-ID:t från adressen, t.ex. /create/?pollId=123456.
+    const existingPollId = this.$route.query.pollId; // Läs koden i adressen.
+    if (typeof existingPollId === "string") {
+      socket.emit("checkPoll", existingPollId, exists => {
+        if (exists) {
+          // Visa samma kod och återanslut till samma klassrum.
+          this.pollId = existingPollId;
+          socket.emit("joinPoll", existingPollId);
+          } else {
+          // Skapa ett nytt klassrum om servern inte hittar det gamla.
+            this.createPoll();
+    }
+    });
+    } else {
+          // När läraren går till /create/ utan en kod skapas ett nytt klassrum.
+        this.createPoll();
+    }
   },
+
   methods: {
     createPoll: function () {
       // Be servern skapa en poll. Servern väljer koden.
