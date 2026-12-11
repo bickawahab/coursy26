@@ -44,7 +44,12 @@ const router = createRouter({
       path: '/result/:id',
       name: 'ResultView',
       component: () => import('../views/ResultView.vue')
-    }
+    },
+    {
+      path: '/classroom/quiz/:id',
+      name: 'classroomQuizView',
+      component: () => import('../views/ClassroomQuizView.vue')
+    },
   ]
 })
 

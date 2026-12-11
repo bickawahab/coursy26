@@ -1,3 +1,4 @@
+
 <template>
   <main class="teacher-view">
     <h1> CLASSROOM LOBBY </h1>
@@ -77,7 +78,8 @@ export default {
       socket.emit("createPoll", { lang: this.lang });
     },
       startPoll: function () {
-      socket.emit("startPoll", this.pollId)
+      socket.emit("startPoll", this.pollId);
+      this.$router.push("/classroom/quiz/" + this.pollId);
     },
     addQuestion: function () {
       socket.emit("addQuestion", {pollId: this.pollId, q: this.question, a: this.answers } )
