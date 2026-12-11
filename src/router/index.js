@@ -54,7 +54,12 @@ const router = createRouter({
       path: "/jamfor",
       name: "Compare",
       component: () => import("../views/CompareView.vue")
-    } 
+    }, 
+    {
+      path: '/classroom/quiz/:id',
+      name: 'classroomQuizView',
+      component: () => import('../views/ClassroomQuizView.vue')
+    },
   ]
 })
 

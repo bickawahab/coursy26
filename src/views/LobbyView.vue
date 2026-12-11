@@ -10,10 +10,7 @@
     </div>
     <div v-if="joined">
       <p>Waiting for host to start poll</p>
-      <p>players:</p>
-      <p v-for="participant in participants">
-        {{ participant.name }}
-      </p>
+      <p>Do you see your name on the screen?</p>
   </div>
   </div>
 </template>
