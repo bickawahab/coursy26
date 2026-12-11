@@ -1,4 +1,5 @@
-
+<!-- Skapa klassrum med pollid
+ visar pollid och elever som ansluter-->
 <template>
   <main class="teacher-view">
     <h1> CLASSROOM LOBBY </h1>

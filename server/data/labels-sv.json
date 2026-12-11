@@ -31,5 +31,8 @@
 	"startQuiz": "Starta quizet",
 	"singleNote": "Det finns inga rätt eller fel svar.",
 	"WelcomeMultiPlayer": "Välkommen till detta klassrumsquiz! Vänligen skriv in ditt namn för att delta i enkäten.",
-	"ThisClassroomQuiz": "Klassrums ID"
+	"ThisClassroomQuiz": "Klassrums ID",
+
+	"Question": "Fråga",
+	"Of": "av"
 }

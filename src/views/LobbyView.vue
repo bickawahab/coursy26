@@ -1,3 +1,4 @@
+<!--väntar på att hosten startar pollen-->
 <template>
   <div>
    <p>{{ this.uiLabels.ThisClassroomQuiz }}: {{ pollId }}</p>

@@ -1,3 +1,4 @@
+<!--jämföra program-->
 <template>
   <main>
     <button type="button" @click="switchLanguage">
