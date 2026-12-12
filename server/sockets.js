@@ -15,8 +15,8 @@ function sockets(io, socket, data, staticData) {
     // Slumpa en sexsiffrig kod tills vi hittar en ledig.
     pollId = String(Math.floor(100000 + Math.random() * 900000));
   } while (data.pollExists(pollId));
-
-  const poll = data.createPoll(pollId, lang);
+  const questions = staticData.getQuestions(lang); //anropar metod i static, hämtar alla färdiga frågor på valt språk
+  const poll = data.createPoll(pollId, lang, questions); //skapar poll med frågor på valt språk
   socket.emit("pollData", poll, pollId);
   });
 
@@ -34,6 +34,7 @@ socket.on('checkPoll', function(pollId, callback) {
     socket.join(pollId);
     socket.emit('questionUpdate', data.activateQuestion(pollId))
     socket.emit('submittedAnswersUpdate', data.getSubmittedAnswers(pollId));
+    socket.emit('participantsUpdate', data.getParticipants(pollId));
   });
 
   socket.on('participateInPoll', function(d) {

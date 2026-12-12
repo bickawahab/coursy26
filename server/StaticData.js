@@ -1,10 +1,12 @@
+//information som inte ändras när programmet körs
 'use strict';
 import {readFileSync} from "fs";
 
-const loadJSON = fileName =>
+const loadJSON = fileName => //läser in JSON-filer från data-mappen och returnerar dem som objekt
   JSON.parse(readFileSync(new URL(`./data/${fileName}`, import.meta.url), "utf8"));
 
 function StaticData() {
+  this.questions= loadJSON("questions.json"); //frågor som används i quiz och poll, egenskap hos objektet
   this.studyData = {
     courses: loadJSON("all_courses.json"),
     programNames: {
@@ -18,11 +20,20 @@ function StaticData() {
     classificationsProfiles_en: loadJSON("classifications-profiles_en.json")
   };
 }
-
 StaticData.prototype.getUILabels = function (lang) {
   if (!["en", "sv"].some(el => el === lang))
     lang = "en";
+
   return loadJSON(`labels-${lang}.json`);
+}
+//språk på frågorna
+StaticData.prototype.getQuestions = function (lang) {
+  if (!["en", "sv"].some(el => el === lang))
+    lang = "en";
+  return this.questions.map(question => ({
+    q: question.q[lang],
+    a: question.a.map(answer => answer[lang])
+  }));
 }
 
 StaticData.prototype.getRandomCourseQuestion = function (lang) {

@@ -21,7 +21,9 @@
             <span>{{ answer }}</span> <!--Svarstexten-->
         </div>
       </div>
-
+      <div class="answer-counter">
+        Antal svar: {{ totalSubmittedAnswers }}/{{ totalParticipants }} 
+      </div>
       <button v-on:click="nextQuestion">Next question</button>
       </div>
     <div v-else>
@@ -43,12 +45,20 @@ export default {
       currentQuestionIndex: 0, //index för att hålla reda på vilken fråga som visas
       lang: localStorage.getItem("lang") || "en",
       uiLabels: {},
+      pollId: "",
+      participants: [], //alla elever som är med i quizet
+      submittedAnswers: {} //hur många som svarat på varje alternativ
     }
   },
 
   created: function () {
     socket.on( "uiLabels", labels => this.uiLabels = labels );
     socket.emit( "getUILabels", this.lang );
+    socket.on( "participantsUpdate", p => {this.participants = p } ); //lyssnar uppdatering deltagarlistan
+    socket.on( "submittedAnswersUpdate", sa => {this.submittedAnswers = sa || {}} ); //lyssnar uppdatering av svaren, || för att undvika undefined
+    this.pollId = this.$route.params.id;
+    socket.emit("joinPoll", this.pollId)
+    this.sendQuestion(); //skicka första frågan när komponenten skapas
   },
 
   computed: {
@@ -62,14 +72,29 @@ export default {
       return {
         q: question.q[this.lang],
         a: question.a.map(a => a[this.lang])
-      }}
+      }},
+      totalParticipants: function () { //hur många deltagare som är med i quizet
+        return this.participants.length;
+      },
+        totalSubmittedAnswers: function () {
+            return Object.values(this.submittedAnswers).reduce((sum, count) => sum + count, 0);
+        } //räknar ihop alla svar som har skickats in, reduce summerar alla värden
     },
 
   methods: {
     nextQuestion: function () { //byta till nästa fråga
        this.currentQuestionIndex++;
+       this.sendQuestion(); //skicka nästa fråga till servern
       
     },
+
+    sendQuestion: function (){ //metod för att skicka frågan till servern
+        if (this.currentQuestion) {
+            socket.emit("runQuestion", 
+            {pollId: this.pollId, //skicka pollid och frågan
+                 questionNumber: this.currentQuestionIndex});
+        }
+    }
 
 }}
 </script>
@@ -94,5 +119,15 @@ export default {
 .answer-letter {
     font-weight: bold;
     font-size: 18px;
+}
+
+.answer-counter {
+    background-color: #f0f0f0;
+    padding: 10px;
+    border-radius: 5px;
+    margin-top: 20px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
 }
 </style>
