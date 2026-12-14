@@ -33,6 +33,11 @@
 	"WelcomeMultiPlayer": "Welcome to this classroom quiz! Please enter your name to join the poll.",
 	"ThisClassroomQuiz": "Classroom ID",
 
+	"QUIZFORCLASSROOM": "QUIZ FOR CLASSROOM",
+	"JOINACLASSROOM": "Join a classroom",
+	"WRITEPOLLID": "Write the poll-ID your teacher has given you",
+	"CREATECLASSROOM": "Create a classroom",
+	"CREATECLASSROOMDESCRIPTION": "Make a quiz for your students",
 	"Question": "Question",
 	"Of": "of"
 

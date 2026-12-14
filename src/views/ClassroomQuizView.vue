@@ -130,8 +130,7 @@ export default {
       localStorage.setItem( "lang", this.lang ); //sparar språkval i localStorage så att det finns kvar när man navigerar till andra sidor
       socket.emit( "getUILabels", this.lang );
     },
-
-}
+}}
 </script>
 
 <style scoped>

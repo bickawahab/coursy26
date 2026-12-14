@@ -21,13 +21,13 @@ quiz eller skapa ett eget quiz.
      </button>
      </div>
   </header>
-  <h1>QUIZ FOR CLASSROOM</h1>
+  <h1>{{ uiLabels.QUIZFORCLASSROOM }}</h1>
   <div class="classroom-options">
   <section>
-  <h2>Join a classroom</h2>
+  <h2>{{ uiLabels.JOINACLASSROOM }}</h2>
   <label>
     <p>
-      <h4>Write the poll-ID your teacher has given you</h4>
+      <h4>{{ uiLabels.WRITEPOLLID }}</h4>
       </p>
     <input type="text" v-model="newPollId" placeholder="Poll-ID">
   </label>
@@ -39,8 +39,8 @@ quiz eller skapa ett eget quiz.
   </section>
   
   <section>
-<h2> Create a classroom</h2>
-<h4> Make a quiz for your students</h4>
+<h2> {{ uiLabels.CREATECLASSROOM }}</h2>
+<h4> {{ uiLabels.CREATECLASSROOMDESCRIPTION }}</h4>
     <router-link to="/create/">
       <button>{{ uiLabels.createPoll }}</button>
     </router-link>

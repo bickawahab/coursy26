@@ -33,6 +33,12 @@
 	"WelcomeMultiPlayer": "Välkommen till detta klassrumsquiz! Vänligen skriv in ditt namn för att delta i enkäten.",
 	"ThisClassroomQuiz": "Klassrums ID",
 
+	"QUIZFORCLASSROOM": "QUIZ FÖR KLASSRUM",
+	"JOINACLASSROOM": "Gå med i ett klassrum",
+	"WRITEPOLLID": "Skriv in poll-ID:t som din lärare har gett dig",
+	"CREATECLASSROOM": "Skapa ett klassrum",
+	"CREATECLASSROOMDESCRIPTION": "Skapa en quiz för dina studenter",
+
 	"Question": "Fråga",
 	"Of": "av"
 }
