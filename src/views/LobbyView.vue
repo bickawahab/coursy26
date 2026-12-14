@@ -20,8 +20,8 @@
       </button>
     </div>
     <div v-if="joined">
-      <p>Waiting for host to start poll</p>
-      <p>Do you see your name on the screen?</p>
+      <p>{{ uiLabels.WaitingStudent }}</p>
+      <p>{{ uiLabels.SeeName }}</p>
   </div>
   </div>
 </template>

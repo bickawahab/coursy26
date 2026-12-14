@@ -12,7 +12,7 @@
      </button>
     </div>
   <main class="teacher-view">
-    <h1> CLASSROOM LOBBY </h1>
+    <h1> {{ uiLabels.ClassroomLobby }}</h1>
 
     <p v-if="!pollId" role="status">Creating poll…</p>
 
@@ -24,10 +24,10 @@
     </p>
 
     <section>
-      <h2> Participants ({{ pollData.participants?.length || 0 }})</h2>
+      <h2> {{uiLabels.Participants}}:({{ pollData.participants?.length || 0 }})</h2>
       
       <p v-if="!pollData.participants?.length">
-          Waiting for participants to join..
+         {{ uiLabels.Waiting }}
       </p>
 
       <ul v-else class="player-list">
@@ -39,11 +39,11 @@
       <div>
       <p>
     <button v-on:click="startPoll" :disabled="!pollId">
-        Start quiz
+        {{ uiLabels.startQuiz }}
     </button>
       </p>
       <p>
-    <router-link v-bind:to="'/result/' + pollId">Check result</router-link> 
+    <router-link v-bind:to="'/result/' + pollId">{{ uiLabels.showResults }}</router-link> 
       </p>
   </div>
   </main>
@@ -58,7 +58,6 @@ export default {
   data: function () {
     return {
       lang: localStorage.getItem("lang") || "en",
-       uiLabels: {},
       pollId: "",
       question: "",
       answers: ["", ""],

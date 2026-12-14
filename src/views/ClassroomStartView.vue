@@ -7,7 +7,7 @@ quiz eller skapa ett eget quiz.
     
     <div class="logo">
       <img src="/img/logo.png">
-      Hitta din civilingenjörsutbildning
+      {{ uiLabels.findEngineer }}
       <img src="../assets/logo.svg">
     </div>
      <div class="switch-language">

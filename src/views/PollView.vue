@@ -15,14 +15,14 @@
 
     <!-- 1. Visas när läraren klickat vidare efter sista frågan -->
     <div v-if="quizFinished">
-      <h2>Quizet är klart!</h2>
-      <p>Tack för att du deltog.</p>
+      <h2>{{ uiLabels.quizCompleted}}</h2>
+      <p>{{ uiLabels.Thankss }}</p>
     </div>
 
     <!-- 2. Visas medan eleven väntar på nästa fråga -->
     <div v-else-if="hasAnswered">
-      <h2>Svar registrerat!</h2>
-      <p>Invänta nästa fråga på lärarens skärm...</p>
+      <h2>{{ uiLabels.Noteds }}</h2>
+      <p>{{ uiLabels.WaitingNextQuestion }}</p>
     </div>
 
     <!-- 3. Visas medan frågan är öppen -->

@@ -33,17 +33,17 @@
         </div>
       </div>
       <div class="answer-counter">
-        Antal svar: {{ totalSubmittedAnswers }}/{{ totalParticipants }} 
+        {{ uiLabels.AnswerCount }}: {{ totalSubmittedAnswers }}/{{ totalParticipants }} 
       </div>
-      <button v-on:click="revealResults">Visa svar</button>
+      <button v-on:click="revealResults">{{ uiLabels.showResults }}</button>
       </div>
       <div v-else>
         <BarsComponent v-bind:labels="currentQuestion.a" v-bind:data="submittedAnswers" />
-        <button v-on:click="nextQuestion">Nästa fråga</button>
+        <button v-on:click="nextQuestion">{{ uiLabels.nextQuestion }}</button>
       </div>
       </div>
     <div v-else>
-      <p>{{ lang === "sv" ? "Quizet är klart!" : "Quiz completed!" }}</p>
+      <p>{{ uiLabels.quizCompleted }}</p>
   </div>
 </template>
 

@@ -1,13 +1,8 @@
 {
-	"sales-pitch": "Simply. Great. Polling.",
-	"subHeading": "A simple polling tool",
 	"invite": "Invite participants with this link:",
 	"createPoll": "Create poll",
 	"participatePoll": "Join poll",
 	"question": "Question",
-	"randomCourseQuestion": "Generate random course question",
-	"changeLanguage": "Change to Swedish",
-	"about": "About",
 	"participateInPoll": "Participate in poll",
 	"individualQuiz": "Solo editon",
 	"classroomQuiz": "Classroom edition",
@@ -39,7 +34,24 @@
 	"CREATECLASSROOM": "Create a classroom",
 	"CREATECLASSROOMDESCRIPTION": "Make a quiz for your students",
 	"Question": "Question",
-	"Of": "of"
+	"Of": "of",
+	"Participants": "Participants",
+	"Waiting": " Waiting for participants to join..",
+	"WaitingStudent": "Waiting for host to start poll",
+	"SeeName": "Do you see your name on the screen?",
+	 "WaitingNextQuestion": "Wait for the teacher to change question..",
+
+	"AnswerCount": "Answer count",
+	"showResults": "Show results",
+	"nextQuestion": "Next question",
+	"quizCompleted": "Quiz completed!",
+	"findEngineer": "Find your engineering program",
+	"firstProgram": "First programme",
+     "secondProgram": "Second programme",
+	 "ClassroomLobby":"CLASSROOM LOBBY ",
+	 "Thanks":"Thank you for participating",
+	 "Noted": "Svar registrerat!"
+
 
 	
 }
