@@ -9,6 +9,7 @@
         </p>
 
       <h1>{{ currentQuestion.q }}</h1> <!-- visar frågan på sidan -->
+      <div v-if="!showResults">
       <div class="answers"> <!--alla fyra alternativ i en behållare-->
         <div v-for="(answer, index) in currentQuestion.a" :key="index" class="answer-options">
             <!--loppa igenom svaren-->
@@ -24,7 +25,12 @@
       <div class="answer-counter">
         Antal svar: {{ totalSubmittedAnswers }}/{{ totalParticipants }} 
       </div>
-      <button v-on:click="nextQuestion">Next question</button>
+      <button v-on:click="revealResults">Visa svar</button>
+      </div>
+      <div v-else>
+        <BarsComponent v-bind:labels="currentQuestion.a" v-bind:data="submittedAnswers" />
+        <button v-on:click="nextQuestion">Nästa fråga</button>
+      </div>
       </div>
     <div v-else>
       <p>{{ lang === "sv" ? "Quizet är klart!" : "Quiz completed!" }}</p>
@@ -32,12 +38,16 @@
 </template>
 
 <script>
+import BarsComponent from '@/components/BarsComponent.vue';
 import questions from '../../server/data/questions.json';
 import io from 'socket.io-client';
 const socket = io("localhost:3000");
 
 export default {
   name: 'ClassroomQuizView',
+  components: {
+    BarsComponent
+  },
 
   data: function () {
     return {
@@ -47,7 +57,8 @@ export default {
       uiLabels: {},
       pollId: "",
       participants: [], //alla elever som är med i quizet
-      submittedAnswers: {} //hur många som svarat på varje alternativ
+      submittedAnswers: {}, //hur många som svarat på varje alternativ
+      showResults: false
     }
   },
 
@@ -83,8 +94,10 @@ export default {
 
   methods: {
     nextQuestion: function () { //byta till nästa fråga
-       this.currentQuestionIndex++;
-       this.sendQuestion(); //skicka nästa fråga till servern
+      this.showResults = false;
+      this.submittedAnswers = {};
+      this.currentQuestionIndex++;
+      this.sendQuestion(); //skicka nästa fråga till servern
       
     },
 
@@ -93,8 +106,15 @@ export default {
             socket.emit("runQuestion", 
             {pollId: this.pollId, //skicka pollid och frågan
                  questionNumber: this.currentQuestionIndex});
+        } else {
+          socket.emit("endQuiz", { pollId: this.pollId });
         }
-    }
+    },
+
+    revealResults: function () {
+      this.showResults = true;
+      socket.emit("closeQuestion", { pollId: this.pollId });
+    },
 
 }}
 </script>
