@@ -8,7 +8,7 @@
     <router-link to="/classroom">
         <button>{{ uiLabels.classroomQuiz }}</button>
     </router-link>
-    <router-link to="/compare">
+    <router-link to="/jamfor">
         <button>{{ uiLabels.comparePrograms }}</button>
     </router-link>
     <button v-on:click="switchLanguage">
