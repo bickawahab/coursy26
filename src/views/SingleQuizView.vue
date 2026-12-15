@@ -108,7 +108,7 @@ export default {
         return;
       }
 
-      const selectedAnswer = question.a.find(a => a[this.lang] === answer);
+      const selectedAnswer = question.a[answer];
 
       if (!selectedAnswer) {
         return;
