@@ -1,8 +1,8 @@
 <template>
 <div class="wrapper">
   <div class="bar-container" v-for="(item, index) in labels" v-bind:key="'a' + index">
-    <div class="bar" v-bind:style="{height: ((data?.[item] || 0) * 20) + 'px'}">
-      <span> {{ data?.[item]||0 }} </span>
+    <div class="bar" v-bind:style="{height: ((data?.[index] || 0) * 20) + 'px'}">
+      <span> {{ data?.[index]||0 }} </span>
     </div>
     <div class="label"> 
       {{ item }}

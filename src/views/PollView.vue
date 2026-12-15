@@ -52,13 +52,13 @@ export default {
       question: { //aktuell fråga som visas
         q: "",
         a: [],
-         uiLabels: {},
-      lang: localStorage.getItem("lang") || "en"
       },
       pollId: "inactive poll",
       submittedAnswers: {},
       hasAnswered: false,
       quizFinished: false,
+      uiLabels: {},
+      lang: localStorage.getItem("lang") || "en"
     }
   },
   created: function () {
@@ -84,10 +84,11 @@ export default {
   },
   methods: {
     submitAnswer: function (answer) {
-      socket.emit("submitAnswer", {pollId: this.pollId, answer: answer});
+      if(this.hasAnswered) return;
       this.hasAnswered = true; // <--- NY RAD: gå till vänteskärmen direkt efter klick!
+      socket.emit("submitAnswer", {pollId: this.pollId, answer: answer});
+     
     
-      socket.emit("submitAnswer", {pollId: this.pollId, answer: answer})
     },
      switchLanguage: function(language) {
       this.lang = language;
