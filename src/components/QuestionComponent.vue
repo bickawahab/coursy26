@@ -3,10 +3,10 @@
   <p>{{ question.q }}</p>
 
   <button
-    v-for="a in question.a"
-    v-on:click="answer(a)"
-    v-bind:key="a"
-    v-bind:class="{ 'selected-answer': a === selectedAnswer }"
+    v-for="(a, index) in question.a"
+    v-on:click="answer(index)"
+    v-bind:key="index"
+    v-bind:class="{ 'selected-answer': index === selectedAnswer }"
   >
     {{ a }}
   </button>
@@ -19,7 +19,7 @@ export default {
   props: {
     question: Object,
     selectedAnswer: {
-      type: String,
+      type: Number,
       default: null
     }
   },
