@@ -30,6 +30,8 @@
 	"singleNote": "Det finns inga rätt eller fel svar.",
 	"WelcomeMultiPlayer": "Välkommen till detta klassrumsquiz! Vänligen skriv in ditt namn för att delta i enkäten.",
 	"ThisClassroomQuiz": "Klassrums ID",
+	"singleQuizResultTitle": "Dessa program matchar dig bäst",
+	"singleQuizResultSubtitle": "Här är två civilingejörsutbildningar som matchar dina färdigheter bäst",
 
 	"QUIZFORCLASSROOM": "QUIZ FÖR KLASSRUM",
 	"JOINACLASSROOM": "Gå med i ett klassrum",

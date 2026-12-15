@@ -70,11 +70,15 @@
 
 <script>
 import io from 'socket.io-client';
+import programNames from '../../server/data/program_names_sv.json';
+import programNames from '../../server/data/program_names_en.json';
 const socket = io();
 
 export default {
   data() {
-  const programs = ["Program A", "Program B", "Test för att byta"]
+  const programs = Object.values(programNames)
+  .flat()
+  .filter(name => name.startsWith("Civilingenjörsprogrammet"))
   const { left, right } = this.$route.query
 
   return {
@@ -104,5 +108,6 @@ export default {
 </script>
 
 <style scoped>
+
 
 </style>
