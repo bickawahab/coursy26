@@ -1,4 +1,4 @@
-//Första sidan
+<!-- Första sidan på hemsidan -->
 <template>
     <h1>{{ uiLabels.homeHeading }}</h1>
     <p>{{ uiLabels.homeSubHeading }}</p>
@@ -7,6 +7,9 @@
     </router-link>
     <router-link to="/classroom">
         <button>{{ uiLabels.classroomQuiz }}</button>
+    </router-link>
+    <router-link to="/jamfor">
+        <button>{{ uiLabels.comparePrograms }}</button>
     </router-link>
     <button v-on:click="switchLanguage">
         {{ uiLabels.changeLanguage }}</button>

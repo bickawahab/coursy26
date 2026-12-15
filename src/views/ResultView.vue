@@ -1,3 +1,4 @@
+<!--resultat på lärarens skärm -->
 <template>
   <div>
     lang: {{ lang }}

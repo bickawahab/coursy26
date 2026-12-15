@@ -1,3 +1,4 @@
+<!--väntar på att hosten startar pollen-->
 <template>
   <div>
    <p>{{ this.uiLabels.ThisClassroomQuiz }}: {{ pollId }}</p>
@@ -10,10 +11,7 @@
     </div>
     <div v-if="joined">
       <p>Waiting for host to start poll</p>
-      <p>players:</p>
-      <p v-for="participant in participants">
-        {{ participant.name }}
-      </p>
+      <p>Do you see your name on the screen?</p>
   </div>
   </div>
 </template>
@@ -38,7 +36,9 @@ export default {
     this.pollId = this.$route.params.id;
     socket.on( "uiLabels", labels => this.uiLabels = labels );
     socket.on( "participantsUpdate", p => this.participants = p );
-    socket.on( "startPoll", () => this.$router.push("/poll/" + this.pollId) );
+    socket.on( "startPoll", () => //lyssnar efter startPoll
+    this.$router.push("/poll/" + this.pollId) );
+    //navigerar till pollvyn med det aktuella pollid
     socket.emit( "joinPoll", this.pollId );
     socket.emit( "getUILabels", this.lang );
   },

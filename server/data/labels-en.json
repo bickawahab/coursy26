@@ -31,5 +31,10 @@
 	"startQuiz": "Start quiz",
 	"singleNote": "There are no right or wrong answers.",
 	"WelcomeMultiPlayer": "Welcome to this classroom quiz! Please enter your name to join the poll.",
-	"ThisClassroomQuiz": "Classroom ID"
+	"ThisClassroomQuiz": "Classroom ID",
+
+	"Question": "Question",
+	"Of": "of"
+
+	
 }

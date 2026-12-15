@@ -29,11 +29,11 @@ Data.prototype.pollExists = function (pollId) {
   return typeof this.polls[pollId] !== "undefined"
 }
 
-Data.prototype.createPoll = function(pollId, lang="en") {
+Data.prototype.createPoll = function(pollId, lang="en", questions=[]) {
   if (!this.pollExists(pollId)) {
     let poll = {};
     poll.lang = lang;  
-    poll.questions = [];
+    poll.questions = questions;
     poll.answers = [];
     poll.participants = [];
     poll.currentQuestion = 0;              
@@ -102,7 +102,7 @@ Data.prototype.submitAnswer = function(pollId, answer) {
     if (typeof answers !== 'object') {
       answers = {};
       answers[answer] = 1;
-      poll.answers.push(answers);
+      poll.answers[poll.currentQuestion] = answers;
     }
     // create answer property if that specific answer has not yet been submitted
     else if (typeof answers[answer] === 'undefined') {

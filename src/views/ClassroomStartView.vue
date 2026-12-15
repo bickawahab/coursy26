@@ -1,4 +1,7 @@
-//Första sidan klassrum
+<!--
+Sidan där man väljer om man ska gå med i gemensamt 
+quiz eller skapa ett eget quiz.
+-->
 <template>
   <header>
     <div v-bind:class="['hamburger', {'close': !hideNav}]" 

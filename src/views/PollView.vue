@@ -1,3 +1,4 @@
+<!--Vyn där elevens svarar på frågorna-->
 <template>
   <div>
     {{pollId}}
@@ -21,7 +22,7 @@ export default {
   },
   data: function () {
     return {
-      question: {
+      question: { //aktuell fråga som visas
         q: "",
         a: []
       },
@@ -31,7 +32,7 @@ export default {
   },
   created: function () {
     this.pollId = this.$route.params.id;
-    socket.on( "questionUpdate", q => this.question = q );
+    socket.on( "questionUpdate", q => this.question = q ); //lyssnar efter uppdateringar av frågan
     socket.on( "submittedAnswersUpdate", answers => this.submittedAnswers = answers );
     socket.on( "uiLabels", labels => this.uiLabels = labels );
     socket.emit( "getUILabels", this.lang );
