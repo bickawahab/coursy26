@@ -1,5 +1,5 @@
 <template>
-  <main>
+  <main class="result-page">
      <div class="switch-language">
     <button v-on:click="switchLanguage('sv')" aria-label="Svenska" > 
       <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Flag_of_Sweden.svg/1280px-Flag_of_Sweden.svg.png?utm_source=sv.wikipedia.org&utm_campaign=index&utm_content=thumbnail">
@@ -13,7 +13,8 @@
 
     <header class="result-header">
       <h1>{{ uiLabels.singleQuizResultTitle }}</h1>
-      <p>{{ uiLabels.singleQuizResultSubtitle }}</p>
+      <p>
+        <h3>{{ uiLabels.singleQuizResultSubtitle }}</h3></p>
     </header>
 
     <ul class="program-list">
@@ -23,6 +24,7 @@
     </ul>
 
     <RouterLink
+        v-if="programs.length === 2"
         :to="{
             path: '/jamfor',
             query: { left: programs[0], right: programs[1] }
@@ -46,7 +48,7 @@ const { interestsByQuestion, subjectsByInterest } = matching;
 export default {
   data() {
     return {
-      programs: ["Program A", "Program B"],
+      programs: [],
       uiLabels: {},
       lang: localStorage.getItem("lang") || "en",
     
@@ -75,6 +77,9 @@ export default {
 }
       // Sortera programmen från högst till lägst totalpoäng.
       const ranking = [...totalsByProgram.values()].sort((a, b) => b.score - a.score);
+      
+      //visar de programmen som fått högst matchningspoängen
+      this.programs = ranking.slice(0, 2).map(program => program.name);
 
       console.table(ranking.map(program => ({
         Program: program.name,
@@ -157,3 +162,17 @@ switchLanguage: function (language) {
   }
 }
 </script>
+
+<style scoped>
+.program-card {
+  background: #f5f5f5;
+  padding: 12px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+}
+
+.program-list {
+  list-style: none;
+  padding-left: 0;
+}
+</style>
