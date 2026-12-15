@@ -26,10 +26,10 @@ quiz eller skapa ett eget quiz.
   <section>
   <h2>{{ uiLabels.JOINACLASSROOM }}</h2>
   <label>
-    <p>
-      <h4>{{ uiLabels.WRITEPOLLID }}</h4>
-      </p>
-    <input type="text" v-model="newPollId" placeholder="Poll-ID">
+
+  <span>{{ uiLabels.WRITEPOLLID }}</span>
+
+  <input type="text" v-model="newPollId" placeholder="Poll-ID">
   </label>
   <!-- istället för att skickas vidare direkt med router-link kontrollerar vi id med en metod -->
    <button v-on:click="controllPollId"> <!--lyssnar efter klick, anropar controllPollId-->
