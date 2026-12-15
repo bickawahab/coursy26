@@ -32,7 +32,9 @@
 import io from 'socket.io-client'; 
 import courses from '../../server/data/all_courses.json';
 import programNames from '../../server/data/program_names_sv.json';
+import matching from '../../server/data/matching.json';
 const socket = io();
+const { interestsByQuestion, subjectsByInterest } = matching;
 
 export default {
   data() {
@@ -48,26 +50,6 @@ export default {
   created: function () {
     socket.on( "uiLabels", labels => this.uiLabels = labels );
     socket.emit( "getUILabels", this.lang );
-
-  // Nycklarna är svarsalternativens ID:n. Svar 3, dvs. Programmering ->>> Data och IT.
-  const interestsByQuestion = {
-  1: {
-    1: "Matematik",
-    2: "Fysik",
-    3: "Data och IT",
-    4: "Kemi",
-    5: "Biologi",
-    6: "Teknik",
-    7: "Samhällsvetenskap",
-    8: "Företagsekonomi"
-  },
-
-  2: {
-    1: "Teknik",
-    2: "Miljö",
-    3: "Ekonomi"
-  }
-};
 
     // Gå igenom elevens sparade svar och slå upp vad varje svar betyder.
       for (const answer of this.quizAnswers) {
@@ -96,39 +78,6 @@ export default {
 
         // Plocka ut programkoden och det första namnet i namnlistan.
         .map(([code, [name]]) => ({ code, name }));
-
-  // Koppla quizets intressen till ämnesklassificeringarna i kursdatan.
-  const subjectsByInterest = {
-  "Data och IT": [
-    "Datavetenskap",
-    "Dataanalys",
-    "Människa-datorinteraktion",
-    "Bildanalys och maskininlärning"],
-
-  "Matematik": ["Matematik", "Tillämpad beräkningsvetenskap"],
-
-  "Fysik": ["Fysik", "Biofysik", "Kvantteknologi"],
-
-  //Första Kemi är elevens intresse, och andra Kemi är etiketten som koden söker efter.
-  "Kemi": ["Kemi"],
-
-  "Biologi": ["Biologi"],
-
-  "Teknik": ["Teknik", "Elektroteknik", "Inbyggda system", "Materialteknik"],
-
-  "Samhällsvetenskap": [
-  "System i teknik och samhälle",
-  "Idéhistoria",
-  "Samhällsgeografi",
-  "Ekonomisk historia"],
-
-  "Företagsekonomi": ["Företagsekonomi", "Industriell teknik"],
-
-  "Miljö": ["Geovetenskap", "Vattenteknik"],
-
-  "Ekonomi": ["Företagsekonomi", "Industriell teknik", "Ekonomisk historia"]
-
-};
 
 // Hämta ämnena för det intresse som eleven valde.
 const matchingSubjects = subjectsByInterest[interest]; // ex. matematik -> matematik, och tillämpad beräkningsvetenslap
