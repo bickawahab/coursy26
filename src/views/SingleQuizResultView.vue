@@ -51,16 +51,28 @@ export default {
     socket.on( "uiLabels", labels => this.uiLabels = labels );
     socket.emit( "getUILabels", this.lang );
 
+    const totalsByProgram = new Map();
     // Gå igenom elevens sparade svar och slå upp vad varje svar betyder.
       for (const answer of this.quizAnswers) {
       const interest = interestsByQuestion[answer.questionId]?.[answer.answerId];
 
-    // Kör matchningen för de frågor och svar som vi har kopplat till intressen.
-      if (interest) {
-        console.log(`Elevens intresse från fråga ${answer.questionId}:`, interest);
-        this.compareProgramsForInterest(interest);
-    }
+    // Hoppa över svar som ännu saknar en koppling i matching.json.
+      if (!interest) continue;
+
+      for (const { code, name, score } of this.compareProgramsForInterest(interest)) {
+      // Hämta samma programs tidigare poäng. Börja på noll första gången.
+      const previousScore = totalsByProgram.get(code)?.score ?? 0;
+      totalsByProgram.set(code, { name, score: previousScore + score });
   }
+}
+      // Sortera programmen från högst till lägst totalpoäng.
+      const ranking = [...totalsByProgram.values()].sort((a, b) => b.score - a.score);
+
+      console.table(ranking.map(program => ({
+        Program: program.name,
+        Totalpoäng: Number(program.score.toFixed(1))
+
+})));
 },
 
   methods: {
@@ -68,6 +80,7 @@ export default {
   //Funktionen i sin helhet. Går igenom varje program och dess obligatoriska kurser. För varje kurs räknar matchingCount hur många av kursens ämnesetiketter som matchar elevens intresse.
 
     compareProgramsForInterest: function (interest) {
+      const programScores = [];
 
       // Object.entries gör om namnfilen till en lista med par av programkod och namnlista.
         const programs = Object.entries(programNames)
@@ -125,9 +138,11 @@ const matchingSubjects = subjectsByInterest[interest]; // ex. matematik -> matem
     // Gör om andelen matchande högskolepoäng till en poäng på skalan 0–100.
     const score = 100 * 	matchingCredits / totalCredits;
 
-    // Visa en decimal i konsolen. Själva värdet i score är fortfarande ett tal.
-    console.log(`${program.name}: ${score.toFixed(1)} matchningspoäng`);
+    // Spara programmets poäng för det här intresset.
+    programScores.push({ code: program.code, name: program.name, score });
   }
+    // Skicka tillbaka alla programpoäng till created().
+    return programScores;
 },
     switchLanguage: function() {
       if (this.lang === "en") {

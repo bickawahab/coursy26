@@ -11,9 +11,11 @@
       "8": "Ekonomi"
     },
     "2": {
-      "1": "Teknik",
-      "2": "Miljö",
-      "3": "Ekonomi"
+      "1": "Miljö",
+      "2": "Elektronik",
+      "3": "Data och IT",
+      "4": "Material",
+      "5": "Ekonomi"
     }
   },
   "subjectsByInterest": {
@@ -34,6 +36,8 @@
       "Samhällsgeografi",
       "Ekonomisk historia"
     ],
+    "Elektronik": ["Elektroteknik", "Inbyggda system"],
+    "Material": ["Materialteknik", "Materialvetenskap"],
     "Miljö": ["Geovetenskap", "Vattenteknik"],
     "Ekonomi": ["Företagsekonomi", "Industriell teknik", "Ekonomisk historia"]
   }
