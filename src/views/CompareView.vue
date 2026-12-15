@@ -17,7 +17,7 @@
 
 <div class="comparison">
       <section class="program-field">
-        <h2 v-if="leftProgram">{{ leftProgram }}</h2>
+        <h2 v-if="leftProgram">{{ programNames[leftProgram][0] }}</h2>
 
         <button v-if="!editingLeft" type="button" @click="editingLeft = true">
           {{ leftProgram ? uiLabels.changeProgram : uiLabels.chooseProgram }}
@@ -31,7 +31,7 @@
         >
             <option value="" disabled>{{ uiLabels.chooseProgram }}</option>
             <option v-for="program in programs" :key="program" :value="program">
-              {{ program }}
+              {{ programNames[program][0] }}
             </option>
         </select>
         <button type="button" @click="editingLeft = false">
@@ -41,7 +41,7 @@
     </section>
 
     <section class="program-field">
-      <h2 v-if="rightProgram">{{ rightProgram }}</h2>
+      <h2 v-if="rightProgram">{{ programNames[rightProgram][0] }}</h2>
 
       <button v-if="!editingRight" type="button" @click="editingRight = true">
         {{ rightProgram ? uiLabels.changeProgram : uiLabels.chooseProgram }}
@@ -55,7 +55,7 @@
         >
           <option value="" disabled>{{ uiLabels.chooseProgram }}</option>
           <option v-for="program in programs" :key="program" :value="program">
-            {{ program }}
+            {{ programNames[program][0]}}
           </option>
         </select>
         <button type="button" @click="editingRight = false">
@@ -70,15 +70,15 @@
 
 <script>
 import io from 'socket.io-client';
-import programNames from '../../server/data/program_names_sv.json';
-import programNames from '../../server/data/program_names_en.json';
+import programNamesSv from '../../server/data/program_names_sv.json';
+import programNamesEn from '../../server/data/program_names_en.json';
 const socket = io();
 
 export default {
   data() {
-  const programs = Object.values(programNames)
-  .flat()
-  .filter(name => name.startsWith("Civilingenjörsprogrammet"))
+  const programs = Object.keys(programNamesSv) //hämtar programkoden
+  .filter(code => programNamesSv[code][0]
+  .startsWith("Civilingenjörsprogrammet"));
   const { left, right } = this.$route.query
 
   return {
@@ -89,6 +89,14 @@ export default {
     rightProgram: programs.includes(right) ? right : "",
     uiLabels: {},
     lang: localStorage.getItem("lang") || "en"
+  }
+},
+
+computed: {
+  programNames: function (){
+    return this.lang === "sv"
+    ? programNamesSv
+    : programNamesEn
   }
 },
 
