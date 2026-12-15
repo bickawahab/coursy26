@@ -23,9 +23,17 @@
       "en": "What would you prefer to work with?"
     },
     "a": [
-      { "id": 1, "sv": "Teknik", "en": "Technology" },
-      { "id": 2, "sv": "Miljö", "en": "Environment" },
-      { "id": 3, "sv": "Ekonomi", "en": "Economics" }
+      { "id": 1, "sv": "Ta vattenprover i en sjö för att lista ut varför den är grön",
+                  "en": "Take water samples from a lake to figure out why it has turned green" },
+      { "id": 2, "sv": "Bygga självkörande bilar",
+                  "en": "Build self-driving cars" },
+      { "id": 3, "sv": "Programmera en oövervinnlig schackmästare", 
+                 "en": "Program an unbeatable chess engine" },
+      { "id": 4, "sv": "Uppfinna ett mobilskal som klarar att tappas på asfalt",
+                 "en": "Invent a phone case that can survive a drop onto asphalt"},
+      { "id": 5, "sv": "Ta reda på varför en second hand-butik är full av besökare men nästan ingen handlar",
+      "en": "Find out why a second-hand shop is full of visitors but hardly anyone buys anything"
+    }
     ]
   },
   {
@@ -35,10 +43,20 @@
       "en": "What would you prefer to develop?"
     },
     "a": [
-      { "id": 1, "sv": "Nya läkemedel", "en": "New medicines" },
-      { "id": 2, "sv": "Hållbara material", "en": "Sustainable materials" },
-      { "id": 3, "sv": "Digitala tjänster", "en": "Digital services" },
-      { "id": 4, "sv": "Energisystem", "en": "Energy systems" }
+      { "id": 1, "sv": "En ny medicin som bara attackerar sjuka celler i kroppen och lämnar resten ifred.", 
+                 "en": "A new drug that targets only diseased cells in the body and leaves the rest alone." },
+
+      { "id": 2, "sv": "En app eller ett spel som miljontals människor använder varje dag",
+                 "en": "An app or game that millions of people use every day" },
+
+      { "id": 3, "sv": "En ny typ av solcell eller ett super-batteri som lagrar el i flera veckor.", 
+                 "en": "A new type of solar cell or a super-battery that stores electricity for several weeks." },
+
+      { "id": 4, "sv": "En hållbar stadsdel där teknik, kollektivtrafik och människor samspelar smidigt.",
+                 "en": "A sustainable neighborhood where technology, public transportation, and people work together seamlessly." },
+      
+      { "id": 5, "sv": "Ett helt nytt, biologiskt nedbrytbart tyg som ersätter plast i kläder.",
+                 "en": "A brand-new, biodegradable fabric that replaces plastic in clothing." }
     ]
   },
   {

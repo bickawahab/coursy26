@@ -1,5 +1,5 @@
 <template>
-  <main>
+  <main class="result-page">
      <div class="switch-language">
     <button v-on:click="switchLanguage('sv')" aria-label="Svenska" > 
       <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Flag_of_Sweden.svg/1280px-Flag_of_Sweden.svg.png?utm_source=sv.wikipedia.org&utm_campaign=index&utm_content=thumbnail">
@@ -13,7 +13,8 @@
 
     <header class="result-header">
       <h1>{{ uiLabels.singleQuizResultTitle }}</h1>
-      <p>{{ uiLabels.singleQuizResultSubtitle }}</p>
+      <p>
+        <h3>{{ uiLabels.singleQuizResultSubtitle }}</h3></p>
     </header>
 
     <ul class="program-list">
@@ -23,6 +24,7 @@
     </ul>
 
     <RouterLink
+        v-if="programs.length === 2"
         :to="{
             path: '/jamfor',
             query: { left: programs[0], right: programs[1] }
@@ -46,7 +48,7 @@ const { interestsByQuestion, subjectsByInterest } = matching;
 export default {
   data() {
     return {
-      programs: ["Program A", "Program B"],
+      programs: [],
       uiLabels: {},
       lang: localStorage.getItem("lang") || "en",
     
@@ -59,20 +61,36 @@ export default {
     socket.on( "uiLabels", labels => this.uiLabels = labels );
     socket.emit( "getUILabels", this.lang );
 
+    const totalsByProgram = new Map();
     // Gå igenom elevens sparade svar och slå upp vad varje svar betyder.
       for (const answer of this.quizAnswers) {
       const interest = interestsByQuestion[answer.questionId]?.[answer.answerId];
 
-    // Kör matchningen för de frågor och svar som vi har kopplat till intressen.
-      if (interest) {
-        console.log(`Elevens intresse från fråga ${answer.questionId}:`, interest);
-        this.compareProgramsForInterest(interest);
-    }
+    // Hoppa över svar som ännu saknar en koppling i matching.json.
+      if (!interest) continue;
+
+      for (const { code, name, score } of this.compareProgramsForInterest(interest)) {
+      // Hämta samma programs tidigare poäng. Börja på noll första gången.
+      const previousScore = totalsByProgram.get(code)?.score ?? 0;
+      totalsByProgram.set(code, { name, score: previousScore + score });
   }
+}
+      // Sortera programmen från högst till lägst totalpoäng.
+      const ranking = [...totalsByProgram.values()].sort((a, b) => b.score - a.score);
+      
+      //visar de programmen som fått högst matchningspoängen
+      this.programs = ranking.slice(0, 2).map(program => program.name);
+
+      console.table(ranking.map(program => ({
+        Program: program.name,
+        Totalpoäng: Number(program.score.toFixed(1))
+
+})));
 },
 
   methods: {
     compareProgramsForInterest: function (interest) {
+      const programScores = [];
 
       // Object.entries gör om namnfilen till en lista med par av programkod och namnlista.
         const programs = Object.entries(programNames)
@@ -130,9 +148,11 @@ const matchingSubjects = subjectsByInterest[interest]; // ex. matematik -> matem
     // Gör om andelen matchande högskolepoäng till en poäng på skalan 0–100.
     const score = 100 * 	matchingCredits / totalCredits;
 
-    // Visa en decimal i konsolen. Själva värdet i score är fortfarande ett tal.
-    console.log(`${program.name}: ${score.toFixed(1)} matchningspoäng`);
+    // Spara programmets poäng för det här intresset.
+    programScores.push({ code: program.code, name: program.name, score });
   }
+    // Skicka tillbaka alla programpoäng till created().
+    return programScores;
 },
 switchLanguage: function (language) {
   this.lang = language;
@@ -142,3 +162,17 @@ switchLanguage: function (language) {
   }
 }
 </script>
+
+<style scoped>
+.program-card {
+  background: #f5f5f5;
+  padding: 12px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+}
+
+.program-list {
+  list-style: none;
+  padding-left: 0;
+}
+</style>

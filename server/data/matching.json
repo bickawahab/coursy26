@@ -11,9 +11,18 @@
       "8": "Ekonomi"
     },
     "2": {
-      "1": "Teknik",
-      "2": "Miljö",
-      "3": "Ekonomi"
+      "1": "Miljö",
+      "2": "Elektronik",
+      "3": "Data och IT",
+      "4": "Material",
+      "5": "Ekonomi"
+    },
+    "3": {
+      "1": "Läkemedel",
+      "2": "Data och IT",
+      "3": "Energi",
+      "4": "Samhällsvetenskap",
+      "5": "Material"
     }
   },
   "subjectsByInterest": {
@@ -29,11 +38,11 @@
     "Finansiell matematik",
     "Matematik (huvudområde vid SLU: Matematisk statistik)"
   ],
-    "Material": ["Materialteknik", "Materialvetenskap"],
     "Fysik": ["Fysik", "Biofysik", "Kvantteknologi"],
     "Kemi": ["Kemi", "Farmaceutisk kemi", "Läkemedelsutveckling"],
     "Biologi": ["Biologi", "Farmaceutisk vetenskap", "Läkemedelsanvändning"],
     "Teknik": ["Teknik", "Elektroteknik", "Inbyggda system", "Materialteknik"],
+
     "Samhällsvetenskap": [
       "System i teknik och samhälle",
       "Idéhistoria",
