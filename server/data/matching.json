@@ -31,8 +31,8 @@
   ],
     "Material": ["Materialteknik", "Materialvetenskap"],
     "Fysik": ["Fysik", "Biofysik", "Kvantteknologi"],
-    "Kemi": ["Kemi"],
-    "Biologi": ["Biologi"],
+    "Kemi": ["Kemi", "Farmaceutisk kemi", "Läkemedelsutveckling"],
+    "Biologi": ["Biologi", "Farmaceutisk vetenskap", "Läkemedelsanvändning"],
     "Teknik": ["Teknik", "Elektroteknik", "Inbyggda system", "Materialteknik"],
     "Samhällsvetenskap": [
       "System i teknik och samhälle",
@@ -48,11 +48,6 @@
     "Hållbar utveckling",
     "Miljövetenskap (huvudområde vid SLU)"
   ],
-    "Ekonomi": ["Företagsekonomi", "Industriell teknik", "Ekonomisk historia"],
-    "Läkemedel": [
-    "Farmaceutisk kemi",
-    "Farmaceutisk vetenskap",
-    "Läkemedelsanvändning",
-    "Läkemedelsutveckling" ]
+    "Ekonomi": ["Företagsekonomi", "Industriell teknik", "Ekonomisk historia"]
   }
 }
