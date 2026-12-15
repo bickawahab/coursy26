@@ -64,9 +64,6 @@ export default {
 },
 
   methods: {
-
-  //Funktionen i sin helhet. Går igenom varje program och dess obligatoriska kurser. För varje kurs räknar matchingCount hur många av kursens ämnesetiketter som matchar elevens intresse.
-
     compareProgramsForInterest: function (interest) {
 
       // Object.entries gör om namnfilen till en lista med par av programkod och namnlista.
@@ -78,78 +75,6 @@ export default {
 
         // Plocka ut programkoden och det första namnet i namnlistan.
         .map(([code, [name]]) => ({ code, name }));
-
-  // Koppla quizets intressen till ämnesklassificeringarna i kursdatan.
-    const subjectsByInterest = {
-  "Data och IT": [
-    "Datavetenskap",
-    "Dataanalys",
-    "Människa-datorinteraktion",
-    "Bildanalys och maskininlärning"
-  ],
-
-  "Matematik": [
-    "Matematik",
-    "Tillämpad beräkningsvetenskap",
-    "Finansiell matematik",
-    "Matematik (huvudområde vid SLU: Matematisk statistik)"
-  ],
-
-  "Fysik": ["Fysik", "Biofysik", "Kvantteknologi"],
-
-  "Kemi": ["Kemi"],
-
-  "Biologi": [
-    "Biologi",
-    "Bioinformatik",
-    "Molekylär bioteknik",
-    "Tillämpad bioteknik"
-  ],
-
-  "Teknik": [
-    "Teknik",
-    "Elektroteknik",
-    "Inbyggda system",
-    "Materialteknik",
-    // Skrivvarianter som den nuvarande rensningen lämnar kvar.
-    "Teknik A1F Ges i period 1",
-    "Teknik Axx"
-  ],
-
-  "Elektronik": ["Elektroteknik", "Inbyggda system"],
-
-  "Material": ["Materialteknik", "Materialvetenskap"],
-
-  "Energi": ["Energiteknik", "Förnybar elproduktion", "Batteriteknik"],
-
-  "Samhällsvetenskap": [
-    "System i teknik och samhälle",
-    "Idéhistoria",
-    "Samhällsgeografi",
-    "Ekonomisk historia",
-    "Kulturgeografi",
-    "Teoretisk filosofi"
-  ],
-
-  "Företagsekonomi": ["Företagsekonomi", "Industriell teknik"], // ta bort
-
-  "Miljö": [
-    "Geovetenskap",
-    "Vattenteknik",
-    "Geovetenskap (huvudområde vid SLU: Markvetenskap)",
-    "Hållbar utveckling",
-    "Miljövetenskap (huvudområde vid SLU)"
-  ],
-
-  "Ekonomi": ["Företagsekonomi", "Industriell teknik", "Ekonomisk historia"],
-
-  "Läkemedel": [
-    "Farmaceutisk kemi",
-    "Farmaceutisk vetenskap",
-    "Läkemedelsanvändning",
-    "Läkemedelsutveckling"
-  ]
-};
 
 // Hämta ämnena för det intresse som eleven valde.
 const matchingSubjects = subjectsByInterest[interest]; // ex. matematik -> matematik, och tillämpad beräkningsvetenslap
