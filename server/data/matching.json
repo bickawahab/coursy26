@@ -25,7 +25,13 @@
       "Människa-datorinteraktion",
       "Bildanalys och maskininlärning"
     ],
-    "Matematik": ["Matematik", "Tillämpad beräkningsvetenskap"],
+    "Matematik": [
+    "Matematik",
+    "Tillämpad beräkningsvetenskap",
+    "Finansiell matematik",
+    "Matematik (huvudområde vid SLU: Matematisk statistik)"
+  ],
+    "Material": ["Materialteknik", "Materialvetenskap"],
     "Fysik": ["Fysik", "Biofysik", "Kvantteknologi"],
     "Kemi": ["Kemi"],
     "Biologi": ["Biologi"],

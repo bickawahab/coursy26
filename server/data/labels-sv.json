@@ -1,28 +1,26 @@
 {
-	"sales-pitch": "Svar. Helt. Enkelt.",
-	"subHeading": "Ett enkelt enkätverktyg",
+	
 	"invite": "Bjud in deltagare med den här länken:",
 	"createPoll": "Skapa röstning",
 	"participatePoll": "Delta i röstning",
 	"question": "Fråga",
-	"randomCourseQuestion": "Skapa slumpad kursfråga",
-	"changeLanguage": "Change to English",
-	"about": "Om oss",
 	"participateInPoll": "Delta i enkäten",
 	"individualQuiz": "Enkelperson quiz",
 	"classroomQuiz": "Klassrums quiz",
-	"homeHeading": "Vilken civilingegörs utbildning passar dig?",
-	"homeSubHeading": "Känner du dig osäker? Gör detta quiz!",
-	"singleQuizResultTitle": "Dina programförslag",
-	"singleQuizResultSubtitle": "Här är de två civilingenjörsprogrammen som bäst passar dina intressen och färdigheter!",
-	
+	"homeHeading": "Vilken civilingenjör är du?",
+	"homeSubHeading": "Svara på frågor om dina intressen och upptäck vilka utbildningar som passar just dig.",
+	"homeClassroomDescription": "För elever och lärare.",
+	"homeCompareDescription": "Utforska utbildningarnas innehåll.",
+	"homeContinue": "Gå vidare",
+	"homeCompareAction": "Jämför direkt",
+
 	"comparePrograms": "Jämför utbildningar",
 
 	"chooseProgram": "Lägg till ett program",
 	"changeProgram": "Byt program",
 	"cancelProgramChange": "Avbryt",
 	"backToHome": "Tillbaka till startsidan",
-	"singleHeading": "Vilken civilingenjör är du?",
+	"singleHeading": "Vilken civilingenjörsutbildning passar dig?",
 	"singleDescription": "Hitta utbildningen som passar dina intressen!",
 	"quizInstructions": "Så fungerar quizet",
 	"singleInstruction1": "Svara på frågor om dina intressen.",
@@ -32,7 +30,33 @@
 	"singleNote": "Det finns inga rätt eller fel svar.",
 	"WelcomeMultiPlayer": "Välkommen till detta klassrumsquiz! Vänligen skriv in ditt namn för att delta i enkäten.",
 	"ThisClassroomQuiz": "Klassrums ID",
+	"singleQuizResultTitle": "Dessa program matchar dig bäst",
+	"singleQuizResultSubtitle": "Här är två civilingejörsutbildningar som matchar dina färdigheter bäst",
+
+	"QUIZFORCLASSROOM": "QUIZ FÖR KLASSRUM",
+	"JOINACLASSROOM": "Gå med i ett klassrum",
+	"WRITEPOLLID": "Skriv in poll-ID:t som din lärare har gett dig",
+	"CREATECLASSROOM": "Skapa ett klassrum",
+	"CREATECLASSROOMDESCRIPTION": "Skapa en quiz för dina studenter",
 
 	"Question": "Fråga",
-	"Of": "av"
+	"Of": "av",
+	"AnswerCount": "Antal svar",
+	"showResults": "Visa svar",
+	"nextQuestion": "Nästa fråga",
+	"quizCompleted": "Quizet är klart!",
+	"Participants": "Deltagare",
+	 "Waiting": "Väntar på att alla deltagare går med....",
+	 "WaitingStudent": "Väntar på att läraren ska starta omröstningen",
+	 "SeeName": "Ser du ditt namn på tavlan?",
+	 "WaitingNextQuestion": "Invänta nästa fråga på lärarens skärm..",
+
+	"findEngineer": "Hitta din civilingenjörsutbildning",
+	"firstProgram": "Första programmet",
+	"secondProgram": "Andra programmet",
+	 "ClassroomLobby":"CLASSROOM LOBBY ",
+	 "Thanks": "participating",
+	 "Noted": "Answer noted"
+	 
+	
 }

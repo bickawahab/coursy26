@@ -51,6 +51,14 @@ socket.on('checkPoll', function(pollId, callback) {
     io.to(d.pollId).emit('submittedAnswersUpdate', data.getSubmittedAnswers(d.pollId));
   });
 
+  socket.on('closeQuestion', function(d) {
+  io.to(d.pollId).emit('questionClosed');
+});
+
+  socket.on('endQuiz', function(d) {
+  io.to(d.pollId).emit('quizEnded');
+});
+
   socket.on('submitAnswer', function(d) {
     data.submitAnswer(d.pollId, d.answer);
     io.to(d.pollId).emit('submittedAnswersUpdate', data.getSubmittedAnswers(d.pollId));

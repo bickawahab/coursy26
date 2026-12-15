@@ -1,18 +1,17 @@
 {
-	"sales-pitch": "Simply. Great. Polling.",
-	"subHeading": "A simple polling tool",
 	"invite": "Invite participants with this link:",
 	"createPoll": "Create poll",
 	"participatePoll": "Join poll",
 	"question": "Question",
-	"randomCourseQuestion": "Generate random course question",
-	"changeLanguage": "Change to Swedish",
-	"about": "About",
 	"participateInPoll": "Participate in poll",
 	"individualQuiz": "Solo editon",
-	"classroomQuiz": "Classroom edition",
-	"homeHeading": "Which engineering program suits you?",
-	"homeSubHeading": "Are you unsure? Take this quiz!",
+	"classroomQuiz": "Classroom quiz",
+	"homeHeading": "Which engineering programme suits you?",
+	"homeSubHeading": "Answer questions about your interests and discover which programmes suit you.",
+	"homeClassroomDescription": "For students and teachers.",
+	"homeCompareDescription": "Explore the content of different programmes.",
+	"homeContinue": "Continue",
+	"homeCompareAction": "Compare now",
 	"singleQuizResultTitle": "Your suggested programmes",
 	"singleQuizResultSubtitle": "Here are the two engineering programs that best suit your interests and skills!",
 	
@@ -22,7 +21,7 @@
 	"changeProgram": "Change programme",
 	"cancelProgramChange": "Cancel",
 	"backToHome": "Back to home",
-	"singleHeading": "Which engineering program suits you?",
+	"singleHeading": "Which engineering programme suits you?",
 	"singleDescription": "Find the program that matches your interests!",
 	"quizInstructions": "How the quiz works",
 	"singleInstruction1": "Answer questions about your interests.",
@@ -33,8 +32,30 @@
 	"WelcomeMultiPlayer": "Welcome to this classroom quiz! Please enter your name to join the poll.",
 	"ThisClassroomQuiz": "Classroom ID",
 
+	"QUIZFORCLASSROOM": "QUIZ FOR CLASSROOM",
+	"JOINACLASSROOM": "Join a classroom",
+	"WRITEPOLLID": "Write the poll-ID your teacher has given you",
+	"CREATECLASSROOM": "Create a classroom",
+	"CREATECLASSROOMDESCRIPTION": "Make a quiz for your students",
 	"Question": "Question",
-	"Of": "of"
+	"Of": "of",
+	"Participants": "Participants",
+	"Waiting": " Waiting for participants to join..",
+	"WaitingStudent": "Waiting for host to start poll",
+	"SeeName": "Do you see your name on the screen?",
+	 "WaitingNextQuestion": "Wait for the teacher to change question..",
+
+	"AnswerCount": "Answer count",
+	"showResults": "Show results",
+	"nextQuestion": "Next question",
+	"quizCompleted": "Quiz completed!",
+	"findEngineer": "Find your engineering program",
+	"firstProgram": "First programme",
+     "secondProgram": "Second programme",
+	 "ClassroomLobby":"CLASSROOM LOBBY ",
+	 "Thanks":"Thank you for participating",
+	 "Noted": "Svar registrerat!"
+
 
 	
 }

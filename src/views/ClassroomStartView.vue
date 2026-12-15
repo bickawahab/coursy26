@@ -4,33 +4,32 @@ quiz eller skapa ett eget quiz.
 -->
 <template>
   <header>
-    <div v-bind:class="['hamburger', {'close': !hideNav}]" 
-         v-on:click="toggleNav">
-    </div>
+    
     <div class="logo">
       <img src="/img/logo.png">
-      Hitta din civilingenjörsutbildning
+      {{ uiLabels.findEngineer }}
       <img src="../assets/logo.svg">
     </div>
+     <div class="switch-language">
+    <button v-on:click="switchLanguage('sv')" aria-label="Svenska" > 
+      <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Flag_of_Sweden.svg/1280px-Flag_of_Sweden.svg.png?utm_source=sv.wikipedia.org&utm_campaign=index&utm_content=thumbnail">
+        <!-- aria-label är så synskadade ska kunna förstå vad knappen gör -->     
+     </button>
+     <button v-on:click="switchLanguage('en')" aria-label="English" >
+      <img src="https://cdn.pixabay.com/photo/2012/04/10/16/14/union-jack-26119_960_720.png">
+        <!-- aria-label är så synskadade ska kunna förstå vad knappen gör -->     
+     </button>
+     </div>
   </header>
-  <ResponsiveNav v-bind:hideNav="hideNav">
-    <button v-on:click="switchLanguage">
-      {{ uiLabels.changeLanguage }}
-    </button>
-    <a href="">
-      {{ uiLabels.about }}
-    </a>
-    <a href="">FAQ</a>
-  </ResponsiveNav>
-  <h1>QUIZ FOR CLASSROOM</h1>
+  <h1>{{ uiLabels.QUIZFORCLASSROOM }}</h1>
   <div class="classroom-options">
   <section>
-  <h2>Join a classroom</h2>
+  <h2>{{ uiLabels.JOINACLASSROOM }}</h2>
   <label>
-    <p>
-      <h4>Write the poll-ID your teacher has given you</h4>
-      </p>
-    <input type="text" v-model="newPollId" placeholder="Poll-ID">
+
+  <span>{{ uiLabels.WRITEPOLLID }}</span>
+
+  <input type="text" v-model="newPollId" placeholder="Poll-ID">
   </label>
   <!-- istället för att skickas vidare direkt med router-link kontrollerar vi id med en metod -->
    <button v-on:click="controllPollId"> <!--lyssnar efter klick, anropar controllPollId-->
@@ -40,8 +39,8 @@ quiz eller skapa ett eget quiz.
   </section>
   
   <section>
-<h2> Create a classroom</h2>
-<h4> Make a quiz for your students</h4>
+<h2> {{ uiLabels.CREATECLASSROOM }}</h2>
+<h4> {{ uiLabels.CREATECLASSROOMDESCRIPTION }}</h4>
     <router-link to="/create/">
       <button>{{ uiLabels.createPoll }}</button>
     </router-link>
@@ -50,21 +49,16 @@ quiz eller skapa ett eget quiz.
 </template>
 
 <script>
-import ResponsiveNav from '@/components/ResponsiveNav.vue';
 import io from 'socket.io-client';
 const socket = io();
 
 export default {
   name: 'ClassroomStartView',
-  components: {
-    ResponsiveNav
-  },
   data: function () {
     return {
-      uiLabels: {},
       newPollId: "",
       lang: localStorage.getItem( "lang") || "en",
-      hideNav: true,
+      uiLabels: {},
       errorMessage: "" //startvärde errorMessages
     }
   },
@@ -73,19 +67,13 @@ export default {
     socket.emit( "getUILabels", this.lang );
   },
   methods: {
-    switchLanguage: function() {
-      if (this.lang === "en") {
-        this.lang = "sv"
-      }
-      else {
-        this.lang = "en"
-      }
-      localStorage.setItem( "lang", this.lang );
+  
+    switchLanguage: function(language) {
+      this.lang = language;
+      localStorage.setItem( "lang", this.lang ); //sparar språkval i localStorage så att det finns kvar när man navigerar till andra sidor
       socket.emit( "getUILabels", this.lang );
     },
-    toggleNav: function () {
-      this.hideNav = ! this.hideNav;
-    },
+   
     controllPollId: function (){
       const pollId = this.newPollId.trim(); //ta bort whitespace, lokal variabel
       if (pollId === "") {
@@ -109,7 +97,8 @@ export default {
     background-color: rgb(37, 138, 47);
     width: 100%;
     display: grid;
-    grid-template-columns: 2em auto;
+    grid-template-columns: 2em minmax(0, 1fr) auto;
+    align-items: center;
   }
   .logo {
     text-transform: uppercase;
@@ -123,19 +112,7 @@ export default {
     vertical-align: bottom;
     margin-right: 0.5rem; 
   }
-  .hamburger {
-    color:rgb(209, 58, 58);
-    width:1em;
-    display: flex;
-    align-items: center;
-    justify-content: left;
-    padding:0.5rem;
-    top:0;
-    left:0;
-    height: 2rem;
-    cursor: pointer;
-    font-size: 1.5rem;
-  }
+  
 
   .classroom-options {
   display: grid;
@@ -179,14 +156,6 @@ export default {
     align-items: center;
     justify-content: center;
   }
-  .hamburger::before {
-    content: "☰";
-  }
-  .close::before {
-    content: "✕";
-  }
-  .hide {
-    left:-12em;
-  }
+ 
 }
 </style>

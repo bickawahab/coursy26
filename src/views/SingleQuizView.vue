@@ -1,5 +1,15 @@
 
 <template>
+  <div class="switch-language">
+    <button v-on:click="switchLanguage('sv')" aria-label="Svenska" > 
+      <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Flag_of_Sweden.svg/1280px-Flag_of_Sweden.svg.png?utm_source=sv.wikipedia.org&utm_campaign=index&utm_content=thumbnail">
+        <!-- aria-label är så synskadade ska kunna förstå vad knappen gör -->     
+     </button>
+     <button v-on:click="switchLanguage('en')" aria-label="English" >
+      <img src="https://cdn.pixabay.com/photo/2012/04/10/16/14/union-jack-26119_960_720.png">
+        <!-- aria-label är så synskadade ska kunna förstå vad knappen gör -->     
+     </button>
+    </div>
   <div>
     <div v-if="currentQuestion">
       <p>{{ currentQuestionIndex + 1 }} / {{ questions.length }}</p>
@@ -44,6 +54,7 @@ export default {
       questions: questions,
       currentQuestionIndex: 0,
       answers: [],
+      uiLabels: {},
       lang: localStorage.getItem("lang") || "en"
     }
   },
@@ -79,6 +90,11 @@ export default {
   },
 
   methods: {
+    switchLanguage: function(language) {
+      this.lang = language;
+      localStorage.setItem( "lang", this.lang ); //sparar språkval i localStorage så att det finns kvar när man navigerar till andra sidor
+      socket.emit( "getUILabels", this.lang );
+    },
     previousQuestion: function () {
       if (this.currentQuestionIndex > 0) {
         this.currentQuestionIndex--;
@@ -92,7 +108,7 @@ export default {
         return;
       }
 
-      const selectedAnswer = question.a.find(a => a[this.lang] === answer);
+      const selectedAnswer = question.a[answer];
 
       if (!selectedAnswer) {
         return;
@@ -112,3 +128,6 @@ export default {
   }
 }
 </script>
+<style scoped>
+
+</style>
