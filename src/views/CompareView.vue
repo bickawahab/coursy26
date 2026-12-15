@@ -19,12 +19,13 @@
       <section class="program-field">
         <h2 v-if="leftProgram">{{ programNames[leftProgram][0] }}</h2>
 
-        <button v-if="!editingLeft" type="button" @click="editingLeft = true">
+        <button v-if="!editingLeft" type="button" @click="openLeftProgram">
           {{ leftProgram ? uiLabels.changeProgram : uiLabels.chooseProgram }}
         </button>
 
         <template v-else>
           <select
+            ref="leftProgramSelect"
             v-model="leftProgram"
             :aria-label="uiLabels.firstProgram"
             @change="editingLeft = false"
@@ -43,12 +44,13 @@
     <section class="program-field">
       <h2 v-if="rightProgram">{{ programNames[rightProgram][0] }}</h2>
 
-      <button v-if="!editingRight" type="button" @click="editingRight = true">
+      <button v-if="!editingRight" type="button" @click="openRightProgram">
         {{ rightProgram ? uiLabels.changeProgram : uiLabels.chooseProgram }}
       </button>
 
       <template v-else>
         <select
+          ref="rightProgramSelect"
           v-model="rightProgram"
           :aria-label="uiLabels.secondProgram"
           @change="editingRight = false"
@@ -106,6 +108,23 @@ computed: {
   },
   
   methods: {
+    async openLeftProgram() {
+        this.editingLeft = true;
+        await this.$nextTick();
+
+        const select = this.$refs.leftProgramSelect;
+        select.focus();
+        select.showPicker?.();
+},
+
+    async openRightProgram() {
+        this.editingRight = true;
+        await this.$nextTick();
+
+        const select = this.$refs.rightProgramSelect;
+        select.focus();
+        select.showPicker?.();
+},
     switchLanguage: function(language) {
       this.lang = language;
       localStorage.setItem( "lang", this.lang ); //sparar språkval i localStorage så att det finns kvar när man navigerar till andra sidor
@@ -117,5 +136,12 @@ computed: {
 
 <style scoped>
 
+.comparison {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 150px;
+  margin-top: 60px;
+}
 
 </style>
