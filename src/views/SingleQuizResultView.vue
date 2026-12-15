@@ -1,16 +1,8 @@
 <template>
-  <div class="switch-language">
-    <button v-on:click="switchLanguage('sv')" aria-label="Svenska" > 
-      <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Flag_of_Sweden.svg/1280px-Flag_of_Sweden.svg.png?utm_source=sv.wikipedia.org&utm_campaign=index&utm_content=thumbnail">
-        <!-- aria-label är så synskadade ska kunna förstå vad knappen gör -->     
-     </button>
-     <button v-on:click="switchLanguage('en')" aria-label="English" >
-      <img src="https://cdn.pixabay.com/photo/2012/04/10/16/14/union-jack-26119_960_720.png">
-        <!-- aria-label är så synskadade ska kunna förstå vad knappen gör -->     
-     </button>
-    </div>
   <main>
-     
+     <button type="button" @click="switchLanguage">
+      {{ uiLabels.changeLanguage }}
+     </button>
 
     <header class="result-header">
       <h1>{{ uiLabels.singleQuizResultTitle }}</h1>
@@ -47,7 +39,6 @@ export default {
     return {
       programs: ["Program A", "Program B"],
       uiLabels: {},
-       uiLabels: {},
       lang: localStorage.getItem("lang") || "en",
 
       quizAnswers: JSON.parse(sessionStorage.getItem("singleQuizAnswers") || "[]"),
@@ -91,11 +82,6 @@ export default {
 },
 
   methods: {
-<<<<<<< HEAD
-     switchLanguage: function(language) {
-      this.lang = language;
-      localStorage.setItem( "lang", this.lang ); //sparar språkval i localStorage så att det finns kvar när man navigerar till andra sidor
-=======
 
   //Funktionen i sin helhet. Går igenom varje program och dess obligatoriska kurser. För varje kurs räknar matchingCount hur många av kursens ämnesetiketter som matchar elevens intresse.
 
@@ -112,36 +98,75 @@ export default {
         .map(([code, [name]]) => ({ code, name }));
 
   // Koppla quizets intressen till ämnesklassificeringarna i kursdatan.
-  const subjectsByInterest = {
+    const subjectsByInterest = {
   "Data och IT": [
     "Datavetenskap",
     "Dataanalys",
     "Människa-datorinteraktion",
-    "Bildanalys och maskininlärning"],
+    "Bildanalys och maskininlärning"
+  ],
 
-  "Matematik": ["Matematik", "Tillämpad beräkningsvetenskap"],
+  "Matematik": [
+    "Matematik",
+    "Tillämpad beräkningsvetenskap",
+    "Finansiell matematik",
+    "Matematik (huvudområde vid SLU: Matematisk statistik)"
+  ],
 
   "Fysik": ["Fysik", "Biofysik", "Kvantteknologi"],
 
-  //Första Kemi är elevens intresse, och andra Kemi är etiketten som koden söker efter.
   "Kemi": ["Kemi"],
 
-  "Biologi": ["Biologi"],
+  "Biologi": [
+    "Biologi",
+    "Bioinformatik",
+    "Molekylär bioteknik",
+    "Tillämpad bioteknik"
+  ],
 
-  "Teknik": ["Teknik", "Elektroteknik", "Inbyggda system", "Materialteknik"],
+  "Teknik": [
+    "Teknik",
+    "Elektroteknik",
+    "Inbyggda system",
+    "Materialteknik",
+    // Skrivvarianter som den nuvarande rensningen lämnar kvar.
+    "Teknik A1F Ges i period 1",
+    "Teknik Axx"
+  ],
+
+  "Elektronik": ["Elektroteknik", "Inbyggda system"],
+
+  "Material": ["Materialteknik", "Materialvetenskap"],
+
+  "Energi": ["Energiteknik", "Förnybar elproduktion", "Batteriteknik"],
 
   "Samhällsvetenskap": [
-  "System i teknik och samhälle",
-  "Idéhistoria",
-  "Samhällsgeografi",
-  "Ekonomisk historia"],
+    "System i teknik och samhälle",
+    "Idéhistoria",
+    "Samhällsgeografi",
+    "Ekonomisk historia",
+    "Kulturgeografi",
+    "Teoretisk filosofi"
+  ],
 
-  "Företagsekonomi": ["Företagsekonomi", "Industriell teknik"],
+  "Företagsekonomi": ["Företagsekonomi", "Industriell teknik"], // ta bort
 
-  "Miljö": ["Geovetenskap", "Vattenteknik"],
+  "Miljö": [
+    "Geovetenskap",
+    "Vattenteknik",
+    "Geovetenskap (huvudområde vid SLU: Markvetenskap)",
+    "Hållbar utveckling",
+    "Miljövetenskap (huvudområde vid SLU)"
+  ],
 
-  "Ekonomi": ["Företagsekonomi", "Industriell teknik", "Ekonomisk historia"]
+  "Ekonomi": ["Företagsekonomi", "Industriell teknik", "Ekonomisk historia"],
 
+  "Läkemedel": [
+    "Farmaceutisk kemi",
+    "Farmaceutisk vetenskap",
+    "Läkemedelsanvändning",
+    "Läkemedelsutveckling"
+  ]
 };
 
 // Hämta ämnena för det intresse som eleven valde.
@@ -194,20 +219,11 @@ const matchingSubjects = subjectsByInterest[interest]; // ex. matematik -> matem
     console.log(`${program.name}: ${score.toFixed(1)} matchningspoäng`);
   }
 },
-    switchLanguage: function() {
-      if (this.lang === "en") {
-        this.lang = "sv"
-      }
-      else {
-        this.lang = "en"
-      }
-      localStorage.setItem( "lang", this.lang );
->>>>>>> alix
+switchLanguage: function (language) {
+  this.lang = language;
+  localStorage.setItem("lang", this.lang);
       socket.emit( "getUILabels", this.lang );
-    }, 
+    },
   }
 }
 </script>
-<style scoped>
-
-</style>
