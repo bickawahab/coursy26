@@ -1,4 +1,5 @@
 <!--Vyn där elevens svarar på frågorna-->
+<!--Vyn där elevens svarar på frågorna-->
 <template>
   <div class="switch-language">
     <button v-on:click="switchLanguage('sv')" aria-label="Svenska" > 
@@ -39,7 +40,7 @@
 // @ is an alias to /src
 import QuestionComponent from '@/components/QuestionComponent.vue';
 import io from 'socket.io-client';
-const socket = io("localhost:3000");
+const socket = io();
 
 export default {
   name: 'PollView',

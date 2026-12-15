@@ -2,13 +2,18 @@
   {
     "id": 1,
     "q": {
-      "sv": "Vilket ämne tycker du bäst om?",
-      "en": "Which subject do you like the most?"
+      "sv": "Vilket är ditt favoritämne?",
+      "en": "Which subject is your favorite?"
     },
     "a": [
       { "id": 1, "sv": "Matematik", "en": "Mathematics" },
       { "id": 2, "sv": "Fysik", "en": "Physics" },
-      { "id": 3, "sv": "Programmering", "en": "Programming" }
+      { "id": 3, "sv": "Programmering", "en": "Programming" },
+      { "id": 4, "sv": "Kemi", "en": "Chemistry" },
+      { "id": 5, "sv": "Biologi", "en": "Biology" },
+      { "id": 6, "sv": "Teknik", "en": "Technology" },
+      { "id": 7, "sv": "Samhällsvetenskap", "en": "Social Science" },
+      { "id": 8, "sv": "Företagsekonomi", "en": "Economics" }
     ]
   },
   {

@@ -32,6 +32,7 @@ socket.on('checkPoll', function(pollId, callback) {
 
   socket.on('joinPoll', function(pollId) {
     socket.join(pollId);
+    socket.emit("participantsUpdate", data.getParticipants(pollId));
     socket.emit('questionUpdate', data.activateQuestion(pollId))
     socket.emit('submittedAnswersUpdate', data.getSubmittedAnswers(pollId));
     socket.emit('participantsUpdate', data.getParticipants(pollId));
