@@ -1,6 +1,6 @@
 <template>
   <main>
-     <button type="button" @click="switchLanguage">
+     <button type="button" @click="switchLanguage(lang === 'sv' ? 'en' : 'sv')">
       {{ uiLabels.changeLanguage }}
      </button>
 
