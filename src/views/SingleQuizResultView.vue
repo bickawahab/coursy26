@@ -32,7 +32,9 @@
 import io from 'socket.io-client'; 
 import courses from '../../server/data/all_courses.json';
 import programNames from '../../server/data/program_names_sv.json';
+import matching from '../../server/data/matching.json';
 const socket = io();
+const { interestsByQuestion, subjectsByInterest } = matching;
 
 export default {
   data() {
@@ -48,26 +50,6 @@ export default {
   created: function () {
     socket.on( "uiLabels", labels => this.uiLabels = labels );
     socket.emit( "getUILabels", this.lang );
-
-  // Nycklarna är svarsalternativens ID:n. Svar 3, dvs. Programmering ->>> Data och IT.
-  const interestsByQuestion = {
-  1: {
-    1: "Matematik",
-    2: "Fysik",
-    3: "Data och IT",
-    4: "Kemi",
-    5: "Biologi",
-    6: "Teknik",
-    7: "Samhällsvetenskap",
-    8: "Företagsekonomi"
-  },
-
-  2: {
-    1: "Teknik",
-    2: "Miljö",
-    3: "Ekonomi"
-  }
-};
 
     // Gå igenom elevens sparade svar och slå upp vad varje svar betyder.
       for (const answer of this.quizAnswers) {
