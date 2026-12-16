@@ -1,3 +1,5 @@
+/* språkknappen*/
+
 .switch-language {
   display: flex;
   justify-content: flex-end;
@@ -16,3 +18,18 @@
   object-fit: cover;
   border-radius: 3px;
 }
+
+/* Tillbaka till startsidan knapp*/
+
+
+
+  .backToHome a { /* själva länken */
+    display:inline-block; /* Gör att länken kan utformas som en knapp */
+    color:black;
+    background-color:white;
+    text-decoration: none; /* Ingen understrykning */
+    border: 1px solid green;
+    border-radius: 20px; /* Ger rundade hörn*/
+    padding: 10px 20px /* 10 ovanför/under och 20 på sidorna */
+
+  }
