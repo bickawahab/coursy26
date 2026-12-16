@@ -22,7 +22,6 @@
 /* Tillbaka till startsidan knapp*/
 
 
-
   .backToHome a { /* själva länken */
     display:inline-block; /* Gör att länken kan utformas som en knapp */
     color:black;
