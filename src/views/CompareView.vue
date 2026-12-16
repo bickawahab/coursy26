@@ -1,17 +1,25 @@
 <!--jämföra program-->
 <template>
   <main>
+    <div class="top-bar">
+      <div class="backToHome">
+    <router-link to="/">
+      ← {{ uiLabels.backToHome }}
+    </router-link>
+    </div>
      <div class="switch-language">
     <button v-on:click="switchLanguage('sv')" aria-label="Svenska" > 
       <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Flag_of_Sweden.svg/1280px-Flag_of_Sweden.svg.png?utm_source=sv.wikipedia.org&utm_campaign=index&utm_content=thumbnail">
         <!-- aria-label är så synskadade ska kunna förstå vad knappen gör -->     
      </button>
+     
      <button v-on:click="switchLanguage('en')" aria-label="English" >
       <img src="https://cdn.pixabay.com/photo/2012/04/10/16/14/union-jack-26119_960_720.png">
         <!-- aria-label är så synskadade ska kunna förstå vad knappen gör -->     
      </button>
     </div>
-  
+
+    </div>
 
     <h1>{{ uiLabels.comparePrograms }}</h1>
 
@@ -135,6 +143,13 @@ computed: {
 </script>
 
 <style scoped>
+
+.top-bar {
+  display:flex; /* placerar knappar brevid varandra */
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px
+}
 
 .comparison {
   display: flex;

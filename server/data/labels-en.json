@@ -22,13 +22,20 @@
 	"cancelProgramChange": "Cancel",
 	"backToHome": "Back to home",
 	"singleHeading": "Which engineering programme suits you?",
-	"singleDescription": "Find the program that matches your interests!",
+	"singleDescription": "Do you know that you want to become an engineer, but aren’t sure which specialization suits you? We’ll help you find the right one!",
 	"quizInstructions": "How the quiz works",
-	"singleInstruction1": "Answer questions about your interests.",
-	"singleInstruction2": "Take the quiz at your own pace.",
-	"singleInstruction3": "Discover which engineering programs match your interests.",
+
+     "intrestHeading": "What do you think is intressting",
+	"singleInstruction1": "Answer questions based on you intressts",
+    "matchHeading": "Personalized matching",
+	"singleInstruction2": "See which engineering programs match your interests!",
+
+	"compareHeading":"Your future carrer",
+	"singleInstruction3": "Explore the content in programs that best fit your intressets",
+
+
 	"startQuiz": "Start quiz",
-	"singleNote": "There are no right or wrong answers.",
+	"singleNote": "Redo to find your dream program?",
 	"WelcomeMultiPlayer": "Welcome to this classroom quiz! Please enter your name to join the poll.",
 	"ThisClassroomQuiz": "Classroom ID",
 
