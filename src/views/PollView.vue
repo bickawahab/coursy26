@@ -1,5 +1,4 @@
 <!--Vyn där elevens svarar på frågorna-->
-<!--Vyn där elevens svarar på frågorna-->
 <template>
   <div class="switch-language">
     <button v-on:click="switchLanguage('sv')" aria-label="Svenska" > 

@@ -1,5 +1,11 @@
 <template>
   <main class="result-page">
+    <div class="top-bar">
+  <div class="backToHome">
+    <router-link to="/">
+      ← {{ uiLabels.backToHome }}
+    </router-link>
+    </div>
      <div class="switch-language">
     <button v-on:click="switchLanguage('sv')" aria-label="Svenska" > 
       <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Flag_of_Sweden.svg/1280px-Flag_of_Sweden.svg.png?utm_source=sv.wikipedia.org&utm_campaign=index&utm_content=thumbnail">
@@ -10,11 +16,10 @@
         <!-- aria-label är så synskadade ska kunna förstå vad knappen gör -->     
      </button>
     </div>
-
+    </div>
     <header class="result-header">
       <h1>{{ uiLabels.singleQuizResultTitle }}</h1>
-      <p>
-        <h3>{{ uiLabels.singleQuizResultSubtitle }}</h3></p>
+        <h3>{{ uiLabels.singleQuizResultSubtitle }}</h3>
     </header>
 
     <ul class="program-list">
@@ -164,6 +169,13 @@ switchLanguage: function (language) {
 </script>
 
 <style scoped>
+.top-bar{
+   display:flex; /* placerar knappar brevid varandra */
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px
+
+}
 .program-card {
   background: #f5f5f5;
   padding: 12px;

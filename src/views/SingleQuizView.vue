@@ -1,4 +1,3 @@
-
 <template>
   <div class="switch-language">
     <button v-on:click="switchLanguage('sv')" aria-label="Svenska" > 
@@ -12,7 +11,9 @@
     </div>
   <div>
     <div v-if="currentQuestion">
-      <p>{{ currentQuestionIndex + 1 }} / {{ questions.length }}</p>
+      <p class="question-counter">
+       {{ uiLabels.Question}}  {{ currentQuestionIndex + 1 }} {{ uiLabels.Of }} {{ questions.length }}
+      </p>
 
       <QuestionComponent
         v-bind:question="currentQuestion"
@@ -20,27 +21,21 @@
         v-on:answer="selectAnswer"
       />
 
-      <button
+      <button class="prev-button"
         v-if="currentQuestionIndex > 0"
-        v-on:click="previousQuestion"
-      >
-        {{ lang === "sv" ? "Föregående fråga" : "Previous question" }}
+        v-on:click="previousQuestion">
+        ← {{ uiLabels.PrevQuestion}}
       </button>
     </div>
-
-    <div v-else>
-      <p>{{ lang === "sv" ? "Quizet är klart!" : "Quiz completed!" }}</p>
-
-      <RouterLink to="/quiz/resultat">
-        {{ lang === "sv" ? "Se mitt resultat" : "See my results" }}
-      </RouterLink>
     </div>
-  </div>
 </template>
 
 <script>
 import QuestionComponent from '../components/QuestionComponent.vue';
 import questions from '../../server/data/questions.json';
+import io from "socket.io-client";
+
+const socket = io()
 
 export default {
   name: 'SingleQuizView',
@@ -58,6 +53,10 @@ export default {
       lang: localStorage.getItem("lang") || "en"
     }
   },
+
+   created: function () {
+    socket.on( "uiLabels", labels => this.uiLabels = labels );
+    socket.emit( "getUILabels", this.lang );},
 
   computed: {
     currentQuestion: function () {
@@ -123,11 +122,25 @@ export default {
 
       if (this.currentQuestionIndex === this.questions.length) {
         sessionStorage.setItem("singleQuizAnswers", JSON.stringify(this.answers));
+        this.$router.push("/quiz/resultat")
       }
     }
   }
 }
 </script>
 <style scoped>
+.prev-button{
+  position: fixed;
+  bottom: 30px;
+  left: 30px;
+  margin-top: 15px;
+  font-size: 15px;
+  background-color:white;
+  text-decoration: none; /* Ingen understrykning */
+  border: 1px solid green;
+  border-radius: 20px; /* Ger rundade hörn*/
+  padding: 10px 20px /* 10 ovanför/under och 20 på sidorna */
+}
+
 
 </style>
