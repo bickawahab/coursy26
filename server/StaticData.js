@@ -102,4 +102,122 @@ StaticData.prototype.getRandomCourseQuestion = function (lang) {
   };
 };
 
+// Få kurserna från programmen för jämförelse, med val av första och sista termin. Returnerar ett objekt med två egenskaper: common och profiles. common är en lista med kurser som är obligatoriska för programmet, medan profiles är ett objekt där nycklarna är profilnamn och värdena är listor med kurser som är obligatoriska för den profilen.
+
+StaticData.prototype.getProgramCourses = function (
+  programCode,
+  firstSemester = 1,
+  lastSemester = 6
+) {
+  const civilEngineeringPrograms = [
+    "TEL2Y", "TES2Y", "TIE2Y", "TIT2Y", "TKT2Y",
+    "TMB2Y", "TMV2Y", "TST2Y", "TTF2Y", "TTM2Y"
+  ];
+
+  const common = [];
+  const profiles = {};
+
+  if (!civilEngineeringPrograms.includes(programCode)) {
+    return { common, profiles };
+  }
+
+  const { courses, courseNames } = this.studyData;
+
+  for (const [code, course] of Object.entries(courses)) {
+    const requiredPeriods = course.in_programs
+      .filter(entry => entry.program === programCode)
+      .flatMap(entry => entry["semester-period"])
+      .filter(period =>
+        period.semester >= firstSemester &&
+        period.semester <= lastSemester &&
+        period.courseType === "mandatory"
+      );
+
+    if (requiredPeriods.length === 0) {
+      continue;
+    }
+
+    const courseInfo = {
+      code,
+      name: courseNames.sv[code]?.[0] ?? code,
+      credits: course.credits,
+      classifications: course.classifications
+    };
+
+    if (requiredPeriods.some(period => !period.profile)) {
+      common.push(courseInfo);
+      continue;
+    }
+
+    const courseProfiles = new Set(
+      requiredPeriods.map(period => period.profile)
+    );
+
+    for (const profile of courseProfiles) {
+      if (!profiles[profile]) {
+        profiles[profile] = [];
+      }
+
+      profiles[profile].push(courseInfo);
+    }
+  }
+
+  return { common, profiles };
+};
+  // TEST!!!
+StaticData.prototype.getProgramBreakdown = function (programCode, subjectsByInterest) {
+  const { common, profiles } = this.getProgramCourses(programCode);
+  const segments = new Map();
+
+  for (const course of common) {
+    // "Datavetenskap G2F" blir "Datavetenskap".
+    const subjects = (course.classifications ?? []).map(classification =>
+      classification.split(/\s+[AG](?:[12][A-Z]|XX)\b/i)[0].trim()
+    );
+
+    // Den breda etiketten Teknik används när kursen saknar mer specifika ämnen.
+    const specificSubjects = subjects.filter(subject => subject !== "Teknik");
+    const subjectsToMatch = specificSubjects.length ? specificSubjects : subjects;
+
+    const categories = Object.entries(subjectsByInterest)
+      .filter(([, labels]) => labels.some(label => subjectsToMatch.includes(label)))
+      .map(([category]) => category);
+
+    if (categories.length === 0) {
+      categories.push("Oklassificerat");
+    }
+
+    const creditsPerCategory = course.credits / categories.length;
+
+    for (const category of categories) {
+      if (!segments.has(category)) {
+        segments.set(category, { label: category, credits: 0, courses: [] });
+      }
+
+      const segment = segments.get(category);
+      segment.credits += creditsPerCategory;
+      segment.courses.push({
+        ...course,
+        countedCredits: creditsPerCategory
+      });
+    }
+  }
+
+  // Både IT och ES omfattar 35 hp. Stapeln räknar en profil.
+  const profileCredits = (profiles.IT ?? []).reduce(
+    (total, course) => total + course.credits, 0
+  );
+  const totalCredits = common.reduce(
+    (total, course) => total + course.credits, profileCredits
+  );
+
+  return [
+    ...segments.values(),
+    { label: "Profilering", credits: profileCredits, profiles }
+  ].map(segment => ({
+    ...segment,
+    percent: totalCredits ? segment.credits / totalCredits * 100 : 0
+  }));
+};
+
 export { StaticData };

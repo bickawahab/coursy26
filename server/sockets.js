@@ -1,3 +1,9 @@
+import { readFileSync } from "node:fs";
+
+const { subjectsByInterest } = JSON.parse(
+  readFileSync(new URL("./data/matching.json", import.meta.url), "utf8")
+);
+
 function sockets(io, socket, data, staticData) {
   
   socket.on('getUILabels', function(lang) {
@@ -62,7 +68,12 @@ socket.on('checkPoll', function(pollId, callback) {
   socket.on('submitAnswer', function(d) {
     data.submitAnswer(d.pollId, d.answer);
     io.to(d.pollId).emit('submittedAnswersUpdate', data.getSubmittedAnswers(d.pollId));
-  }); 
+}); 
+
+socket.on("getProgramBreakdown", function (programCode, reply) {
+  reply(staticData.getProgramBreakdown(programCode, subjectsByInterest));
+});
+
 }
 
 export { sockets };
