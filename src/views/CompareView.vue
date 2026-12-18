@@ -47,6 +47,55 @@
           {{ uiLabels.cancelProgramChange }}
         </button>
       </template>
+
+<!-- Här börjar ämnesfördelningen för vänster program -->
+
+<div v-if="leftSegments.length">
+   <h3>Ämnesfördelning år 1–3</h3>
+
+  <div class="program-bar">
+    <button
+      v-for="(segment, index) in leftSegments"
+      :key="segment.label"
+      type="button"
+      :style="{
+        height: `${segment.percent}%`,
+        backgroundColor: `hsl(${index * 47}, 55%, 58%)`
+      }"
+      :aria-label="segment.label"
+      @click="openLeftSegment = segment"
+    ></button>
+  </div>
+
+  <ul>
+    <li v-for="segment in leftSegments" :key="segment.label">
+      <button type="button" @click="openLeftSegment = segment">
+        {{ segment.label }} · {{ segment.percent.toFixed(1) }} %
+      </button>
+    </li>
+  </ul>
+
+  <div v-if="openLeftSegment">
+    <h4>{{ openLeftSegment.label }}</h4>
+
+    <template v-if="openLeftSegment.profiles">
+      <div v-for="(courses, profile) in openLeftSegment.profiles" :key="profile">
+        <h5>{{ profile }}</h5>
+        <ul>
+          <li v-for="course in courses" :key="course.code">
+            {{ course.name }} ({{ course.code }}) · {{ course.credits }} hp
+          </li>
+        </ul>
+      </div>
+    </template>
+
+    <ul v-else>
+      <li v-for="course in openLeftSegment.courses" :key="course.code">
+       {{ course.name }} ({{ course.code }}) · {{ course.credits }} hp
+      </li>
+    </ul>
+  </div>
+</div>
     </section>
 
     <section class="program-field">
@@ -72,11 +121,60 @@
           {{ uiLabels.cancelProgramChange }}
         </button>
       </template>
+
+<!-- Här börjar ämnesfördelningen för höger program -->
+
+<div v-if="rightSegments.length">
+   <h3>Ämnesfördelning år 1–3</h3>
+
+  <div class="program-bar">
+    <button
+      v-for="(segment, index) in rightSegments"
+      :key="segment.label"
+      type="button"
+      :style="{
+        height: `${segment.percent}%`,
+        backgroundColor: `hsl(${index * 47}, 55%, 58%)`
+      }"
+      :aria-label="segment.label"
+      @click="openRightSegment = segment"
+    ></button>
+  </div>
+
+  <ul>
+    <li v-for="segment in rightSegments" :key="segment.label">
+      <button type="button" @click="openRightSegment = segment">
+        {{ segment.label }} · {{ segment.percent.toFixed(1) }} %
+      </button>
+    </li>
+  </ul>
+
+  <div v-if="openRightSegment">
+    <h4>{{ openRightSegment.label }}</h4>
+
+    <template v-if="openRightSegment.profiles">
+      <div v-for="(courses, profile) in openRightSegment.profiles" :key="profile">
+        <h5>{{ profile }}</h5>
+        <ul>
+          <li v-for="course in courses" :key="course.code">
+            {{ course.name }} ({{ course.code }}) · {{ course.credits }} hp
+          </li>
+        </ul>
+      </div>
+    </template>
+
+    <ul v-else>
+      <li v-for="course in openRightSegment.courses" :key="course.code">
+       {{ course.name }} ({{ course.code }}) · {{ course.credits }} hp
+      </li>
+    </ul>
+  </div>
+</div>
     </section>
 </div>
 
-  </main>
-</template>
+    </main>
+    </template>
 
 <script>
 import io from 'socket.io-client';
@@ -98,7 +196,12 @@ export default {
     leftProgram: programs.includes(left) ? left : "",
     rightProgram: programs.includes(right) ? right : "",
     uiLabels: {},
-    lang: localStorage.getItem("lang") || "en"
+    lang: localStorage.getItem("lang") || "en",
+    
+    leftSegments: [],
+    rightSegments: [],
+    openLeftSegment: null,
+    openRightSegment: null,
   }
 },
 
@@ -114,6 +217,22 @@ computed: {
     socket.on( "uiLabels", labels => this.uiLabels = labels );
     socket.emit( "getUILabels", this.lang );
   },
+
+  watch: {
+  leftProgram: {
+    immediate: true,
+    handler(programCode) {
+      this.loadBreakdown(programCode, "leftProgram", "leftSegments");
+    }
+  },
+  rightProgram: {
+    immediate: true,
+    handler(programCode) {
+      this.loadBreakdown(programCode, "rightProgram", "rightSegments");
+    }
+  }
+},
+
   
   methods: {
     async openLeftProgram() {
@@ -138,6 +257,18 @@ computed: {
       localStorage.setItem( "lang", this.lang ); //sparar språkval i localStorage så att det finns kvar när man navigerar till andra sidor
       socket.emit( "getUILabels", this.lang );
     },
+
+    loadBreakdown(programCode, programField, segmentsField) {
+      this[segmentsField] = [];
+
+      if (programCode) {
+       socket.emit("getProgramBreakdown", programCode, segments => {
+         if (this[programField] === programCode) {
+           this[segmentsField] = segments;
+         }
+    });
+}
+},
   }
 }
 </script>
@@ -157,6 +288,24 @@ computed: {
   align-items: flex-start;
   gap: 150px;
   margin-top: 60px;
+}
+
+.program-bar {
+  display: flex;
+  flex-direction: column;
+  width: 56px;
+  height: 240px;
+  margin: 0 auto;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.program-bar button {
+  flex-shrink: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
 }
 
 </style>

@@ -2568,7 +2568,9 @@
                 "semester-period": [
                     {
                         "semester": 5,
-                        "period": 2
+                        "period": 2,
+                        "profile": "IT",
+                        "courseType": "mandatory"
                     }
                 ],
                 "mandatory": false
@@ -3545,7 +3547,9 @@
                 "semester-period": [
                     {
                         "semester": 5,
-                        "period": 1
+                        "period": 1,
+                        "profile": "IT",
+                        "courseType": "mandatory"
                     }
                 ],
                 "mandatory": false
@@ -12027,7 +12031,9 @@
                 "semester-period": [
                     {
                         "semester": 6,
-                        "period": 3
+                        "period": 3,
+                        "profile": "IT",
+                        "courseType": "mandatory"
                     }
                 ],
                 "mandatory": false
@@ -19049,7 +19055,9 @@
                 "semester-period": [
                     {
                         "semester": 6,
-                        "period": 3
+                        "period": 3,
+                        "profile": "ES",                        
+                        "courseType": "mandatory"
                     }
                 ],
                 "mandatory": false
@@ -45831,11 +45839,15 @@
                 "semester-period": [
                     {
                         "semester": 5,
-                        "period": 1
+                        "period": 1,
+                        "profile": "ES",
+                        "courseType": "mandatory"
                     },
                     {
                         "semester": 5,
-                        "period": 2
+                        "period": 2,
+                        "profile": "ES",
+                        "courseType": "mandatory"
                     }
                 ],
                 "mandatory": false
@@ -45880,7 +45892,9 @@
                 "semester-period": [
                     {
                         "semester": 5,
-                        "period": 2
+                        "period": 2,
+                        "profile": "IT",
+                        "courseType": "mandatory"
                     }
                 ],
                 "mandatory": false
@@ -45899,7 +45913,9 @@
                 "semester-period": [
                     {
                         "semester": 5,
-                        "period": 2
+                        "period": 2,
+                        "profile": "ES",
+                        "courseType": "mandatory"
                     }
                 ],
                 "mandatory": false
@@ -45937,7 +45953,9 @@
                 "semester-period": [
                     {
                         "semester": 6,
-                        "period": 4
+                        "period": 4,
+                        "profile": "IT",
+                        "courseType": "mandatory"
                     }
                 ],
                 "mandatory": false
@@ -45955,7 +45973,9 @@
                 "semester-period": [
                     {
                         "semester": 6,
-                        "period": 4
+                        "period": 4,
+                        "profile": "ES",
+                        "courseType": "mandatory"
                     }
                 ],
                 "mandatory": false
