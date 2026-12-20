@@ -7,7 +7,7 @@
 	"participateInPoll": "Delta i enkäten",
 	"individualQuiz": "Enkelperson quiz",
 	"classroomQuiz": "Klassrums quiz",
-	"homeHeading": "Vilken civilingenjör är du?",
+	"homeHeading": "Vilken ingenjör är du?",
 	"homeSubHeading": "Svara på frågor om dina intressen och upptäck vilka utbildningar som passar just dig.",
 	"homeClassroomDescription": "För elever och lärare.",
 	"homeCompareDescription": "Utforska utbildningarnas innehåll.",
@@ -20,14 +20,14 @@
 	"changeProgram": "Byt program",
 	"cancelProgramChange": "Avbryt",
 	"backToHome": "Tillbaka till startsidan",
-	"singleHeading": "Vilken civilingenjörsutbildning passar dig?",
-	"singleDescription": "Vet du att du vill bli civilingejör, men inte vilken inriktning som passar dig? Vi hjälper dig att hitta rätt!",
+	"singleHeading": "Vilken ingenjörsutbildning passar dig?",
+	"singleDescription": "Vet du att du vill bli ingenjör, men inte vilken inriktning som passar dig? Vi hjälper dig att hitta rätt!",
 	"quizInstructions": "Så fungerar quizet",
 
      "intrestHeading": "Vad tycker du är intressant?",
 	"singleInstruction1": "Svara på frågor utifrån dina intressen",
     "matchHeading": "Personlig matchning",
-	"singleInstruction2": "Se vilka civilingejörsutbildningar som matchar dina intressen!",
+	"singleInstruction2": "Se vilka ingenjörsutbildningar som matchar dina intressen!",
 
 	"compareHeading":"Din framtida utbildning",
 	"singleInstruction3": "Utforska innehållet i dina matchade utbildningar.",
@@ -37,7 +37,7 @@
 	"WelcomeMultiPlayer": "Välkommen till detta klassrumsquiz! Vänligen skriv in ditt namn för att delta i enkäten.",
 	"ThisClassroomQuiz": "Klassrums ID",
 	"singleQuizResultTitle": "Dessa program matchar dig bäst",
-	"singleQuizResultSubtitle": "Här är två civilingenjörsutbildningar som matchar dina intressen bäst",
+	"singleQuizResultSubtitle": "Här är två ingenjörsutbildningar som matchar dina intressen bäst",
 
 	"QUIZFORCLASSROOM": "QUIZ FÖR KLASSRUM",
 	"JOINACLASSROOM": "Gå med i ett klassrum",
@@ -58,7 +58,7 @@
 	 "WaitingNextQuestion": "Kolla på lärarens skärm för att se hur dina klasskompisar har svarat!",
 	 
 
-	"findEngineer": "Hitta din civilingenjörsutbildning",
+	"findEngineer": "Hitta din ingenjörsutbildning",
 	"firstProgram": "Första programmet",
 	"secondProgram": "Andra programmet",
 	 "ClassroomLobby":"CLASSROOM LOBBY ",
