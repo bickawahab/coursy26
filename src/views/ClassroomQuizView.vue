@@ -65,8 +65,8 @@
         <p> {{ uiLabels.Unlock }}</p>
         <button v-on:click="unlockedResults" v-bind:disabled="resultUnlocked">
           {{ resultUnlocked
-          ? uiLabels.UnlockResults
-           : uiLabels.ResultsUnlocked }}
+          ? uiLabels.ResultsUnlocked 
+           : uiLabels.UnlockResults}}
         </button>
       </div>
      

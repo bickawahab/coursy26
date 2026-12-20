@@ -80,7 +80,8 @@
     "PersonalResultReady": "Your personal match is ready!",
     "ShowPersonalResult": "Reveal my match",
     "WaitingForUnlock": "Your teacher will unlock your result shortly.",
-    "YourMatching": "Your personal match"
+    "YourMatching": "Your personal match",
+	"NoMatching": "No match could be calculated."
 	 
 
 

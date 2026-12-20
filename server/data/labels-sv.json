@@ -80,7 +80,8 @@
     "PersonalResultReady": "Din personliga matchning är redo!",
     "ShowPersonalResult": "Visa min matchning",
     "WaitingForUnlock": "Läraren låser snart upp ditt resultat.",
-    "YourMatching": "Din personliga matchning"
+    "YourMatching": "Din personliga matchning",
+	"NoMatching": "Ingen matchning kunde beräknas."
 	
 
 }

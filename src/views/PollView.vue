@@ -24,7 +24,7 @@
           {{ uiLabels.PersonalResultsReady }}
          </h2>
 
-         <button v-on:click="revealPersonal" v-bind:disabled="!resultsUnlocked">
+         <button v-on:click="revealPersonalResult" v-bind:disabled="!resultsUnlocked">
           {{ uiLabels.ShowPersonalResult }}
          </button>
 
@@ -33,7 +33,15 @@
          </p>
       </div>
      <div v-else>
-      <h1> {{ uiLabels.YourMatching }}</h1>
+      <h1>{{ uiLabels.YourMatching }}</h1>
+
+  <h2 v-if="personalProgram" class="personal-program">
+    {{ personalProgram }}
+  </h2>
+
+  <p v-else>
+    {{ uiLabels.NoMatching }}
+  </p>
      </div>
     </div>
 
@@ -64,6 +72,11 @@
 // @ is an alias to /src
 import QuestionComponent from '@/components/QuestionComponent.vue';
 import io from 'socket.io-client';
+import questions from '../../server/data/questions.json';
+import courses from '../../server/data/all_courses.json';
+import programNames from '../../server/data/program_names_sv.json';
+import matching from '../../server/data/matching.json';
+const { interestsByQuestion, subjectsByInterest } = matching;
 const socket = io();
 
 export default {
@@ -77,6 +90,9 @@ export default {
         q: "",
         a: [],
       },
+      personalAnswers: {},
+      personalProgram: "",
+      personalProgramCode: "",
       pollId: "inactive poll",
       submittedAnswers: {},
       hasAnswered: false,
@@ -121,13 +137,109 @@ export default {
     socket.emit("joinPoll", this.pollId);
   },
   methods: {
+
+     compareProgramsForInterest: function (interest) {
+      const programScores = [];
+
+      // Object.entries gör om namnfilen till en lista med par av programkod och namnlista.
+        const programs = Object.entries(programNames)
+
+        // Välj civilingenjörsprogrammen. Koder med understreck väljs bort.
+        .filter(([code, [name]]) =>
+        !code.includes("_") && name.startsWith("Civilingenjörsprogrammet i "))
+
+        // Plocka ut programkoden och det första namnet i namnlistan.
+        .map(([code, [name]]) => ({ code, name }));
+
+// Hämta ämnena för det intresse som eleven valde.
+const matchingSubjects = subjectsByInterest[interest]; // ex. matematik -> matematik, och tillämpad beräkningsvetenslap
+
+// Räkna poängen för ett program i taget.
+  for (const program of programs) {
+
+    // Den första räknaren samlar programmets obligatoriska hp i underlaget.
+    let totalCredits = 0;
+
+    // Den andra räknaren samlar den del av poängen som matchar elevens intresse.
+    let matchingCredits = 0;
+
+    for (const course of Object.values(courses)) {
+
+      // some kollar om minst en post gäller det aktuella programmet och anger att kursen är obligatorisk.
+      const isMandatory = course.in_programs.some(entry =>
+        entry.program === program.code && entry.mandatory === true
+      );
+
+      // Hoppa över kursen om den inte är obligatorisk eller saknar ett positivt antal hp.
+      if (!isMandatory || !Number.isFinite(course.credits) || course.credits <= 0) {
+        continue;
+      }
+
+      // Lägg hela kursens hp i programmets total.
+      totalCredits += course.credits;
+
+      // Ta bort extratext så att t.ex. "Datavetenskap G1F" blir "Datavetenskap".
+      // Set tar bort upprepade ämnen. Hakparenteserna med ... gör tillbaka resultatet till en lista.
+      const subjects = [...new Set(course.classifications.map(label =>
+        label.replace(/\s+Anmälningskod\s+.*$/, "").replace(/\s+[GA](?:[1-2][A-Z]|XX)$/, "")
+      ))];
+
+      // Behåll de ämnen som hör till elevens intresse och räkna hur många de är.
+      const matchingCount = subjects.filter(subject => 	matchingSubjects.includes(subject)).length;
+
+      // Dela kursens hp lika mellan dess ämnesetiketter.
+          // Lägg bara till poängen för de etiketter som matchar elevens intresse.
+      if (subjects.length > 0) {
+        	matchingCredits += course.credits * matchingCount / subjects.length;
+      }
+    }
+
+    // Gör om andelen matchande högskolepoäng till en poäng på skalan 0–100.
+    const score = 100 * 	matchingCredits / totalCredits;
+
+    // Spara programmets poäng för det här intresset.
+    programScores.push({ code: program.code, name: program.name, score });
+  }
+  return programScores;
+},
+personalMatch: function(){
+const totalsByProgram = new Map ();
+for (const [questionId, answerId] of Object.entries(this.personalAnswers)){
+  const interest = interestsByQuestion[questionId]?.[answerId];
+  if (!interest || !subjectsByInterest[interest]) continue;
+
+  const programScores = this.compareProgramsForInterest(interest);
+
+  for (const {code, name, score} of programScores) {
+    if (!Number.isFinite(score)) continue;
+
+    const previousScore = totalsByProgram.get(code)?.score ?? 0;
+    totalsByProgram.set(code, {
+      code, name, score: previousScore + score
+    })
+  }
+}
+const ranking = [...totalsByProgram.values()]
+.sort((a,b) => b.score - a.score);
+
+this.personalProgram=ranking[0]?.name || "";
+this.personalProgramCode = ranking[0]?.code||"";
+},
+
     submitAnswer: function (answer) {
-      if(this.hasAnswered) return;
+      if(this.hasAnswered || this.questionClosed) return;
+
+      const question = questions.find(q => q.id === this.question.id);
+
+      if (question && question.a[answer]) {
+        this.personalAnswers[question.id] = question.a[answer].id;
+      }
       this.hasAnswered = true; // <--- NY RAD: gå till vänteskärmen direkt efter klick!
       socket.emit("submitAnswer", {pollId: this.pollId, answer: answer});
     },
     revealPersonalResult: function () {
       if (!this.resultsUnlocked) return;
+      this.personalMatch()
       this.showPersonalResult = true;
     },
 

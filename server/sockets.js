@@ -68,7 +68,7 @@ socket.on('checkPoll', function(pollId, callback) {
 });
 
 socket.on('unlockResults', function(d) {
-  io.to(d.pollid).emit('resultsUnlocked');
+  io.to(d.pollId).emit('resultsUnlocked');
 });
 
   socket.on('submitAnswer', function(d) {
