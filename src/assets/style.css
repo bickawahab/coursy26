@@ -1,34 +1,88 @@
+/* Gemensam layout */
+
+:root {
+  --primary: #990000;
+  --primary-hover: #750000;
+  --background: #FAF8F5;
+  --white: #FFFFFF;
+  --accent: #F9EEEE;
+  --text: #242424;
+  --text-muted: #777777;
+  --border: #DDDDDD;
+
+  --font-heading: Georgia, serif;
+  --font-body: Arial, sans-serif;
+}
+
+/* Gemensam grunddesign */
+
+body {
+  margin: 0;
+  background-color: var(--background);
+  color: var(--text);
+  font-family: var(--font-body);
+}
+
+h1 {
+  font-family: var(--font-heading);
+  color: var(--primary);
+  font-size: 36px;
+}
+
+h2 {
+  font-family: var(--font-heading);
+  color: var(--text);
+  font-size: 24px;
+}
+
+p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+button, input, select {
+  font-family: var(--font-body);
+}
+
+
+
 /* språkknappen*/
 
 .switch-language {
   display: flex;
   justify-content: flex-end;
+  align-items: center;
   gap: 10px;
   padding: 10px;
 }
+
 .switch-language button {
   background: none;
   border: none;
   cursor: pointer;
   padding: 0;
 }
+
 .switch-language img {
-  width: 30px;
+  width: 36px;
   height: auto;
-  object-fit: cover;
   border-radius: 3px;
 }
 
 /* Tillbaka till startsidan knapp*/
 
 
-  .backToHome a { /* själva länken */
-    display:inline-block; /* Gör att länken kan utformas som en knapp */
-    color:black;
-    background-color:white;
-    text-decoration: none; /* Ingen understrykning */
-    border: 1px solid green;
-    border-radius: 20px; /* Ger rundade hörn*/
-    padding: 10px 20px /* 10 ovanför/under och 20 på sidorna */
+  .backToHome a {
+    display: inline-block;
+    color: var(--primary);
+    background-color: var(--white);
+    text-decoration: none;
+    border: 1px solid var(--primary);
+    border-radius: 6px;
+    padding: 10px 20px;
+    transition: background-color 0.3s ease;
+  }
 
+  .backToHome a:hover {
+    background-color: var(--accent);
   }

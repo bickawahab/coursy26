@@ -7,10 +7,10 @@
 	"individualQuiz": "Solo editon",
 	"classroomQuiz": "Classroom quiz",
 	"homeHeading": "Which engineering programme suits you?",
-	"homeSubHeading": "Answer questions about your interests and discover which programmes suit you.",
-	"homeClassroomDescription": "For students and teachers.",
-	"homeCompareDescription": "Explore the content of different programmes.",
-	"homeContinue": "Continue",
+	"homeSubHeading": "Answer questions about your interests and find the engineering programme that matches you",
+	"homeClassroomDescription": "Explore engineering programmes together as a class",
+	"homeCompareDescription": "Explore subjects and compare different engineering programmes.",
+	"homeContinue": "Join or create a classroom",
 	"homeCompareAction": "Compare now",
 	"singleQuizResultTitle": "Your suggested programmes",
 	"singleQuizResultSubtitle": "Here are the two engineering programs that best suit your interests and skills!",
@@ -34,7 +34,7 @@
 	"singleInstruction3": "Explore the content in programs that best fit your intressets",
 
 
-	"startQuiz": "Start quiz",
+	"startQuiz": "Find my programme",
 	"singleNote": "Redo to find your dream program?",
 	"WelcomeMultiPlayer": "Welcome to this classroom quiz! Please enter your name to join the poll.",
 	"ThisClassroomQuiz": "Classroom ID",

@@ -72,7 +72,7 @@ export default {
       const interest = interestsByQuestion[answer.questionId]?.[answer.answerId];
 
     // Hoppa över svar som ännu saknar en koppling i matching.json.
-      if (!interest) continue;
+      if (!interest || !Array.isArray(subjectsByInterest[interest])) continue;
 
       for (const { code, name, score } of this.compareProgramsForInterest(interest)) {
       // Hämta samma programs tidigare poäng. Börja på noll första gången.

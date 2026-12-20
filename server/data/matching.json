@@ -50,6 +50,16 @@
       "Ekonomisk historia"
     ],
     "Energi": ["Energiteknik", "Förnybar elproduktion", "Batteriteknik"],
+    "Elektronik": ["Elektroteknik", "Inbyggda system"],
+    "Material": ["Materialteknik", "Materialvetenskap"],
+    "Läkemedel": [
+  "Kemi",
+  "Biologi",
+  "Farmaceutisk kemi",
+  "Farmaceutisk vetenskap",
+  "Läkemedelsanvändning",
+  "Läkemedelsutveckling"
+],
     "Miljö": [
     "Geovetenskap",
     "Vattenteknik",

@@ -6,7 +6,17 @@
 
     <!-- Sidhuvud -->
     <header class="home-header">
-      <span class="logo">Coursy</span>
+
+      <div class="branding">
+      <img src="/img/uu-logo.png"
+            class="logo"
+            alt="Uppsala universitet">
+
+      <div class="brand-text">
+      <span class="brand-name"> UU Match </span>
+      <span class= "sub-brand"> Engineering </span>
+      </div>
+    </div>
 
       <div class="switch-language">
         <button v-on:click="switchLanguage('sv')" aria-label="Svenska">
@@ -31,10 +41,15 @@
           <router-link to="/single" class="primary-button">
             {{ uiLabels.startQuiz }} →
           </router-link>
+          <p class="quiz-info">
+            ◷ 5 minutes · No registration
+          </p>
         </div>
 
         <!-- Tillfällig plats för eventuell bild -->
-        <div class="hero-illustration" aria-hidden="true"></div>
+        <div class="hero-illustration" >
+              <img src="/img/students.jpg" alt="Engineering students">
+      </div>
 
       </section>
 
@@ -97,20 +112,61 @@ export default {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px 40px;
+  padding: 12px max(30px, calc((100% - 1200px) / 2));
+  background-color: var(--white);
+  border-bottom: 3px solid var(--primary);
+  position: sticky; /* gör att sidhuvudet följer med när användaren scrollar */
+  top: 0; /* håller sidhuvudet längst upp i webbläsaren. */
+  z-index: 100; /* ser till att sidhuvudet ligger framför övrigt innehåll */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); /* skugga */
+}
+
+.branding {
+  display: flex;
+  align-items: center;
+  gap: 20px;
 }
 
 .logo {
-  font-size: 28px;
+  height: 65px;
+  width: auto;
+  object-fit: contain;
+  border: 1px solid var(--border);
+  padding: 8px;
+  border-radius: 8px;
+
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  border-left: 1px solid var(--border);
+  padding-left: 20px;
+
+}
+.brand-name {
+  font-family: var(--font-heading);
+  font-size: 30px;
   font-weight: bold;
+  color: var(--primary);
+  line-height: 1.1;
+}
+
+.sub-brand {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: #555555;
 }
 
 /* Huvudinnehåll */
 
 .home-content {
+  box-sizing: border-box;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 40px 30px;
+  padding: 30px;
 }
 
 /* Huvudsektion */
@@ -120,15 +176,23 @@ export default {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
   gap: 50px;
-  padding: 60px 0;
+  padding: 30px 0 40px;
 }
 
-.hero-text {
+.hero-text  {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 20px;
   text-align: left;
+}
+
+.hero-text .quiz-info {
+  font-size: 15px;
+  color: var(--text-muted);
+  margin: 0;
+  margin-top: -12px;
+  align-self: flex-start;
 }
 
 .hero-text h1 {
@@ -139,29 +203,37 @@ export default {
 }
 
 .hero-text p {
-  font-size: 18px;
-  line-height: 1.6;
   margin: 0;
+  margin-bottom: 10px;
 }
 
 .primary-button {
-  box-sizing: border-box;
-  width: 100%;
-  padding: 20px;
-  background: #eeeeee;
-  border-radius: 12px;
-  text-align: center;
+  background-color: var(--primary);
+  color: var(--white);
+  width: fit-content;
+  padding: 16px 18px;
+  border-radius: 6px;
   text-decoration: none;
-  color: inherit;
-  font-weight: bold;
+  font-weight: 600;
+  transition: background-color 0.3s ease,
+              border-color 0.3s ease,
+              transform 0.3s ease,
+              box-shadow 0.3s ease;
 }
 
+.primary-button:hover {
+  border-color: var(--primary);
+  background-color: var(--primary-hover);
+  transform: translateY(-3px); /* Rör sig 3 pixlar uppåt */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12); /* 4 -> skuggning i mitten, 12 -> oskärpa, 12 -> opacitet*/
+}
 /* Tillfällig bildyta */
 
-.hero-illustration {
-  min-height: 350px;
-  background: #f5f5f5;
-  border-radius: 24px;
+.hero-illustration img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  border-radius: 12px;
 }
 
 /* Klassrumsquiz och jämförelse */
@@ -171,7 +243,7 @@ export default {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
   padding-top: 30px;
-  border-top: 1px solid #dddddd;
+  border-top: 1px solid var(--border)
 }
 
 .feature-card {
@@ -179,21 +251,44 @@ export default {
   flex-direction: column;
   gap: 12px;
   padding: 25px;
-  border: 1px solid #dddddd;
+  border: 1px solid var(--border);
+  background-color: var(--white);
   border-radius: 16px;
   text-decoration: none;
-  color: inherit;
+  color: var(--text);
   text-align: left;
+
+  /* Mjuk övergång mellan kortets vanliga tillstånd och hover */
+  transition: background-color 0.3s ease,
+              border-color 0.3s ease,
+              transform 0.3s ease,
+              box-shadow 0.3s ease;
 }
 
-.feature-card h2,
+
+.feature-card h2 {
+  margin: 0;
+}
+
+/* Visuell återkoppling när användaren för muspekaren över kortet */
+.feature-card:hover {
+  border-color: var(--primary);
+  background-color: var(--accent);
+  transform: translateY(-3px); /* Rör sig 3 pixlar uppåt */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12); /* 4 -> skuggning i mitten, 12 -> oskärpa, 12 -> opacitet*/
+}
+
 .feature-card p {
+  color: var(--text);
   margin: 0;
 }
 
 .feature-card span {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
   margin-top: auto;
-  text-decoration: underline;
+  padding-top: 10px;
 }
 
 /* Mobilanpassning */
@@ -205,7 +300,7 @@ export default {
   }
 
   .home-content {
-    padding: 20px;
+    padding: 24px 30px;
   }
 
   .hero {
