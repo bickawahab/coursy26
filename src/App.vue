@@ -8,4 +8,9 @@ import { RouterView } from 'vue-router'
 
 <style>
 
+body {
+  background-color: #FAF8F5;
+  margin: 0;
+}
+
 </style>
