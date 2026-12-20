@@ -50,7 +50,8 @@
 	"Waiting": " Waiting for participants to join..",
 	"WaitingStudent": "Waiting for host to start poll",
 	"SeeName": "Do you see your name on the screen?",
-	 "WaitingNextQuestion": "Wait for the teacher to change question..",
+	  "WaitingNextQuestion": "Look at your teachers screen to see how your classmates answered!",
+	 
 
 	"AnswerCount": "Answer count",
 	"showResults": "Show results",
@@ -62,7 +63,24 @@
 	 "ClassroomLobby":"CLASSROOM LOBBY ",
 	 "Thanks":"Thank you for participating",
 	 "Noted": "Svar registrerat!",
-	 "PrevQuestion": "Previous question" 
+	 "PrevQuestion": "Previous question",
+
+	  "ThankForAnswer": ["Intresting answer! Let's see what your classmates think.", "Excited to see if your classmates agrees with you?",
+	"Thank you for your answer!", "God answer!"],
+
+	"WaitingResult": "Waiting for the results...",
+	"ClassMatching": "The class matched best with...",
+    "CalculatingResult": "Calculating the class result...",
+
+
+	"Unlock": "Once you have viewed the class result, you can unlock the students' personal matches.",
+    "UnlockResults": "Unlock student results",
+    "ResultsUnlocked": "Student results are unlocked",
+    "LookAtScreen": "Look at the teacher's screen to see the class match!",
+    "PersonalResultReady": "Your personal match is ready!",
+    "ShowPersonalResult": "Reveal my match",
+    "WaitingForUnlock": "Your teacher will unlock your result shortly.",
+    "YourMatching": "Your personal match"
 	 
 
 

@@ -55,15 +55,32 @@
 	 "Waiting": "Väntar på att alla deltagare går med....",
 	 "WaitingStudent": "Väntar på att läraren ska starta omröstningen",
 	 "SeeName": "Ser du ditt namn på tavlan?",
-	 "WaitingNextQuestion": "Invänta nästa fråga på lärarens skärm..",
+	 "WaitingNextQuestion": "Kolla på lärarens skärm för att se hur dina klasskompisar har svarat!",
+	 
 
 	"findEngineer": "Hitta din civilingenjörsutbildning",
 	"firstProgram": "Första programmet",
 	"secondProgram": "Andra programmet",
 	 "ClassroomLobby":"CLASSROOM LOBBY ",
 	 "Thanks": "participating",
-	 "Noted": "Answer noted",
-	 "PrevQuestion":"Föregående fråga" 
+	 "PrevQuestion":"Föregående fråga",
 	 
+	 "ThankForAnswer": ["Intressant svar! Nu inväntar vi resten av klassen", "Taggad att se om ni klass svarar tycker samma som dig?",
+	"Tack för din svar!", "Bra svar!"],
+
+	"WaitingResult": "Inväntar resultatet...",
+
+	"ClassMatching": "Klassen matchades bäst med...",
+    "CalculatingResult": "Beräknar klassens matchning...",
+
+	"Unlock": "När ni har tittat på klassens resultat kan du låsa upp elevernas personliga matchningar.",
+    "UnlockResults": "Lås upp elevernas resultat",
+    "ResultsUnlocked": "Elevernas resultat är upplåsta",
+    "LookAtScreen": "Titta upp på tavlan för att se klassens matchning!",
+    "PersonalResultReady": "Din personliga matchning är redo!",
+    "ShowPersonalResult": "Visa min matchning",
+    "WaitingForUnlock": "Läraren låser snart upp ditt resultat.",
+    "YourMatching": "Din personliga matchning"
 	
+
 }
