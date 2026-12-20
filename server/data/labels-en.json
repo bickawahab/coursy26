@@ -4,7 +4,7 @@
 	"participatePoll": "Join poll",
 	"question": "Question",
 	"participateInPoll": "Participate in poll",
-	"individualQuiz": "Solo editon",
+	"individualQuiz": "Solo edition",
 	"classroomQuiz": "Classroom quiz",
 	"homeHeading": "Which engineering programme suits you?",
 	"homeSubHeading": "Answer questions about your interests and find the engineering programme that matches you",
@@ -25,17 +25,17 @@
 	"singleDescription": "Do you know that you want to become an engineer, but aren’t sure which specialization suits you? We’ll help you find the right one!",
 	"quizInstructions": "How the quiz works",
 
-     "intrestHeading": "What do you think is intressting",
-	"singleInstruction1": "Answer questions based on you intressts",
+     "intrestHeading": "What do you think is intresting",
+	"singleInstruction1": "Answer questions based on you intrests",
     "matchHeading": "Personalized matching",
 	"singleInstruction2": "See which engineering programs match your interests!",
 
-	"compareHeading":"Your future carrer",
-	"singleInstruction3": "Explore the content in programs that best fit your intressets",
+	"compareHeading":"Your future career",
+	"singleInstruction3": "Explore the content in programs that best fit your intrests",
 
 
 	"startQuiz": "Find my programme",
-	"singleNote": "Redo to find your dream program?",
+	"singleNote": "Ready to find your dream program?",
 	"WelcomeMultiPlayer": "Welcome to this classroom quiz! Please enter your name to join the poll.",
 	"ThisClassroomQuiz": "Classroom ID",
 
@@ -62,11 +62,11 @@
      "secondProgram": "Second programme",
 	 "ClassroomLobby":"CLASSROOM LOBBY ",
 	 "Thanks":"Thank you for participating",
-	 "Noted": "Svar registrerat!",
+	 "Noted": "Answer recorded!",
 	 "PrevQuestion": "Previous question",
 
-	  "ThankForAnswer": ["Intresting answer! Let's see what your classmates think.", "Excited to see if your classmates agrees with you?",
-	"Thank you for your answer!", "God answer!"],
+	  "ThankForAnswer": ["Interesting answer! Let's see what your classmates think.", "Excited to see if your classmates agrees with you?",
+	"Thank you for your answer!", "Good answer!"],
 
 	"WaitingResult": "Waiting for the results...",
 	"ClassMatching": "The class matched best with...",

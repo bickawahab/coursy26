@@ -80,11 +80,11 @@ export default {
         return null;
       }
 
-      const selectedAnswer = question.a.find(
+      const selectedIndex = question.a.findIndex(
         a => a.id === savedAnswer.answerId
       );
 
-      return selectedAnswer ? selectedAnswer[this.lang] : null;
+      return selectedIndex !== -1 ? selectedIndex : null;
     }
   },
 

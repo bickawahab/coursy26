@@ -2,6 +2,18 @@
   {
     "id": 1,
     "q": {
+      "sv": "Hur många år vill du plugga?",
+      "en": "How many years do you want to study?"
+    },
+    "a": [
+      { "id": 1, "sv": "3 år", "en": "3 years" },
+      { "id": 2, "sv": "5 år", "en": "5 years" },
+      { "id": 3, "sv": "Spelar ingen roll!", "en": "Doesn't matter!" }
+    ]
+  },
+  {
+    "id": 2,
+    "q": {
       "sv": "Vilket är ditt favoritämne?",
       "en": "Which subject is your favorite?"
     },
@@ -17,7 +29,7 @@
     ]
   },
   {
-    "id": 2,
+    "id": 3,
     "q": {
       "sv": "Vad skulle du helst vilja arbeta med?",
       "en": "What would you prefer to work with?"
@@ -37,7 +49,7 @@
     ]
   },
   {
-    "id": 3,
+    "id": 4,
     "q": {
       "sv": "Vad skulle du helst vilja utveckla?",
       "en": "What would you prefer to develop?"
@@ -60,28 +72,117 @@
     ]
   },
   {
-    "id": 4,
+    "id": 5,
     "q": {
       "sv": "Vad skulle du helst vilja förstå bättre?",
       "en": "What would you like to understand better?"
     },
     "a": [
-      { "id": 1, "sv": "Universum", "en": "The universe" },
-      { "id": 2, "sv": "Samhället", "en": "Society" },
-      { "id": 3, "sv": "Elektronik", "en": "Electronics" }
+      { "id": 1, "sv": "Universums lagar: Hur svarta hål, kvantpartiklar och gravitation faktiskt fungerar", 
+                 "en": "The laws of the universe: How black holes, quantum particles and gravity actually work" },
+      { "id": 2, "sv": "Människokroppen: Hur DNA och proteiner styr allt som händer inuti oss", 
+                 "en": "The human body: How DNA and proteins control everything that happens inside us" },
+      { "id": 3, "sv": "Algoritmer: Hur Tiktok och Spotify vet exat vad du gillar innan du vet det själv", 
+                 "en": "Algorithms: How Tiktok and Spotify know exactly what you like before you even know it yourself" },
+      { "id": 4, "sv": "Klimat och kretslopp: Hur plast, kemikalier och utsläpp rör sig i naturen och hur vi stoppar dem",
+                 "en": "Climate and cycles: How plactics, chemicals and emissions move through nature and how we stop them" },
+      { "id": 5, "sv": "Företag och organisationer: Hur stora företag styrs och varför vissa tar över hela branscher",
+                 "en": "Companies and organizations: How large companies are managed and why some take over entire industries" }
     ]
   },
   {
-    "id": 5,
+    "id": 6,
     "q": {
       "sv": "Vilken arbetsuppgift lockar dig mest?",
       "en": "Which task appeals to you the most?"
     },
     "a": [
-      { "id": 1, "sv": "Experimentera", "en": "Experimenting" },
-      { "id": 2, "sv": "Analysera data", "en": "Analysing data" },
-      { "id": 3, "sv": "Utveckla produkter", "en": "Developing products" },
-      { "id": 4, "sv": "Förbättra verksamheter", "en": "Improving organisations" }
+      { "id": 1, "sv": "Räkna och modellera: Använda avancerad matte och statistik för att räkna ut risker eller förutspå framtiden", 
+                 "en": "Counting and modeling: Using advanced math and statistics to calculate risks or predict the future" },
+      { "id": 2, "sv": "Blanda och analysera: Testa olika kemiska reaktioner och analysera ämnen", 
+                 "en": "Mixing and analyzing: Testing different chemical reactions and analyzing substances" },
+      { "id": 3, "sv": "Koda och optimera: Skriva smart kod, träna AI och få digitala system att snurra snabbare", 
+                 "en": "Coding and optimizing: Writing smart code, training AI, and getting digital systems to run faster" },
+      { "id": 4, "sv": "Konstruera och testa: Bygga prototyper, koppla kretsar och testa hur saker håller i verkligheten", 
+                 "en": "Constructing and testing: Building prototypes, connecting circuits, and testing how things hold up in reality" },
+      { "id": 5, "sv": "Utreda och samarbeta: Prata med både forskare, politiker och invånare för att lösa ett samhällsproblem",
+                 "en": "Investigating and collaborating: Talking to researchers, politicians, and residents to solve a societal problem" }
+    ]
+  },
+  {
+    "id": 7,
+    "q": {
+      "sv": "Vart skulle du helst vilja jobba?",
+      "en": "Where would you like to work?"
+    },
+    "a": [
+      { "id": 1, "sv": "Ute i den friska naturen", 
+                 "en": "Out in the fresh nature" },
+      { "id": 2, "sv": "I ett labb med den nyaste tekniken", 
+                 "en": "In a lab with the latest technology" },
+      { "id": 3, "sv": "I en rymd- eller forskningsanläggning", 
+                 "en": "In a space or research facility" },
+      { "id": 4, "sv": "I en verkstad med en robotassistent ", 
+                 "en": "In a workshop with a robot assistant" },
+      { "id": 5, "sv": "På en vindkraftspark eller vattenverk",
+                 "en": "On a wind farm or water treatment plant" }
+    ]
+  },
+  {
+    "id": 8,
+    "q": {
+      "sv": "Er klass ska hålla i en fest, vad fixar du på festen?",
+      "en": "Your class is throwing a party, what do you take care of?"
+    },
+    "a": [
+      { "id": 1, "sv": "Ser till att det finns bra musik med riktigt bra bas!", 
+                 "en": "Make sure there's great music with a really good bass!" },
+      { "id": 2, "sv": "Fixa lampor som blinkar i takt med musiken", 
+                 "en": "Fix lights that blink to the beat of the music" },
+      { "id": 3, "sv": "Blanda drinkar som byter färg när gästerna pressar i citron", 
+                 "en": "Mix drinks that change color when guests squeeze lemon in it" },
+      { "id": 4, "sv": "Se till att gästlistan inte överskrider så alla får plats", 
+                 "en": "Make sure the guest list doesn't exceed capacity so everyone gets a spot" },
+      { "id": 5, "sv": "Få budgeten att räcka till både en DJ och mat",
+                 "en": "Get the budget to cover both a DJ and food" },
+      { "id": 6, "sv": "Bygga ett fotobås av gamla kartonger som håller för en hel kväll",
+                 "en": "Build a photo booth from old cardboard boxes that will last for a whole evening" },
+      { "id": 7, "sv": "Räknar ut elförsörjningen så att proppen inte går när musiken spelar",
+                 "en": "Calculate the electrical supply so the plug doesn't go when the music is playing" }
+    ]
+  },
+  {
+    "id": 9,
+    "q": {
+      "sv": "Om 10 år vill du se tillbaka på ditt jobb och känna att du har...",
+      "en": "In 10 years, you want to look back on your job and feel that you have..."
+    },
+    "a": [
+      { "id": 1, "sv": "...knäckt de svåraste gåtorna och förstått saker som nästan ingen annan begriper", 
+                 "en": "...cracked the toughest mysteries and understood things that almost no one else grasps" },
+      { "id": 2, "sv": "...räddat liv eller förbättrat hälsan med nya mediciner, material eller smart medicinteknik", 
+                 "en": "...saved lives or improved health with new medicines, materials, or smart medical technology" },
+      { "id": 3, "sv": "...gjort världen mer hållbar genom att lösa klimat-, energi- eller samhällsproblem", 
+                 "en": "...made the world more sustainable by solving climate, energy, or societal problems" },
+      { "id": 4, "sv": "...lett stora projekt och affärer där du tagit ansvar och drivit företag framåt", 
+                 "en": "...led large projects and businesses where you took responsibility and drove companies forward" }
+    ]
+  },
+  {
+    "id": 10,
+    "q": {
+      "sv": "Vad står högst upp på din önskelista i julklapp?",
+      "en": "What's at the top of your Christmas wishlist?"
+    },
+    "a": [
+      { "id": 1, "sv": "En portabel solcellsladdare eller en powerbank med rejäl kapacitet som funkar överallt", 
+                 "en": "A portable solar charger or a power bank with substantial capacity that works everywhere" },
+      { "id": 2, "sv": "Ett brädspel med kluriga strategier eller en Rubiks kub", 
+                 "en": "A board game with tricky strategies or a Rubik's cube" },
+      { "id": 3, "sv": "En vandringsryggsäck och friluftsutrustning för att ge mig ut i naturen och sova under bar himmel", 
+                 "en": "A hiking backpack and outdoor gear to take me out into nature and sleep under the open sky" },
+      { "id": 4, "sv": "Kläder eller prylar i ett nytt supermaterial, som en jacka av återvunnet havsplast eller ett helt oförstörbart skal", 
+                 "en": "Clothing or items in a new supermaterial, like a jacket made from recycled ocean plastic or a completely indestructible shell" }
     ]
   }
 ]
