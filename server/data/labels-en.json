@@ -12,8 +12,8 @@
 	"homeCompareDescription": "Explore subjects and compare different engineering programmes.",
 	"homeContinue": "Join or create a classroom",
 	"homeCompareAction": "Compare now",
-	"singleQuizResultTitle": "Your suggested programmes",
-	"singleQuizResultSubtitle": "Here are the two engineering programs that best suit your interests and skills!",
+	"singleQuizResultTitle": "Here are your top matches!",
+	"singleQuizResultSubtitle": "Based on your answers, we’ve identified two engineering programmes that best match your interests.",
 	
 	"comparePrograms": "Compare programmes",
 	 
@@ -22,7 +22,7 @@
 	"cancelProgramChange": "Cancel",
 	"backToHome": "Back to home",
 	"singleHeading": "Which engineering programme suits you?",
-	"singleDescription": "Do you know that you want to become an engineer, but aren’t sure which specialization suits you? We’ll help you find the right one!",
+	"singleDescription": "Do you know that you want to become an engineer, but aren’t sure which specialization suits you?\nWe’ll help you find the right one!",
 	"quizInstructions": "How the quiz works",
 
      "intrestHeading": "Explore your interests",

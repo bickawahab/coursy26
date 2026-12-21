@@ -104,6 +104,11 @@ export default {
 </script>
 
 <style scoped>
+
+h1 {
+  font-size: 50px;
+}
+
 .top-bar {
   display:flex; /* placerar knappar brevid varandra */
   justify-content: space-between;
@@ -127,9 +132,10 @@ export default {
 }
 .single-start {
   text-align: center;
-  max-width: 700px;
-  margin: 40px auto;
-  padding: 20px;
+  max-width: 800px;
+  margin: 10px auto;
+  padding: 0 30px 30px;
+  box-sizing: border-box;
 }
 
   .quiz.info{
@@ -142,6 +148,7 @@ export default {
     gap: 20px;
     text-align: left;
     margin-bottom: 24px;
+
   }
 
   .info-icon{
@@ -196,4 +203,8 @@ export default {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
 }
 
+.intro p {
+  white-space: pre-line;
+  margin-bottom: 30px;
+}
 </style>
