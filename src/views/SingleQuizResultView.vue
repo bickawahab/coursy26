@@ -23,8 +23,14 @@
     </header>
 
     <ul class="program-list">
-        <li v-for="program in programs" :key="program" class="program-card">
-            {{ program }}
+        <li v-for="(code, index) in programs"
+            :key="code"
+            class="program-card">
+           
+        <span class="match-label">Match {{ index + 1 }}
+        </span>
+
+        <h2>{{ getProgramName(code) }}</h2>
         </li>
     </ul>
 
@@ -32,7 +38,7 @@
         v-if="programs.length === 2"
         :to="{
             path: '/jamfor',
-            query: { left: programs[0], right: programs[1] }
+            query: { left: getProgramName(programs[0]), right: getProgramName(programs[1]) }
         }"
         class="compare-button"
     >
@@ -45,7 +51,8 @@
 <script>
 import io from 'socket.io-client'; 
 import courses from '../../server/data/all_courses.json';
-import programNames from '../../server/data/program_names_sv.json';
+import programNamesSv from '../../server/data/program_names_sv.json';
+import programNamesEn from '../../server/data/program_names_en.json';
 import matching from '../../server/data/matching.json';
 const socket = io();
 const { interestsByQuestion, subjectsByInterest } = matching;
@@ -69,22 +76,29 @@ export default {
     const totalsByProgram = new Map();
     // Gå igenom elevens sparade svar och slå upp vad varje svar betyder.
       for (const answer of this.quizAnswers) {
-      const interest = interestsByQuestion[answer.questionId]?.[answer.answerId];
+        const rawInterest = interestsByQuestion[answer.questionId]?.[answer.answerId];
+        if (!rawInterest) continue;
 
-    // Hoppa över svar som ännu saknar en koppling i matching.json.
-      if (!interest || !Array.isArray(subjectsByInterest[interest])) continue;
+        // Gör om till en lista oavsett om svaret har 1 intresse eller flera
+        const interests = Array.isArray(rawInterest) ? rawInterest : [rawInterest];
 
-      for (const { code, name, score } of this.compareProgramsForInterest(interest)) {
-      // Hämta samma programs tidigare poäng. Börja på noll första gången.
-      const previousScore = totalsByProgram.get(code)?.score ?? 0;
-      totalsByProgram.set(code, { name, score: previousScore + score });
-  }
-}
+        for (const interest of interests) {
+          // Hoppa över om intresset saknas i subjectsByInterest
+          if (!Array.isArray(subjectsByInterest[interest])) continue;
+
+          for (const { code, name, score } of this.compareProgramsForInterest(interest)) {
+            // Hämta samma programs tidigare poäng. Börja på noll första gången.
+            const previousScore = totalsByProgram.get(code)?.score ?? 0;
+            totalsByProgram.set(code, { code, name, score: previousScore + score });
+          }
+        }
+      }
+
       // Sortera programmen från högst till lägst totalpoäng.
       const ranking = [...totalsByProgram.values()].sort((a, b) => b.score - a.score);
       
       //visar de programmen som fått högst matchningspoängen
-      this.programs = ranking.slice(0, 2).map(program => program.name);
+      this.programs = ranking.slice(0, 2).map(program => program.code);
 
       console.table(ranking.map(program => ({
         Program: program.name,
@@ -97,12 +111,24 @@ export default {
     compareProgramsForInterest: function (interest) {
       const programScores = [];
 
-      // Object.entries gör om namnfilen till en lista med par av programkod och namnlista.
-        const programs = Object.entries(programNames)
+      const lengthAnswer = Number(
+        this.quizAnswers.find(a => Number(a.questionId) === 1)?.answerId
+      );
 
-        // Välj civilingenjörsprogrammen. Koder med understreck väljs bort.
-        .filter(([code, [name]]) =>
-        !code.includes("_") && name.startsWith("Civilingenjörsprogrammet i "))
+      // Object.entries gör om namnfilen till en lista med par av programkod och namnlista.
+        const programs = Object.entries(programNamesSv)
+
+        // Koder med understreck väljs bort. Filtrera på 3 år eller 5 år.
+        .filter(([code, [name]]) => {
+          if (code.includes("_")) return false;
+
+          const isCiving = name.startsWith("Civilingenjörsprogrammet i ");
+          const isHing = name.startsWith("Högskoleingenjörsprogrammet i ");
+
+          if (lengthAnswer === 1) return isHing;   // 3 år -> bara högskoleingenjör
+          if (lengthAnswer === 2) return isCiving; // 5 år -> bara civilingenjör
+          return isCiving || isHing;               // Spelar ingen roll -> båda
+        })
 
         // Plocka ut programkoden och det första namnet i namnlistan.
         .map(([code, [name]]) => ({ code, name }));
@@ -160,9 +186,14 @@ const matchingSubjects = subjectsByInterest[interest]; // ex. matematik -> matem
     return programScores;
 },
 switchLanguage: function (language) {
-  this.lang = language;
-  localStorage.setItem("lang", this.lang);
-      socket.emit( "getUILabels", this.lang );
+      this.lang = language;
+      localStorage.setItem("lang", this.lang);
+      socket.emit("getUILabels", this.lang);
+    }, // <-- kolla att det finns ett kommatecken här!
+
+    getProgramName: function (code) {
+      const names = this.lang === 'en' ? programNamesEn : programNamesSv;
+      return names[code]?.[0] || programNamesSv[code]?.[0] || code;
     },
   }
 }
@@ -176,6 +207,7 @@ switchLanguage: function (language) {
   padding: 10px
 
 }
+
 .program-card {
   background: #f5f5f5;
   padding: 12px;
@@ -183,8 +215,44 @@ switchLanguage: function (language) {
   border-radius: 8px;
 }
 
+/* Placerar programkorten bredvid varandra */
 .program-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 0 30px;
   list-style: none;
-  padding-left: 0;
+  box-sizing: border-box;
+  list-style: none;
 }
+
+.program-card {
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 25px;
+  text-align: left;
+}
+
+.compare-button {
+  display: inline-block;
+  color: var(--white);
+  background-color: var(--primary);
+  text-decoration: none;
+  border-radius: 6px;
+  padding: 16px 32px;
+  font-weight: 600;
+  transition: background-color 0.3s ease,
+              transform 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+  .compare-button:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
 </style>

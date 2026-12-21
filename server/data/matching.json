@@ -1,6 +1,6 @@
 {
   "interestsByQuestion": {
-    "1": {
+    "2": {
       "1": "Matematik",
       "2": "Fysik",
       "3": "Data och IT",
@@ -10,19 +10,61 @@
       "7": "Samhällsvetenskap",
       "8": "Ekonomi"
     },
-    "2": {
+    "3": {
       "1": "Miljö",
-      "2": "Elektronik",
+      "2": "Teknik",
       "3": "Data och IT",
       "4": "Material",
       "5": "Ekonomi"
     },
-    "3": {
-      "1": "Läkemedel",
+    "4": {
+      "1": "Biologi",
       "2": "Data och IT",
       "3": "Energi",
       "4": "Samhällsvetenskap",
       "5": "Material"
+    },
+    "5": {
+      "1": "Fysik",
+      "2": "Biologi",
+      "3": "Data och IT",
+      "4": "Miljö",
+      "5": "Ekonomi"
+    },
+    "6": {
+      "1": "Matematik",
+      "2": "Kemi",
+      "3": "Data och IT",
+      "4": "Teknik",
+      "5": "Samhällsvetenskap"
+    },
+    "7": {
+      "1": "Miljö",
+      "2": ["Kemi", "Biologi"],
+      "3": "Fysik",
+      "4": "Teknik",
+      "5": "Energi"
+    },
+    "8": {
+      "1": "Fysik",
+      "2": "Teknik",
+      "3": "Kemi",
+      "4": ["Matematik", "Samhällsvetenskap"],
+      "5": "Ekonomi",
+      "6": "Material",
+      "7": "Energi"
+    },
+    "9": {
+      "1": ["Fysik", "Matematik"],
+      "2": ["Kemi", "Biologi"],
+      "3": ["Samhällsvetenskap", "Energi", "Miljö"],
+      "4": "Ekonomi"
+    },
+    "10": {
+      "1": "Energi",
+      "2": "Matematik",
+      "3": "Miljö",
+      "4": "Material"
     }
   },
   "subjectsByInterest": {
@@ -51,16 +93,7 @@
       "Teoretisk filosofi"
     ],
     "Energi": ["Energiteknik", "Förnybar elproduktion", "Batteriteknik"],
-    "Elektronik": ["Elektroteknik", "Inbyggda system"],
     "Material": ["Materialteknik", "Materialvetenskap"],
-    "Läkemedel": [
-  "Kemi",
-  "Biologi",
-  "Farmaceutisk kemi",
-  "Farmaceutisk vetenskap",
-  "Läkemedelsanvändning",
-  "Läkemedelsutveckling"
-],
     "Miljö": [
     "Geovetenskap",
     "Vattenteknik",

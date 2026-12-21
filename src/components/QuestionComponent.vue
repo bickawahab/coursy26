@@ -41,25 +41,46 @@ export default {
 .answer-option{
   display: flex;
   flex-direction: column;
-  max-width: 500px;
+  max-width: 700px;
+  gap: 10px;
   margin: auto
 }
-.question-text{
-  font-size: 24px;
+
+.question-text {
+  font-family: var(--font-heading);
+  font-size: 50px;
   font-weight: bold;
-  text-align: center;
-  margin-bottom: 20px;
+  color: var(--primary);
+  text-align: left;
+  line-height: 1.2;
+  margin-bottom: 0 0 30px;
 }
+
 .answer-button{
-  background-color: rgb(232, 236, 230);
-  border: 1px solid black;
-  border-radius: 10px;
-  padding: 10px;
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px 18px;
   font-size: 20px;
+  line-height: 1.5;
+  text-align: left;
   margin: 4px;
+  display: flex;
+  justify-content: left;
+  transition: background-color 0.3s ease,
+              transform 0.3s ease,
+              box-shadow 0.3s ease;
 }
+
+.answer-button:hover {
+  border-color: var(--primary);
+  background-color: var(--accent);
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(255, 177, 177, 0.12);
+}
+
 .selected-answer {
-  outline: 2px solid #4CAF50;
+  outline: 2px solid var(--primary);
   font-weight: bold;
 }
 </style>

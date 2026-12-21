@@ -9,11 +9,21 @@
         <!-- aria-label är så synskadade ska kunna förstå vad knappen gör -->     
      </button>
     </div>
-  <div>
-    <div v-if="currentQuestion">
-      <p class="question-counter">
-       {{ uiLabels.Question}}  {{ currentQuestionIndex + 1 }} {{ uiLabels.Of }} {{ questions.length }}
-      </p>
+    
+    <div class="quiz-container">
+      <div v-if="currentQuestion">
+  
+       <!-- Progress bar -->
+      <div class="quiz-progress">
+        <div class="progress-tracker">
+          <div class="progress-fill" :style="{ width: ((currentQuestionIndex + 1) / questions.length * 100) + '%' }">
+      </div>
+  </div>
+
+    <span class="question-counter">
+      {{ currentQuestionIndex +1 }} / {{ questions.length }}
+    </span>
+  </div>
 
       <QuestionComponent
         v-bind:question="currentQuestion"
@@ -26,7 +36,7 @@
         v-on:click="previousQuestion">
         ← {{ uiLabels.PrevQuestion}}
       </button>
-    </div>
+      </div>
     </div>
 </template>
 
@@ -80,11 +90,11 @@ export default {
         return null;
       }
 
-      const selectedAnswer = question.a.find(
+      const selectedIndex = question.a.findIndex(
         a => a.id === savedAnswer.answerId
       );
 
-      return selectedAnswer ? selectedAnswer[this.lang] : null;
+      return selectedIndex !== -1 ? selectedIndex : null;
     }
   },
 
@@ -129,6 +139,52 @@ export default {
 }
 </script>
 <style scoped>
+
+.question-text {
+  font-family: var(--font-heading);
+  font-size: 100px;
+  color: var(--primary);
+  line-height: 1.2;
+  margin-bottom: 30px;
+}
+
+.quiz-container {
+  max-width: 700px;
+  margin: 14px auto;
+  padding: 0 30px;
+  box-sizing: border-box;
+}
+
+.quiz-progress {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.progress-tracker {
+  flex: 1;
+  height: 8px;
+  background-color: var(--border);
+  border-radius: 20px;
+  padding: 3px;
+
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: var(--primary);
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+.question-counter {
+  font-size: 15px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
 .prev-button{
   position: fixed;
   bottom: 30px;
@@ -137,7 +193,7 @@ export default {
   font-size: 15px;
   background-color:white;
   text-decoration: none; /* Ingen understrykning */
-  border: 1px solid green;
+  border: 1px solid var(--primary); 
   border-radius: 20px; /* Ger rundade hörn*/
   padding: 10px 20px /* 10 ovanför/under och 20 på sidorna */
 }

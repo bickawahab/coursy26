@@ -31,6 +31,7 @@ StaticData.prototype.getQuestions = function (lang) {
   if (!["en", "sv"].some(el => el === lang))
     lang = "en";
   return this.questions.map(question => ({
+    id:question.id,
     q: question.q[lang],
     a: question.a.map(answer => answer[lang])
   }));

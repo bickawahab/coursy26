@@ -7,7 +7,7 @@
 	"participateInPoll": "Delta i enkäten",
 	"individualQuiz": "Enkelperson quiz",
 	"classroomQuiz": "Klassrums quiz",
-	"homeHeading": "Vilken civilingenjör är du?",
+	"homeHeading": "Vilken ingenjör är du?",
 	"homeSubHeading": "Svara på frågor om dina intressen och upptäck vilka utbildningar som passar just dig.",
 	"homeClassroomDescription": "För elever och lärare.",
 	"homeCompareDescription": "Utforska utbildningarnas innehåll.",
@@ -20,24 +20,24 @@
 	"changeProgram": "Byt program",
 	"cancelProgramChange": "Avbryt",
 	"backToHome": "Tillbaka till startsidan",
-	"singleHeading": "Vilken civilingenjörsutbildning passar dig?",
-	"singleDescription": "Vet du att du vill bli civilingejör, men inte vilken inriktning som passar dig? Vi hjälper dig att hitta rätt!",
+	"singleHeading": "Vilken ingenjörsutbildning passar dig?",
+	"singleDescription": "Vet du att du vill bli ingenjör, men inte vilken inriktning som passar dig? Vi hjälper dig att hitta rätt!",
 	"quizInstructions": "Så fungerar quizet",
 
-     "intrestHeading": "Vad tycker du är intressant?",
-	"singleInstruction1": "Svara på frågor utifrån dina intressen",
+     "intrestHeading": "Utforska dina intressen",
+	"singleInstruction1": "Svara på några frågor om vad tycker är intressant",
     "matchHeading": "Personlig matchning",
-	"singleInstruction2": "Se vilka civilingejörsutbildningar som matchar dina intressen!",
+	"singleInstruction2": "Se vilka ingenjörsutbildningar som matchar dina intressen",
 
-	"compareHeading":"Din framtida utbildning",
-	"singleInstruction3": "Utforska innehållet i dina matchade utbildningar.",
+	"compareHeading":"Upptäck din framtid",
+	"singleInstruction3": "Utforska och jämför innehållet i de utbildningar som rekommenderas för dig",
 
 	"startQuiz": "Starta quizet",
 	"singleNote": "Redo att hitta din drömutbildning?",
 	"WelcomeMultiPlayer": "Välkommen till detta klassrumsquiz! Vänligen skriv in ditt namn för att delta i enkäten.",
 	"ThisClassroomQuiz": "Klassrums ID",
-	"singleQuizResultTitle": "Dessa program matchar dig bäst",
-	"singleQuizResultSubtitle": "Här är två civilingenjörsutbildningar som matchar dina intressen bäst",
+	"singleQuizResultTitle": "Här är dina bästa matchningar!",
+	"singleQuizResultSubtitle": "Utifrån dina svar har vi identifierat två ingenjörsutbildningar som passar dina intressen.",
 
 	"QUIZFORCLASSROOM": "QUIZ FÖR KLASSRUM",
 	"JOINACLASSROOM": "Gå med i ett klassrum",
@@ -55,15 +55,33 @@
 	 "Waiting": "Väntar på att alla deltagare går med....",
 	 "WaitingStudent": "Väntar på att läraren ska starta omröstningen",
 	 "SeeName": "Ser du ditt namn på tavlan?",
-	 "WaitingNextQuestion": "Invänta nästa fråga på lärarens skärm..",
+	 "WaitingNextQuestion": "Kolla på lärarens skärm för att se hur dina klasskompisar har svarat!",
+	 
 
-	"findEngineer": "Hitta din civilingenjörsutbildning",
+	"findEngineer": "Hitta din ingenjörsutbildning",
 	"firstProgram": "Första programmet",
 	"secondProgram": "Andra programmet",
 	 "ClassroomLobby":"CLASSROOM LOBBY ",
 	 "Thanks": "participating",
-	 "Noted": "Answer noted",
-	 "PrevQuestion":"Föregående fråga" 
+	 "PrevQuestion":"Föregående fråga",
 	 
+	 "ThankForAnswer": ["Intressant svar! Nu inväntar vi resten av klassen", "Taggad att se om ni klass svarar tycker samma som dig?",
+	"Tack för din svar!", "Bra svar!"],
+
+	"WaitingResult": "Inväntar resultatet...",
+
+	"ClassMatching": "Klassen matchades bäst med...",
+    "CalculatingResult": "Beräknar klassens matchning...",
+
+	"Unlock": "När ni har tittat på klassens resultat kan du låsa upp elevernas personliga matchningar.",
+    "UnlockResults": "Lås upp elevernas resultat",
+    "ResultsUnlocked": "Elevernas resultat är upplåsta",
+    "LookAtScreen": "Titta upp på tavlan för att se klassens matchning!",
+    "PersonalResultReady": "Din personliga matchning är redo!",
+    "ShowPersonalResult": "Visa min matchning",
+    "WaitingForUnlock": "Läraren låser snart upp ditt resultat.",
+    "YourMatching": "Din personliga matchning",
+	"NoMatching": "Ingen matchning kunde beräknas."
 	
+
 }

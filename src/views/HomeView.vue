@@ -8,9 +8,11 @@
     <header class="home-header">
 
       <div class="branding">
+      <router-link to="/" class="logo-link" aria-label="Till startsidan">
       <img src="/img/uu-logo.png"
             class="logo"
             alt="Uppsala universitet">
+      </router-link>
 
       <div class="brand-text">
       <span class="brand-name"> UU Match </span>
