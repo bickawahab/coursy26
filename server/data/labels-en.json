@@ -81,8 +81,8 @@
     "Good answer!"
   ],
 
-  "WaitingResult": "Waiting for the results...",
-  "ClassMatching": "The class matched best with...",
+  "WaitingResult": "Waiting for the rest of the class.",
+  "classroomQuestionResults": "Look at the screen!",  "ClassMatching": "The class matched best with...",
   "CalculatingResult": "Calculating the class result...",
 
   "Unlock": "Once you have viewed the class result, you can unlock the students' personal matches.",
