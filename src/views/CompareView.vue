@@ -52,15 +52,20 @@
 
 <div v-if="leftSegments.length">
    <h3>Ämnesfördelning år 1–3</h3>
+   <p>
+     för
+     {{ leftSegments.reduce((sum, segment) => sum + segment.credits, 0) }}
+     av 180 hp.
+   </p>
 
   <div class="program-bar">
     <button
-      v-for="(segment, index) in leftSegments"
+      v-for="segment in leftSegments"
       :key="segment.label"
       type="button"
       :style="{
         height: `${segment.percent}%`,
-        backgroundColor: `hsl(${index * 47}, 55%, 58%)`
+        backgroundColor: getSubjectColor(segment.label)
       }"
       :aria-label="segment.label"
       @click="openLeftSegment = segment"
@@ -126,15 +131,20 @@
 
 <div v-if="rightSegments.length">
    <h3>Ämnesfördelning år 1–3</h3>
+   <p>
+    för
+     {{ rightSegments.reduce((sum, segment) => sum + segment.credits, 0) }}
+    av 180 hp.
+  </p>
 
   <div class="program-bar">
     <button
-      v-for="(segment, index) in rightSegments"
+      v-for="segment in rightSegments"
       :key="segment.label"
       type="button"
       :style="{
         height: `${segment.percent}%`,
-        backgroundColor: `hsl(${index * 47}, 55%, 58%)`
+        backgroundColor: getSubjectColor(segment.label)
       }"
       :aria-label="segment.label"
       @click="openRightSegment = segment"
@@ -257,7 +267,24 @@ computed: {
       localStorage.setItem( "lang", this.lang ); //sparar språkval i localStorage så att det finns kvar när man navigerar till andra sidor
       socket.emit( "getUILabels", this.lang );
     },
+    getSubjectColor(label) {
+        const colors = {
+            "Matematik": "#C62828",        // Röd
+            "Data och IT": "#651B48",     // Mörkt plommonröd
+            "Fysik": "#EBC342",           // Gul
+            "Kemi": "#135A32",            // Mörkgrön
+            "Biologi": "#54BC40",         // Klargrön
+            "Teknik": "#E77FA8",          // Rosa
+            "Samhällsvetenskap": "#4169A1", // Blå
+            "Energi": "#1BB7B0",          // Turkos
+            "Miljö": "#8D7F3B",           // Olivgrön
+            "Ekonomi": "#E87822",         // Orange
+            "Profilering": "#7151A1",     // Lila
+            "Oklassificerat": "#A1A1AA"   // Grå
+        };
 
+        return colors[label] ?? "#A1A1AA";
+},
     loadBreakdown(programCode, programField, segmentsField) {
       this[segmentsField] = [];
 
