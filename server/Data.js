@@ -82,7 +82,7 @@ Data.prototype.activateQuestion = function(pollId, qId = null) {
   }
   return {}
 }
-
+//svar för aktuella frågan multi
 Data.prototype.getSubmittedAnswers = function(pollId) {
   if (this.pollExists(pollId)) {
     const poll = this.polls[pollId];
@@ -93,6 +93,13 @@ Data.prototype.getSubmittedAnswers = function(pollId) {
   }
   return {}
 }
+//alla svar multi
+    Data.prototype.getAllSubmittedAnswers = function(pollId){
+    if (this.pollExists(pollId)){
+     return this.polls[pollId].answers;
+     }
+      return []
+    }
 
 Data.prototype.submitAnswer = function(pollId, answer) {
   if (this.pollExists(pollId)) {
