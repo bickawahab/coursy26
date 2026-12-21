@@ -4827,10 +4827,11 @@
                     {
                         "semester": 6,
                         "period": 3,
-                        "courseType": "mandatory"
+                        "courseType": "alternative",
+                        "choiceGroup": "machine-learning"
                     }
                 ],
-                "mandatory": true
+                "mandatory": false
             },
             {
                 "program": "TST2Y",
@@ -12094,10 +12095,11 @@
                     {
                         "semester": 6,
                         "period": 3,
-                        "courseType": "mandatory"
+                        "courseType": "alternative",
+                        "choiceGroup": "machine-learning"
                     }
                 ],
-                "mandatory": true
+                "mandatory": false
             }
         ]
     },
@@ -17287,7 +17289,8 @@
                 "semester-period": [
                     {
                         "semester": 6,
-                        "period": 3
+                        "period": 3,
+                        "courseType": "elective"
                     }
                 ],
                 "mandatory": false
@@ -18627,14 +18630,16 @@
                 "semester-period": [
                     {
                         "semester": 1,
-                        "period": 1
+                        "period": 1,
+                        "courseType": "mandatory"
                     },
                     {
                         "semester": 1,
-                        "period": 2
+                        "period": 2,
+                        "courseType": "mandatory"
                     }
                 ],
-                "mandatory": false
+                "mandatory": true
             }
         ]
     },
@@ -18722,14 +18727,16 @@
                 "semester-period": [
                     {
                         "semester": 2,
-                        "period": 3
+                        "period": 3,
+                        "courseType": "mandatory"
                     },
                     {
                         "semester": 2,
-                        "period": 4
+                        "period": 4,
+                        "courseType": "mandatory"
                     }
                 ],
-                "mandatory": false
+                "mandatory": true
             }
         ]
     },
@@ -18745,14 +18752,16 @@
                 "semester-period": [
                     {
                         "semester": 3,
-                        "period": 1
+                        "period": 1,
+                        "courseType": "mandatory"
                     },
                     {
                         "semester": 3,
-                        "period": 2
+                        "period": 2,
+                        "courseType": "mandatory"
                     }
                 ],
-                "mandatory": false
+                "mandatory": true
             }
         ]
     },
@@ -18809,10 +18818,11 @@
                 "semester-period": [
                     {
                         "semester": 3,
-                        "period": 1
+                        "period": 1,
+                        "courseType": "mandatory"
                     }
                 ],
-                "mandatory": false
+                "mandatory": true
             }
         ]
     },
@@ -18880,10 +18890,11 @@
                 "semester-period": [
                     {
                         "semester": 4,
-                        "period": 3
+                        "period": 3,
+                        "courseType": "mandatory"
                     }
                 ],
-                "mandatory": false
+                "mandatory": true
             }
         ]
     },
@@ -18937,10 +18948,29 @@
                 "semester-period": [
                     {
                         "semester": 4,
-                        "period": 4
+                        "period": 4,
+                        "courseType": "mandatory"
                     }
                 ],
-                "mandatory": false
+                "mandatory": true
+            }
+        ]
+    },
+    
+    "FÖ0498": {
+        "credits": 5,
+        "classifications": ["Företagsekonomi GXX"],
+        "in_programs": [
+            {
+                "program": "TES2Y",
+                "semester-period": [
+                   {
+                        "semester": 5,
+                        "period": 1,
+                        "courseType": "mandatory"
+                   }
+                ],
+                "mandatory": true
             }
         ]
     },
@@ -18955,10 +18985,11 @@
                 "semester-period": [
                     {
                         "semester": 5,
-                        "period": 1
+                        "period": 1,
+                        "courseType": "mandatory"
                     }
                 ],
-                "mandatory": false
+                "mandatory": true
             }
         ]
     },
@@ -18994,10 +19025,11 @@
                 "semester-period": [
                     {
                         "semester": 5,
-                        "period": 2
+                        "period": 2,
+                        "courseType": "mandatory"
                     }
                 ],
-                "mandatory": false
+                "mandatory": true
             }
         ]
     },
@@ -19118,7 +19150,9 @@
     },
     "2JS905": {
         "credits": 5,
-        "classifications": [],
+        "classifications": [
+            "Hållbar utveckling"
+    ],
         "in_programs": [
             {
                 "program": "TES2Y",
@@ -34626,7 +34660,8 @@
                     {
                         "semester": 5,
                         "period": 1,
-                        "profile": "material"
+                        "profile": "material",
+                        "courseType": "mandatory"
                     }
                 ],
                 "mandatory": false
@@ -34671,12 +34706,14 @@
                     {
                         "semester": 5,
                         "period": 1,
-                        "profile": "material"
+                        "profile": "material",
+                        "courseType": "mandatory"
                     },
                     {
                         "semester": 5,
                         "period": 2,
-                        "profile": "material"
+                        "profile": "material",
+                        "courseType": "mandatory"
                     }
                 ],
                 "mandatory": false
@@ -34802,7 +34839,8 @@
                     {
                         "semester": 6,
                         "period": 3,
-                        "profile": "material"
+                        "profile": "material",
+                        "courseType": "mandatory"
                     }
                 ],
                 "mandatory": false
@@ -34812,7 +34850,8 @@
                 "semester-period": [
                     {
                         "semester": 6,
-                        "period": 3
+                        "period": 3,
+                        "courseType": "elective"
                     }
                 ],
                 "mandatory": false
@@ -37863,7 +37902,8 @@
                     {
                         "semester": 5,
                         "period": 1,
-                        "profile": "material"
+                        "profile": "material",
+                        "courseType": "mandatory"
                     }
                 ],
                 "mandatory": false
@@ -37894,7 +37934,8 @@
                     {
                         "semester": 5,
                         "period": 2,
-                        "profile": "material"
+                        "profile": "material",
+                        "courseType": "mandatory"
                     }
                 ],
                 "mandatory": false
@@ -37914,7 +37955,8 @@
                     {
                         "semester": 5,
                         "period": 2,
-                        "profile": "material"
+                        "profile": "material",
+                        "courseType": "mandatory"
                     }
                 ],
                 "mandatory": false
@@ -37934,7 +37976,8 @@
                     {
                         "semester": 5,
                         "period": 1,
-                        "profile": "läkemedel"
+                        "profile": "läkemedel", 
+                        "courseType": "mandatory"
                     }
                 ],
                 "mandatory": false
@@ -37953,12 +37996,14 @@
                     {
                         "semester": 5,
                         "period": 1,
-                        "profile": "läkemedel"
+                        "profile": "läkemedel",
+                        "courseType": "mandatory"
                     },
                     {
                         "semester": 5,
                         "period": 2,
-                        "profile": "läkemedel"
+                        "profile": "läkemedel",
+                        "courseType": "mandatory"
                     }
                 ],
                 "mandatory": false
@@ -37978,7 +38023,8 @@
                     {
                         "semester": 5,
                         "period": 2,
-                        "profile": "läkemedel"
+                        "profile": "läkemedel",
+                        "courseType": "mandatory"
                     }
                 ],
                 "mandatory": false
@@ -37998,7 +38044,8 @@
                     {
                         "semester": 6,
                         "period": 3,
-                        "profile": "material"
+                        "profile": "material",
+                        "courseType": "mandatory"
                     }
                 ],
                 "mandatory": false
@@ -38029,7 +38076,8 @@
                     {
                         "semester": 6,
                         "period": 3,
-                        "profile": "material"
+                        "profile": "material",
+                        "courseType": "mandatory"
                     }
                 ],
                 "mandatory": false
@@ -38059,12 +38107,14 @@
                     {
                         "semester": 6,
                         "period": 4,
-                        "profile": "material"
+                        "profile": "material",
+                        "courseType": "mandatory"
                     },
                     {
                         "semester": 6,
                         "period": 4,
-                        "profile": "läkemedel"
+                        "profile": "läkemedel",
+                        "courseType": "mandatory"
                     }
                 ],
                 "mandatory": false
@@ -38072,7 +38122,7 @@
         ]
     },
     "3FF219": {
-        "credits": 5,
+        "credits": 7.5,
         "classifications": [
             "Farmaceutisk vetenskap G1F"
         ],
@@ -38083,7 +38133,8 @@
                     {
                         "semester": 6,
                         "period": 3,
-                        "profile": "läkemedel"
+                        "profile": "läkemedel",
+                        "courseType": "mandatory"
                     }
                 ],
                 "mandatory": false
@@ -38091,7 +38142,7 @@
         ]
     },
     "3FK150": {
-        "credits": 5,
+        "credits": 7.5,
         "classifications": [
             "Farmaceutisk kemi G2F"
         ],
@@ -38102,7 +38153,8 @@
                     {
                         "semester": 6,
                         "period": 3,
-                        "profile": "läkemedel"
+                        "profile": "läkemedel",
+                        "courseType": "mandatory"
                     }
                 ],
                 "mandatory": false
@@ -45183,10 +45235,11 @@
                 "semester-period": [
                     {
                         "semester": 2,
-                        "period": 3
+                        "period": 3,
+                        "courseType": "mandatory"
                     }
                 ],
-                "mandatory": false
+                "mandatory": true
             }
         ]
     },
@@ -45201,10 +45254,11 @@
                 "semester-period": [
                     {
                         "semester": 3,
-                        "period": 1
+                        "period": 1,
+                        "courseType": "mandatory"
                     }
                 ],
-                "mandatory": false
+                "mandatory": true
             }
         ]
     },
@@ -45301,14 +45355,16 @@
                 "semester-period": [
                     {
                         "semester": 5,
-                        "period": 2
+                        "period": 2,
+                        "courseType": "mandatory"
                     },
                     {
                         "semester": 6,
-                        "period": 3
+                        "period": 3,
+                        "courseType": "mandatory"
                     }
                 ],
-                "mandatory": false
+                "mandatory": true
             }
         ]
     },
@@ -45342,7 +45398,8 @@
                 "semester-period": [
                     {
                         "semester": 6,
-                        "period": 4
+                        "period": 4,
+                        "courseType": "elective"
                     }
                 ],
                 "mandatory": false
@@ -45360,7 +45417,8 @@
                 "semester-period": [
                     {
                         "semester": 6,
-                        "period": 4
+                        "period": 4, 
+                        "courseType": "elective"
                     }
                 ],
                 "mandatory": false
@@ -45378,7 +45436,8 @@
                 "semester-period": [
                     {
                         "semester": 6,
-                        "period": 4
+                        "period": 4,
+                        "courseType": "elective"
                     }
                 ],
                 "mandatory": false
@@ -47131,7 +47190,8 @@
                 "semester-period": [
                     {
                         "semester": 6,
-                        "period": 3
+                        "period": 3,
+                        "courseType": "elective"
                     }
                 ],
                 "mandatory": false

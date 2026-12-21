@@ -104,6 +104,8 @@ StaticData.prototype.getRandomCourseQuestion = function (lang) {
 
 // Få kurserna från programmen för jämförelse, med val av första och sista termin. Returnerar ett objekt med två egenskaper: common och profiles. common är en lista med kurser som är obligatoriska för programmet, medan profiles är ett objekt där nycklarna är profilnamn och värdena är listor med kurser som är obligatoriska för den profilen.
 
+const loggedAmbiguousCourses = new Set();
+
 StaticData.prototype.getProgramCourses = function (
   programCode,
   firstSemester = 1,
@@ -130,7 +132,15 @@ StaticData.prototype.getProgramCourses = function (
       .filter(period =>
         period.semester >= firstSemester &&
         period.semester <= lastSemester &&
-        period.courseType === "mandatory"
+        period.courseType === "mandatory" ||
+
+        // Specialfall för TMB2Y där 1DL034 är ett alternativt val i period 3 för maskininlärningsprofilen.
+        (
+          programCode === "TMB2Y" &&
+          period.courseType === "alternative" &&
+          period.choiceGroup === "machine-learning" &&
+          code === "1DL034"
+        )
       );
 
     if (requiredPeriods.length === 0) {
@@ -168,6 +178,7 @@ StaticData.prototype.getProgramCourses = function (
 StaticData.prototype.getProgramBreakdown = function (programCode, subjectsByInterest) {
   const { common, profiles } = this.getProgramCourses(programCode);
   const segments = new Map();
+  const categoryByCourse = {}; // Här lägger vi eventuella manuella kursval.
 
   for (const course of common) {
     // "Datavetenskap G2F" blir "Datavetenskap".
@@ -175,45 +186,71 @@ StaticData.prototype.getProgramBreakdown = function (programCode, subjectsByInte
       classification.split(/\s+[AG](?:[12][A-Z]|XX)\b/i)[0].trim()
     );
 
-    // Den breda etiketten Teknik används när kursen saknar mer specifika ämnen.
-    const specificSubjects = subjects.filter(subject => subject !== "Teknik");
-    const subjectsToMatch = specificSubjects.length ? specificSubjects : subjects;
+        // Ta bort dubbletter innan vi bedömer hur många ämnesetiketter kursen har.
+    let subjectsToMatch = [...new Set(subjects)];
 
-    const categories = Object.entries(subjectsByInterest)
+    // Hoppa över STS-etiketten när kursen också har ett annat ämne.
+    if (subjectsToMatch.length > 1) {
+      subjectsToMatch = subjectsToMatch.filter(
+        subject => subject !== "System i teknik och samhälle"
+      );
+    }
+
+    // Hoppa över den breda etiketten Teknik om ett annat ämne finns kvar.
+    // Reglerteknik I behåller Teknik eftersom det är den enda etiketten kvar.
+    if (subjectsToMatch.length > 1) {
+      subjectsToMatch = subjectsToMatch.filter(subject => subject !== "Teknik");
+    }
+
+    // Hitta kategorier som matchar minst en av kursens kvarvarande etiketter.
+    // Varje kategori kommer med en gång, även om flera av dess etiketter matchar.
+    const matchingCategories = Object.entries(subjectsByInterest)
       .filter(([, labels]) => labels.some(label => subjectsToMatch.includes(label)))
       .map(([category]) => category);
 
-    if (categories.length === 0) {
-      categories.push("Oklassificerat");
+    // Kolla om vi redan har valt en huvudkategori manuellt för kurskoden.
+    const manualCategory = categoryByCourse[course.code];
+
+    // Skriv ut tvetydiga kurser en gång per serverstart så att vi kan granska dem.
+    if (
+      !manualCategory &&
+      matchingCategories.length > 1 &&
+      !loggedAmbiguousCourses.has(course.code)
+    ) {
+      console.log(
+        `${course.code} ${course.name} matchar ${matchingCategories.join(", ")}`
+      );
+      loggedAmbiguousCourses.add(course.code);
     }
 
-    const creditsPerCategory = course.credits / categories.length;
+    // Välj den manuella kategorin först, annars första matchningen i mappningen.
+    // Om ingen kategori matchar hamnar kursen under Oklassificerat.
+    const category = manualCategory ?? matchingCategories[0] ?? "Oklassificerat";
 
-    for (const category of categories) {
       if (!segments.has(category)) {
-        segments.set(category, { label: category, credits: 0, courses: [] });
-      }
-
-      const segment = segments.get(category);
-      segment.credits += creditsPerCategory;
-      segment.courses.push({
-        ...course,
-        countedCredits: creditsPerCategory
-      });
-    }
+    segments.set(category, { label: category, credits: 0, courses: [] });
   }
 
-  // Både IT och ES omfattar 35 hp. Stapeln räknar en profil.
-  const profileCredits = (profiles.IT ?? []).reduce(
-    (total, course) => total + course.credits, 0
-  );
+  const segment = segments.get(category);
+  segment.credits += course.credits;
+  segment.courses.push(course);
+  }
+
+  // Stapeln räknar en profils hp (för STS och K)
+  const profileTotals = Object.values(profiles).map(courses =>
+  courses.reduce((total, course) => total + course.credits, 0)
+);
+
+  const profileCredits = profileTotals[0] ?? 0;
   const totalCredits = common.reduce(
     (total, course) => total + course.credits, profileCredits
   );
 
   return [
     ...segments.values(),
-    { label: "Profilering", credits: profileCredits, profiles }
+    ...(profileCredits > 0
+      ? [{ label: "Profilering", credits: profileCredits, profiles }]
+      : [])
   ].map(segment => ({
     ...segment,
     percent: totalCredits ? segment.credits / totalCredits * 100 : 0
