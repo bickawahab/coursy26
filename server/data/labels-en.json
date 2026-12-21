@@ -25,13 +25,13 @@
 	"singleDescription": "Do you know that you want to become an engineer, but aren’t sure which specialization suits you? We’ll help you find the right one!",
 	"quizInstructions": "How the quiz works",
 
-     "intrestHeading": "What do you think is intresting",
-	"singleInstruction1": "Answer questions based on you intrests",
+     "intrestHeading": "Explore your interests",
+	"singleInstruction1": "Answer a few questions based on what you enjoy",
     "matchHeading": "Personalized matching",
-	"singleInstruction2": "See which engineering programs match your interests!",
+	"singleInstruction2": "See which engineering programs match your interests",
 
-	"compareHeading":"Your future career",
-	"singleInstruction3": "Explore the content in programs that best fit your intrests",
+	"compareHeading":"Discover your future",
+	"singleInstruction3": "Explore and compare the content of your recommended programmes",
 
 
 	"startQuiz": "Find my programme",
