@@ -23,8 +23,14 @@
     </header>
 
     <ul class="program-list">
-        <li v-for="code in programs" :key="code" class="program-card">
-            {{ getProgramName(code) }}
+        <li v-for="(code, index) in programs"
+            :key="code"
+            class="program-card">
+           
+        <span class="match-label">Match {{ index + 1 }}
+        </span>
+
+        <h2>{{ getProgramName(code) }}</h2>
         </li>
     </ul>
 
@@ -201,6 +207,7 @@ switchLanguage: function (language) {
   padding: 10px
 
 }
+
 .program-card {
   background: #f5f5f5;
   padding: 12px;
@@ -208,8 +215,44 @@ switchLanguage: function (language) {
   border-radius: 8px;
 }
 
+/* Placerar programkorten bredvid varandra */
 .program-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 0 30px;
   list-style: none;
-  padding-left: 0;
+  box-sizing: border-box;
+  list-style: none;
 }
+
+.program-card {
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 25px;
+  text-align: left;
+}
+
+.compare-button {
+  display: inline-block;
+  color: var(--white);
+  background-color: var(--primary);
+  text-decoration: none;
+  border-radius: 6px;
+  padding: 16px 32px;
+  font-weight: 600;
+  transition: background-color 0.3s ease,
+              transform 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+  .compare-button:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
 </style>
