@@ -1,77 +1,126 @@
-<!--Vyn där elevens svarar på frågorna-->
+<!-- Vyn där eleven svarar på frågorna -->
+
 <template>
+
   <div class="switch-language">
-    <button v-on:click="switchLanguage('sv')" aria-label="Svenska" > 
-      <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Flag_of_Sweden.svg/1280px-Flag_of_Sweden.svg.png?utm_source=sv.wikipedia.org&utm_campaign=index&utm_content=thumbnail">
-        <!-- aria-label är så synskadade ska kunna förstå vad knappen gör -->     
-     </button>
-     <button v-on:click="switchLanguage('en')" aria-label="English" >
-      <img src="https://cdn.pixabay.com/photo/2012/04/10/16/14/union-jack-26119_960_720.png">
-        <!-- aria-label är så synskadade ska kunna förstå vad knappen gör -->     
-     </button>
-    </div>
-  <div>
-    <p v-if="!quizFinished">Poll-ID: {{ pollId }}</p>
+    <button v-on:click="switchLanguage('sv')" aria-label="Svenska">
+      <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Flag_of_Sweden.svg/1280px-Flag_of_Sweden.svg.png?utm_source=sv.wikipedia.org&utm_campaign=index&utm_content=thumbnail" alt="">
+    </button>
 
-    <!-- 1. Visas när läraren klickat vidare efter sista frågan -->
-    <div v-if="quizFinished" class="student-result">
-      <div v-if="!showPersonalResult">
-         <h1>{{ uiLabels.quizCompleted }}</h1>
-         <h2 v-if="!resultsUnlocked">
+    <button v-on:click="switchLanguage('en')" aria-label="English">
+      <img src="https://cdn.pixabay.com/photo/2012/04/10/16/14/union-jack-26119_960_720.png" alt="">
+    </button>
+  </div>
+
+  <main class="student-quiz">
+
+    <p v-if="!quizFinished" class="classroom-code">
+      {{ uiLabels.classroomCode }}: {{ pollId }}
+    </p>
+
+    <!-- Elevens slutresultat -->
+
+    <section v-if="quizFinished" class="status-card">
+
+      <div class="status-icon">
+        <GraduationCap :size="30" />
+      </div>
+
+      <template v-if="!showPersonalResult">
+
+        <h1>{{ uiLabels.quizCompleted }}</h1>
+
+        <p v-if="!resultsUnlocked">
           {{ uiLabels.LookAtScreen }}
-         </h2>
-         <h2 v-else>
-          {{ uiLabels.PersonalResultsReady }}
-         </h2>
+        </p>
 
-         <button v-on:click="revealPersonalResult" v-bind:disabled="!resultsUnlocked">
+        <p v-else>
+          {{ uiLabels.PersonalResultReady }}
+        </p>
+
+        <button v-on:click="revealPersonalResult"
+          v-bind:disabled="!resultsUnlocked">
           {{ uiLabels.ShowPersonalResult }}
-         </button>
+        </button>
 
-         <p v-if="!resultsUnlocked">
-          {{ uiLabels.WaitingForUnlocked }}
-         </p>
+        <p v-if="!resultsUnlocked" class="status-note">
+          {{ uiLabels.WaitingForUnlock }}
+        </p>
+
+      </template>
+
+      <template v-else>
+
+        <h1>{{ uiLabels.YourMatching }}</h1>
+
+        <h2 v-if="personalProgram" class="personal-program">
+          {{ personalProgram }}
+        </h2>
+
+        <p v-else>{{ uiLabels.NoMatching }}</p>
+
+        <!-- Navigation efter avslutat quiz -->
+
+        <div class="result-actions">
+
+          <router-link to="/jamfor" class="compare-button">
+            {{ uiLabels.comparePrograms }} →
+          </router-link>
+
+          <router-link to="/" class="home-link">
+            ← {{ uiLabels.backToHome }}
+          </router-link>
+
+        </div>
+
+      </template>
+
+    </section>
+
+    <!-- Läraren visar klassens svar -->
+
+    <section v-else-if="questionClosed" class="status-card">
+
+      <div class="status-icon">
+        <Presentation :size="30" />
       </div>
-     <div v-else>
-      <h1>{{ uiLabels.YourMatching }}</h1>
 
-  <h2 v-if="personalProgram" class="personal-program">
-    {{ personalProgram }}
-  </h2>
+      <h1>{{ uiLabels.classroomQuestionResults }}</h1>
+      <p>{{ uiLabels.WaitingNextQuestion }}</p>
 
-  <p v-else>
-    {{ uiLabels.NoMatching }}
-  </p>
-     </div>
-    </div>
+    </section>
 
-    <!-- 3. Visas medan eleven väntar på nästa fråga -->
-    <div v-else-if="questionClosed">
-      <h2>{{ uiLabels.WaitingNextQuestion }}</h2>
-    </div>
+    <!-- Eleven har svarat -->
 
-     <!-- 2. Eleven svarer men läraren inte tryckt på visa svar -->
-      <div v-else-if = "hasAnswered">
-      <h2>{{ uiLabels.ThankForAnswer?.[ThanksMessageIndex] }} </h2>
+    <section v-else-if="hasAnswered" class="status-card">
+
+      <div class="status-icon">
+        <Check :size="30" />
+      </div>
+
+      <h1>{{ uiLabels.Noted }}</h1>
       <p>{{ uiLabels.WaitingResult }}</p>
-      </div>
 
-    
+    </section>
 
-    <!-- 4. Visas medan frågan är öppen -->
-    <div v-else>
-      <QuestionComponent 
+    <!-- Aktuell fråga -->
+
+    <div v-else class="student-question">
+      <QuestionComponent
         v-bind:question="question"
         v-on:answer="submitAnswer($event)"
       />
     </div>
-  </div>
+
+  </main>
+
 </template>
 
 <script>
 // @ is an alias to /src
 import QuestionComponent from '@/components/QuestionComponent.vue';
 import io from 'socket.io-client';
+import { GraduationCap, Presentation, Check } from '@lucide/vue';
 import questions from '../../server/data/questions.json';
 import courses from '../../server/data/all_courses.json';
 import programNames from '../../server/data/program_names_sv.json';
@@ -82,7 +131,10 @@ const socket = io();
 export default {
   name: 'PollView',
   components: {
-    QuestionComponent
+    QuestionComponent,
+    GraduationCap,
+    Presentation,
+    Check
   },
   data: function () {
     return {
@@ -251,3 +303,164 @@ this.personalProgramCode = ranking[0]?.code||"";
   }
 }
 </script>
+
+<style scoped>
+
+/* Elevens quizvy */
+
+.student-quiz {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 30px;
+  box-sizing: border-box;
+}
+
+.classroom-code {
+  color: var(--primary);
+  font-weight: bold;
+  text-align: center;
+  margin: 0 0 30px;
+}
+
+/* Fråga och svarsalternativ */
+
+.student-question :deep(.question-text) {
+  font-size: clamp(28px, 4vw, 42px);
+  text-align: center;
+  margin: 20px 0 30px;
+  overflow-wrap: anywhere;
+}
+
+.student-question :deep(.answer-button) {
+  font-size: 18px;
+}
+
+/* Vänteläge och resultat */
+
+.status-card {
+  max-width: 500px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 30px;
+  text-align: center;
+}
+
+.status-card h1 {
+  font-size: clamp(28px, 4vw, 36px);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.status-card p {
+  margin: 0;
+}
+
+.status-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  background-color: var(--accent);
+  color: var(--primary);
+  border-radius: 12px;
+}
+
+.status-note {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* Knapp för personlig matchning */
+
+.status-card button {
+  width: 100%;
+  background-color: var(--primary);
+  color: var(--white);
+  border: none;
+  border-radius: 6px;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.status-card button:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+}
+
+.status-card button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Personligt resultat */
+
+.personal-program {
+  background-color: var(--accent);
+  color: var(--primary);
+  border-radius: 12px;
+  padding: 20px;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+
+/* Navigation efter avslutat quiz */
+
+.result-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+}
+
+.compare-button {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 16px 20px;
+  background-color: var(--primary);
+  color: var(--white);
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  text-align: center;
+}
+
+.compare-button:hover {
+  background-color: var(--primary-hover);
+}
+
+.home-link {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.home-link:hover {
+  text-decoration: underline;
+}
+
+/* Mobilanpassning */
+
+@media (max-width: 768px) {
+  .student-quiz {
+    padding: 20px;
+  }
+
+  .status-card {
+    padding: 24px;
+  }
+
+  .student-question :deep(.answer-button) {
+    font-size: 16px;
+  }
+}
+
+</style>

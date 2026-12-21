@@ -1,77 +1,121 @@
 <!--hantera quizfrågor i klassrummet-->
+
 <template>
-   <div class="top-bar">
-  <div class="backToHome">
-    <router-link to="/">
-      ← {{ uiLabels.backToHome }}
-    </router-link>
-    </div>
-  <div class="switch-language">
-    <button v-on:click="switchLanguage('sv')" aria-label="Svenska" > 
-      <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Flag_of_Sweden.svg/1280px-Flag_of_Sweden.svg.png?utm_source=sv.wikipedia.org&utm_campaign=index&utm_content=thumbnail">
-        <!-- aria-label är så synskadade ska kunna förstå vad knappen gör -->     
-     </button>
-     <button v-on:click="switchLanguage('en')" aria-label="English" >
-      <img src="https://cdn.pixabay.com/photo/2012/04/10/16/14/union-jack-26119_960_720.png">
-        <!-- aria-label är så synskadade ska kunna förstå vad knappen gör -->     
-     </button>
+
+  <!-- Navigering -->
+  <div class="top-bar">
+    <div class="backToHome">
+      <router-link to="/">
+        ← {{ uiLabels.backToHome }}
+      </router-link>
     </div>
 
+    <div class="switch-language">
+      <button v-on:click="switchLanguage('sv')" aria-label="Svenska">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Flag_of_Sweden.svg/1280px-Flag_of_Sweden.svg.png?utm_source=sv.wikipedia.org&utm_campaign=index&utm_content=thumbnail" alt="">
+      </button>
+
+      <button v-on:click="switchLanguage('en')" aria-label="English">
+        <img src="https://cdn.pixabay.com/photo/2012/04/10/16/14/union-jack-26119_960_720.png" alt="">
+      </button>
     </div>
-    <div v-if="currentQuestion">
-        <p class="question-number"> <!-- visar vilken fråga man är på -->
-           {{ uiLabels.Question}} 
-           {{ currentQuestionIndex + 1 }} 
-           {{ uiLabels.Of}} 
-           {{ questions.length }}
-        </p>
-
-      <h1>{{ currentQuestion.q }}</h1> <!-- visar frågan på sidan -->
-      <div v-if="!showResults">
-      <div class="answers"> <!--alla fyra alternativ i en behållare-->
-        <div v-for="(answer, index) in currentQuestion.a" :key="index" class="answer-options">
-            <!--loppa igenom svaren-->
-            <span class="answer-letter">
-                <!--span för att rama in mindre innehåll,
-                blir inte en ny rad-->
-                {{ String.fromCharCode(65 + index) }}. <!--omvandlar index till bokstav-->
-            </span>
-
-            <span>{{ answer }}</span> <!--Svarstexten-->
-        </div>
-      </div>
-      <div class="answer-counter">
-        {{ uiLabels.AnswerCount }}: {{ totalSubmittedAnswers }}/{{ totalParticipants }} 
-      </div>
-      <button v-on:click="revealResults">{{ uiLabels.showResults }}</button>
-      </div>
-      <div v-else>
-        <BarsComponent v-bind:labels="currentQuestion.a" v-bind:data="submittedAnswers" />
-        <button v-on:click="nextQuestion">{{ uiLabels.nextQuestion }}</button>
-      </div>
-      </div>
-    <div v-else class="class-result">
-      <h1>{{ uiLabels.quizCompleted}}</h1>
-      <h2>{{ uiLabels.ClassMatching }}</h2>
-
-      <div v-if="classProgram" class="best-match">
-      {{ classProgram }}
-      </div>
-      <p v-else>
-        {{ uiLabels.CalculatingResult }}
-      </p>
-   
-      <div v-if="classProgram" class="unlock-result">
-        <p> {{ uiLabels.Unlock }}</p>
-        <button v-on:click="unlockedResults" v-bind:disabled="resultUnlocked">
-          {{ resultUnlocked
-          ? uiLabels.ResultsUnlocked 
-           : uiLabels.UnlockResults}}
-        </button>
-      </div>
-     
   </div>
 
+  <main class="teacher-quiz">
+
+    <div v-if="currentQuestion">
+
+      <!-- Visar hur långt klassen kommit -->
+      <div class="quiz-progress">
+        <div class="progress-tracker">
+          <div class="progress-fill"
+            :style="{ width: ((currentQuestionIndex + 1) / questions.length * 100) + '%' }">
+          </div>
+        </div>
+
+        <span class="question-number">
+          {{ uiLabels.Question }}
+          {{ currentQuestionIndex + 1 }}
+          {{ uiLabels.Of }}
+          {{ questions.length }}
+        </span>
+      </div>
+
+      <h1>{{ currentQuestion.q }}</h1>
+
+      <!-- Svarsalternativ -->
+      <div v-if="!showResults">
+        <div class="answers">
+          <div v-for="(answer, index) in currentQuestion.a"
+            :key="index" class="answer-options">
+
+            <span class="answer-letter">
+              {{ String.fromCharCode(65 + index) }}
+            </span>
+
+            <span>{{ answer }}</span>
+          </div>
+        </div>
+
+        <div class="quiz-actions">
+          <div class="answer-counter">
+            {{ uiLabels.AnswerCount }}:
+            <strong>{{ totalSubmittedAnswers }} / {{ totalParticipants }}</strong>
+          </div>
+
+          <button v-on:click="revealResults">
+            {{ uiLabels.showResults }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Klassens svar på frågan -->
+      <div v-else>
+        <div class="results-card">
+          <BarsComponent
+            v-bind:labels="currentQuestion.a"
+            v-bind:data="submittedAnswers"
+          />
+        </div>
+
+        <div class="quiz-actions">
+          <button v-on:click="nextQuestion">
+            {{ uiLabels.nextQuestion }} →
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Klassens slutresultat -->
+    <div v-else class="class-result">
+
+      <h1>{{ uiLabels.quizCompleted }}</h1>
+
+      <div class="results-card">
+        <h2>{{ uiLabels.ClassMatching }}</h2>
+
+        <div v-if="classProgram" class="best-match">
+          {{ classProgram }}
+        </div>
+
+        <p v-else>{{ uiLabels.CalculatingResult }}</p>
+
+        <div v-if="classProgram" class="unlock-result">
+          <p>{{ uiLabels.Unlock }}</p>
+
+          <button v-on:click="unlockedResults"
+            v-bind:disabled="resultUnlocked">
+            {{ resultUnlocked
+              ? uiLabels.ResultsUnlocked
+              : uiLabels.UnlockResults }}
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
 
 </template>
 
@@ -282,40 +326,191 @@ unlockedResults: function () {
 
 <style scoped>
 
+/* Navigering */
+
 .top-bar {
-  display:flex; /* placerar knappar brevid varandra */
+  display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px
+  flex-wrap: wrap;
+  padding: 10px;
 }
+
+/* Quizets layout */
+
+.teacher-quiz {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px;
+  box-sizing: border-box;
+}
+
+.teacher-quiz h1 {
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.25;
+  margin: 35px 0;
+}
+
+/* Progressbar */
+
+.quiz-progress {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.progress-tracker {
+  flex: 1;
+  height: 8px;
+  background-color: var(--border);
+  border-radius: 20px;
+  padding: 3px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: var(--primary);
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
 .question-number {
-    text-align: right;
-    font-size: 20px;
-    padding-right: 20px;
+  color: var(--text-muted);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+/* Svarsalternativ */
+
+.answers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
 }
 
 .answer-options {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    border: 1px solid #ccc;
-    padding: 10px;
-    border-radius: 5px;
-    margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  font-size: 20px;
+  line-height: 1.5;
+  text-align: left;
 }
 
 .answer-letter {
-    font-weight: bold;
-    font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  background-color: var(--accent);
+  color: var(--primary);
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+/* Svarsräknare och knappar */
+
+.quiz-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 30px;
 }
 
 .answer-counter {
-    background-color: #f0f0f0;
-    padding: 10px;
-    border-radius: 5px;
-    margin-top: 20px;
-    text-align: center;
-    font-size: 18px;
-    font-weight: bold;
+  background-color: var(--accent);
+  color: var(--primary);
+  border-radius: 8px;
+  padding: 14px 20px;
+  font-size: 18px;
 }
+
+.teacher-quiz button {
+  background-color: var(--primary);
+  color: var(--white);
+  border: none;
+  border-radius: 6px;
+  padding: 16px 30px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.teacher-quiz button:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+}
+
+.teacher-quiz button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Klassens resultat */
+
+.results-card {
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 30px;
+}
+
+.class-result {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.best-match {
+  background-color: var(--accent);
+  color: var(--primary);
+  border-radius: 12px;
+  padding: 24px;
+  font-family: var(--font-heading);
+  font-size: 30px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.unlock-result {
+  margin-top: 24px;
+}
+
+/* Mobilanpassning */
+
+@media (max-width: 768px) {
+  .teacher-quiz {
+    padding: 20px;
+  }
+
+  .answers {
+    grid-template-columns: 1fr;
+  }
+
+  .answer-options {
+    padding: 16px;
+    font-size: 17px;
+  }
+
+  .results-card {
+    padding: 20px;
+  }
+
+  .quiz-actions {
+    flex-direction: column;
+  }
+
+  .teacher-quiz button {
+    width: 100%;
+  }
+}
+
 </style>

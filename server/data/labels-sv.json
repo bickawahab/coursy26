@@ -78,7 +78,9 @@
 	 "ThankForAnswer": ["Intressant svar! Nu inväntar vi resten av klassen", "Taggad att se om ni klass svarar tycker samma som dig?",
 	"Tack för din svar!", "Bra svar!"],
 
-	"WaitingResult": "Inväntar resultatet...",
+	"WaitingResult": "Väntar på resten av klassen.",
+	"Noted": "Svar registrerat!",
+	"classroomQuestionResults": "Titta på tavlan!",
 
 	"ClassMatching": "Klassen matchades bäst med...",
     "CalculatingResult": "Beräknar klassens matchning...",
