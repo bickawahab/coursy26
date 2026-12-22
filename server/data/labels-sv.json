@@ -9,7 +9,7 @@
 	"classroomQuiz": "Klassrums quiz",
 	"homeHeading": "Vilken ingenjör är du?",
 	"homeSubHeading": "Svara på frågor om dina intressen och upptäck vilka utbildningar som passar just dig.",
-	"homeClassroomDescription": "För elever och lärare.",
+	"homeClassroomDescription": "Vilken civilingejör är din klass? Ta quizet tillsammans!",
 	"homeCompareDescription": "Utforska utbildningarnas innehåll.",
 	"homeContinue": "Gå vidare",
 	"homeCompareAction": "Jämför direkt",
@@ -93,7 +93,18 @@
     "ShowPersonalResult": "Visa min matchning",
     "WaitingForUnlock": "Läraren låser snart upp ditt resultat.",
     "YourMatching": "Din personliga matchning",
-	"NoMatching": "Ingen matchning kunde beräknas."
-	
+	"NoMatching": "Ingen matchning kunde beräknas.",
+
+	"nextStep": "Vad innebär det egentligen att studera till ingenjör?",
+    "learnMore": "Vill ni veta mer om våra utbildningar och vad det innebär att studer till ingejör på Uppsala univeristet? Bjud in en studentambassadör som berättar om studenlivet och svarar på elevernas frågor!",
+	"bookMeeting": "Boka ett möte med en studentambassadör idag!",
+
+	"linkText":"Läs mer om utbildningen ↗",
+
+	"curiousAboutMatch": "Nyfiken på din matchning?",
+"readMoreProgram": "Läs mer om utbildningen",
+"curiousAboutStudentLife": "Vill du veta mer om studentlivet?",
+"ambassadorContactText": "Du är alltid välkommen att ställa frågor till en studentambassadör."
+    
 
 }

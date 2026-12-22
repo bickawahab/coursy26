@@ -8,7 +8,7 @@
   "classroomQuiz": "Classroom quiz",
   "homeHeading": "Which engineering programme suits you?",
   "homeSubHeading": "Answer questions about your interests and find the engineering programme that matches you",
-  "homeClassroomDescription": "Explore engineering programmes together as a class",
+  "homeClassroomDescription": "What kind of engineer is your class? Take the quiz togheter!",
   "homeCompareDescription": "Explore subjects and compare different engineering programmes.",
   "homeContinue": "Join or create a classroom",
   "homeCompareAction": "Compare now",
@@ -93,5 +93,17 @@
   "ShowPersonalResult": "Reveal my match",
   "WaitingForUnlock": "Your teacher will unlock your result shortly.",
   "YourMatching": "Your personal match",
-  "NoMatching": "No match could be calculated."
+  "NoMatching": "No match could be calculated.",
+
+  "nextStep": "What does it actually mean to study engineering?",
+  "learnMore": "Would you like to know more about our programmes and what it’s like to study engineerin at Uppsala University? Invite a student ambassador to talk about student life and answer students' questions!",
+	"bookMeeting": "Book a meeting with a student ambassador today!",
+  "linkText":"Read more about the program ↗",
+
+  "curiousAboutMatch": "Curious about your match?",
+"readMoreProgram": "Learn more about the programme",
+"curiousAboutStudentLife": "Want to know more about student life?",
+"ambassadorContactText": "You are always welcome to ask a student ambassador your questions."
+
+
 }

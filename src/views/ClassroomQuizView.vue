@@ -97,6 +97,12 @@
 
         <div v-if="classProgram" class="best-match">
           {{ classProgram }}
+          <a class="program-link"
+          href="https://www.uu.se/utbildning/amnesomraden/ingenjor"
+          target="_blank">
+          {{ uiLabels.linkText }}
+        </a>
+
         </div>
 
         <p v-else>{{ uiLabels.CalculatingResult }}</p>
@@ -112,6 +118,20 @@
           </button>
         </div>
       </div>
+       
+      <div v-if="classProgram" class="results-card ambassador-card">
+      <h2>{{ uiLabels.nextStep }}</h2>
+      <p>{{ uiLabels.learnMore }}</p>
+
+       <a
+    href="mailto:studentambassadör@uu.se?subject=Förfrågan om studentambassadör"
+    class="ambassador-button"
+      >
+      {{ uiLabels.bookMeeting }}
+      </a>
+      </div>
+
+
 
     </div>
 
@@ -434,7 +454,7 @@ unlockedResults: function () {
   font-size: 18px;
 }
 
-.teacher-quiz button {
+.teacher-quiz button{
   background-color: var(--primary);
   color: var(--white);
   border: none;
@@ -446,7 +466,7 @@ unlockedResults: function () {
   transition: background-color 0.3s ease;
 }
 
-.teacher-quiz button:hover:not(:disabled) {
+.teacher-quiz button:hover:not(:disabled), .amabssador-button:hover {
   background-color: var(--primary-hover);
 }
 
@@ -483,7 +503,44 @@ unlockedResults: function () {
 .unlock-result {
   margin-top: 24px;
 }
+.program-link{
+  display:block;
+  margin-top: 16px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: normal;
+  color: var(--primary);
+  text-decoration: underline;
+  transition: color 0.3s ease;
 
+}
+
+.program-link:hover{
+  color:var(--primary-hover)
+}
+
+.ambassador-card{
+  margin-top: 24px;
+}
+
+.ambassador-card p{
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.ambassador-button{
+    display: inline-block;
+  background-color: var(--white);
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  border-radius: 6px;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: background-color 0.3s ease;
+}
 /* Mobilanpassning */
 
 @media (max-width: 768px) {
@@ -508,7 +565,8 @@ unlockedResults: function () {
     flex-direction: column;
   }
 
-  .teacher-quiz button {
+  .teacher-quiz button,
+  .amabssador-button{
     width: 100%;
   }
 }

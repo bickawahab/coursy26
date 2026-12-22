@@ -62,7 +62,14 @@
         <!-- Navigation efter avslutat quiz -->
 
         <div class="result-actions">
-
+         <h2 v-if="personalProgram">
+          {{ uiLabels.curiousAboutMatch }}
+         </h2>
+         <a v-if="personalProgram" class="program-button"
+         href="https://www.uu.se/utbildning/amnesomraden/ingenjor"
+         target="_blank">
+        {{ uiLabels.readMoreProgram }}
+        </a>
           <router-link to="/jamfor" class="compare-button">
             {{ uiLabels.comparePrograms }} →
           </router-link>
@@ -76,7 +83,7 @@
       </template>
 
     </section>
-
+    
     <!-- Läraren visar klassens svar -->
 
     <section v-else-if="questionClosed" class="status-card">
@@ -110,6 +117,14 @@
         v-bind:question="question"
         v-on:answer="submitAnswer($event)"
       />
+    </div>
+
+    <div v-if="quizFinished && showPersonalResult" class="ambassador">
+      <h3>{{ uiLabels.curiousAboutStudentLife }}</h3>
+      <p>{{ uiLabels.ambassadorContactText }}</p>
+      <a href="mailto:studentambassador@uu.se">
+        studentambassador@uu.se
+      </a>
     </div>
 
   </main>
@@ -414,6 +429,10 @@ this.personalProgramCode = ranking[0]?.code||"";
 
 /* Navigation efter avslutat quiz */
 
+.result-actions h2{
+  margin: 0px;
+}
+
 .result-actions {
   display: flex;
   flex-direction: column;
@@ -422,16 +441,27 @@ this.personalProgramCode = ranking[0]?.code||"";
   width: 100%;
 }
 
-.compare-button {
+.compare-button, .program-button{
   box-sizing: border-box;
   width: 100%;
   padding: 16px 20px;
-  background-color: var(--primary);
-  color: var(--white);
   border-radius: 8px;
   text-decoration: none;
   font-weight: bold;
   text-align: center;
+  transition: background-color 0.3s ease;
+}
+.compare-button{
+  background-color: var(--primary);
+  color:var(--white)
+}
+.program-button{
+  background-color: var(--white);
+  color:var(--primary);
+  border: 1px solid var(--primary)
+}
+.program-button:hover {
+  background-color: var(--accent);
 }
 
 .compare-button:hover {
@@ -446,6 +476,30 @@ this.personalProgramCode = ranking[0]?.code||"";
 .home-link:hover {
   text-decoration: underline;
 }
+
+.ambassador{
+  max-width: 500px;
+  margin: 30px auto 0;
+  text-align: center;
+}
+.ambassador h3 {
+  font-size: 16px;
+  margin: 0 0 10px;
+}
+.ambassador p{
+  color:var(--text-muted);
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 0 0 10px
+}
+
+.ambassador a{
+color: var(--primary);
+font-size: 15px;
+text-decoration: underline;
+}
+
+
 
 /* Mobilanpassning */
 
