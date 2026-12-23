@@ -22,30 +22,67 @@
         <h3>{{ uiLabels.singleQuizResultSubtitle }}</h3>
     </header>
 
-    <ul class="program-list">
-        <li v-for="(code, index) in programs"
-            :key="code"
-            class="program-card">
-           
-        <span class="match-label">Match {{ index + 1 }}
-        </span>
+<ul class="program-list">
+  <li
+    v-for="(code, index) in programs"
+    :key="code"
+    class="program-card"
+  >
+    <span class="match-label">
+      Match {{ index + 1 }}
+    </span>
 
-        <h2>{{ getProgramName(code) }}</h2>
-        </li>
-    </ul>
+    <h2>{{ getProgramName(code) }}</h2>
+  </li>
+</ul>
 
     <RouterLink
-        v-if="programs.length === 2"
-        :to="{
-            path: '/jamfor',
-            query: { left: getProgramName(programs[0]), right: getProgramName(programs[1]) }
-        }"
-        class="compare-button"
+      v-if="programs.length === 2"
+      :to="{
+        path: '/jamfor',
+        query: {
+          left: getProgramName(programs[0]),
+          right: getProgramName(programs[1])
+        }
+      }"
+      class="compare-button"
     >
-        {{ uiLabels.comparePrograms }}
+      {{ uiLabels.comparePrograms }} →
     </RouterLink>
-    
+
+    <!-- Läs mer om utbildningarna -->
+
+    <section v-if="programs.length" class="more-info">
+
+      <h2>{{ uiLabels.curiousAboutMatch }}</h2>
+
+      <a
+        href="https://www.uu.se/utbildning/amnesomraden/ingenjor"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="program-link"
+      >
+        {{ uiLabels.readMoreProgram }} ↗
+      </a>
+
+    </section>
+
+    <!-- Kontakt med studentambassadör -->
+
+    <section v-if="programs.length" class="ambassador">
+
+      <h2>{{ uiLabels.curiousAboutStudentLife }}</h2>
+
+      <p>{{ uiLabels.ambassadorContactText }}</p>
+
+      <a href="mailto:studentambassador@uu.se">
+        studentambassador@uu.se
+      </a>
+
+    </section>
+
   </main>
+
 </template>
 
 <script>
@@ -253,6 +290,73 @@ switchLanguage: function (language) {
   background-color: var(--primary-hover);
   transform: translateY(-3px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* Läs mer och kontakt */
+
+.more-info,
+.ambassador {
+  max-width: 700px;
+  width: calc(100% - 40px);
+  box-sizing: border-box;
+  margin: 30px auto;
+  padding: 24px;
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  text-align: center;
+}
+
+.more-info h2,
+.ambassador h2 {
+  margin-top: 0;
+  overflow-wrap: anywhere;
+}
+
+.program-link,
+.ambassador a {
+  color: var(--primary);
+  overflow-wrap: anywhere;
+}
+
+.program-link:hover,
+.ambassador a:hover {
+  color: var(--primary-hover);
+}
+
+/* Mobilanpassning */
+
+@media (max-width: 768px) {
+
+  .top-bar {
+    flex-wrap: wrap;
+  }
+
+  .result-header {
+    padding: 0 20px;
+  }
+
+  .result-header h1 {
+    font-size: 30px;
+    overflow-wrap: anywhere;
+  }
+
+  .program-list {
+    grid-template-columns: 1fr;
+    padding: 0 20px;
+  }
+
+  .program-card h2 {
+    overflow-wrap: anywhere;
+  }
+
+  .compare-button {
+    display: block;
+    box-sizing: border-box;
+    width: calc(100% - 40px);
+    margin: 0 auto;
+    text-align: center;
+  }
 }
 
 </style>
