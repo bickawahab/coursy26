@@ -152,7 +152,14 @@ export default {
     Check
   },
   data: function () {
+    let playerId = localStorage.getItem("playerId");
+    if (!playerId) {
+      playerId = crypto.randomUUID();
+      localStorage.setItem("playerId", playerId);
+    }
+
     return {
+      playerId: playerId,
       question: { //aktuell fråga som visas
         q: "",
         a: [],
@@ -177,18 +184,25 @@ export default {
 
     socket.on("questionClosed", () => {
       this.questionClosed = true;
+      this.hasAnswered = true;
     });
     
     socket.on("questionUpdate", q => {
       this.question = q;
       this.hasAnswered = false; 
       this.questionClosed = false;
-      this.ThanksMessageIndex = (this.ThanksMessageIndex +1) % 3
+      this.ThanksMessageIndex = (this.ThanksMessageIndex + 1) % 3;
+
+      // Extra koll på frontend: har eleven redan svarat på just denna fråga?
+      const saved = localStorage.getItem(`answered_${this.pollId}_${q.id}`);
+      if (saved === "true") {
+        this.hasAnswered = true;
+      }
     });
 
-    // När läraren klickar på "Visa svar":
-    socket.on("questionClosed", () => {
-      this.hasAnswered = true; //
+    // Om servern säger att eleven redan har svarat vid omladdning:
+    socket.on("alreadyAnswered", () => {
+      this.hasAnswered = true;
     });
 
     socket.on("submittedAnswersUpdate", answers => this.submittedAnswers = answers);
@@ -201,7 +215,7 @@ export default {
     });
 
     socket.emit("getUILabels", this.lang);
-    socket.emit("joinPoll", this.pollId);
+    socket.emit("joinPoll", { pollId: this.pollId, playerId: this.playerId });
   },
   methods: {
 
@@ -294,15 +308,22 @@ this.personalProgramCode = ranking[0]?.code||"";
 },
 
     submitAnswer: function (answer) {
-      if(this.hasAnswered || this.questionClosed) return;
+      if (this.hasAnswered || this.questionClosed) return;
 
       const question = questions.find(q => q.id === this.question.id);
 
       if (question && question.a[answer]) {
         this.personalAnswers[question.id] = question.a[answer].id;
       }
-      this.hasAnswered = true; // <--- NY RAD: gå till vänteskärmen direkt efter klick!
-      socket.emit("submitAnswer", {pollId: this.pollId, answer: answer});
+
+      this.hasAnswered = true;
+      localStorage.setItem(`answered_${this.pollId}_${this.question.id}`, "true");
+
+      socket.emit("submitAnswer", {
+        pollId: this.pollId,
+        answer: answer,
+        playerId: this.playerId
+      });
     },
     revealPersonalResult: function () {
       if (!this.resultsUnlocked) return;

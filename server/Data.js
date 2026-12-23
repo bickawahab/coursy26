@@ -14,6 +14,7 @@ function Data() {
       }
     ],
     answers: [],
+    answeredBy: [],
     currentQuestion: 0,
     participants: []
   }
@@ -35,6 +36,7 @@ Data.prototype.createPoll = function(pollId, lang="en", questions=[]) {
     poll.lang = lang;  
     poll.questions = questions;
     poll.answers = [];
+    poll.answeredBy = [];
     poll.participants = [];
     poll.currentQuestion = 0;              
     this.polls[pollId] = poll;
@@ -82,6 +84,16 @@ Data.prototype.activateQuestion = function(pollId, qId = null) {
   }
   return {}
 }
+// Kollar om spelaren har svarat på frågan så att man inte kan svara flera gånger på samma fråga
+Data.prototype.hasPlayerAnswered = function(pollId, playerId) {
+  if (this.pollExists(pollId) && playerId) {
+    const poll = this.polls[pollId];
+    const answered = poll.answeredBy[poll.currentQuestion];
+    return answered instanceof Set && answered.has(playerId);
+  }
+  return false;
+}
+
 //svar för aktuella frågan multi
 Data.prototype.getSubmittedAnswers = function(pollId) {
   if (this.pollExists(pollId)) {
@@ -101,28 +113,44 @@ Data.prototype.getSubmittedAnswers = function(pollId) {
       return []
     }
 
-Data.prototype.submitAnswer = function(pollId, answer) {
+Data.prototype.submitAnswer = function(pollId, answer, playerId) {
   if (this.pollExists(pollId)) {
     const poll = this.polls[pollId];
+
+    // Om spelaren redan har svarat på nuvarande fråga: avbryt och returnera false
+    if (playerId && this.hasPlayerAnswered(pollId, playerId)) {
+      console.log("Spelare", playerId, "har redan svarat på fråga", poll.currentQuestion);
+      return false;
+    }
+
+    // Registrera att spelaren nu har svarat på denna fråga
+    if (playerId) {
+      if (!poll.answeredBy[poll.currentQuestion]) {
+        poll.answeredBy[poll.currentQuestion] = new Set();
+      }
+      poll.answeredBy[poll.currentQuestion].add(playerId);
+    }
+
     let answers = poll.answers[poll.currentQuestion];
-    // create answers object if no answers have yet been submitted
+    // skapa svarsobjekt ifall inget svar har skickats
     if (typeof answers !== 'object') {
       answers = {};
       answers[answer] = 1;
       poll.answers[poll.currentQuestion] = answers;
     }
-    // create answer property if that specific answer has not yet been submitted
+    // skapa svarsegenskap ifall det specifika svaret ännu inte har skickats
     else if (typeof answers[answer] === 'undefined') {
       answers[answer] = 1;
     }
-    // if the property already exists, increase the number
-    else
-      answers[answer] += 1
+    // om egenskapen redan existerar, öka antalet
+    else {
+      answers[answer] += 1;
+    }
+
     console.log("answers looks like ", answers, typeof answers);
+    return true;
   }
+  return false;
 }
 
 export { Data };
-
-
-

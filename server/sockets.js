@@ -36,13 +36,21 @@ socket.on('checkPoll', function(pollId, callback) {
 });
 
 
-  socket.on('joinPoll', function(pollId) {
-    socket.join(pollId);
-    socket.emit("participantsUpdate", data.getParticipants(pollId));
-    socket.emit('questionUpdate', data.activateQuestion(pollId))
-    socket.emit('submittedAnswersUpdate', data.getSubmittedAnswers(pollId));
-    socket.emit('participantsUpdate', data.getParticipants(pollId));
-  });
+socket.on('joinPoll', function(d) {
+  // Hantera både om det kommer en sträng (lärarvyn) eller ett objekt (elevvyn)
+  const pollId = typeof d === 'string' ? d : d.pollId;
+  const playerId = typeof d === 'object' ? d.playerId : null;
+
+  socket.join(pollId);
+  socket.emit("participantsUpdate", data.getParticipants(pollId));
+  socket.emit('questionUpdate', data.activateQuestion(pollId));
+  socket.emit('submittedAnswersUpdate', data.getSubmittedAnswers(pollId));
+
+  // Om en elev återansluter och redan har svarat på frågan, säg till frontend
+  if (playerId && data.hasPlayerAnswered(pollId, playerId)) {
+    socket.emit('alreadyAnswered');
+  }
+});
 
   socket.on('participateInPoll', function(d) {
     data.participateInPoll(d.pollId, d.name);
@@ -71,10 +79,12 @@ socket.on('unlockResults', function(d) {
   io.to(d.pollId).emit('resultsUnlocked');
 });
 
-  socket.on('submitAnswer', function(d) {
-    data.submitAnswer(d.pollId, d.answer);
+socket.on('submitAnswer', function(d) {
+  const accepted = data.submitAnswer(d.pollId, d.answer, d.playerId);
+  if (accepted) {
     io.to(d.pollId).emit('submittedAnswersUpdate', data.getSubmittedAnswers(d.pollId));
-}); 
+  }
+});
 
 socket.on("getProgramBreakdown", function (programCode, reply) {
   reply(staticData.getProgramBreakdown(programCode, subjectsByInterest));
