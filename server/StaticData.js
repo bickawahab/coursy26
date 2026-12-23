@@ -112,15 +112,21 @@ StaticData.prototype.getProgramCourses = function (
   firstSemester = 1,
   lastSemester = 6
 ) {
-  const civilEngineeringPrograms = [
+  const engineeringPrograms = [
     "TEL2Y", "TES2Y", "TIE2Y", "TIT2Y", "TKT2Y",
-    "TMB2Y", "TMV2Y", "TST2Y", "TTF2Y", "TTM2Y"
+    "TMB2Y", "TMV2Y", "TST2Y", "TTF2Y", "TTM2Y",
+
+    "TBY1Y", // Byggteknik
+    "TEL1Y", // Elektroteknik
+    "TKK1Y", // Kärnkraftteknik
+    "TMA1Y", // Maskinteknik
+    "TME1Y"  // Medicinsk teknik
   ];
 
   const common = [];
   const profiles = {};
 
-  if (!civilEngineeringPrograms.includes(programCode)) {
+  if (!engineeringPrograms.includes(programCode)) {
     return { common, profiles };
   }
 

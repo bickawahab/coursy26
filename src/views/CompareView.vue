@@ -194,9 +194,12 @@ const socket = io();
 
 export default {
   data() {
-  const programs = Object.keys(programNamesSv) //hämtar programkoden
-  .filter(code => programNamesSv[code][0]
-  .startsWith("Civilingenjörsprogrammet"));
+  const programs = Object.keys(programNamesSv).filter(code => {
+    const name = programNamesSv[code][0];
+
+    return name.startsWith("Civilingenjörsprogrammet") ||
+        name.startsWith("Högskoleingenjörsprogrammet");
+    });
   const { left, right } = this.$route.query
 
   return {
