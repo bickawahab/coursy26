@@ -82,7 +82,7 @@
   ],
     "Fysik": ["Fysik", "Biofysik", "Kvantteknologi"],
     "Kemi": ["Kemi", "Farmaceutisk kemi", "Läkemedelsutveckling"],
-    "Biologi": ["Biologi", "Farmaceutisk vetenskap", "Läkemedelsanvändning"],
+    "Biologi": ["Biologi", "Farmaceutisk vetenskap", "Läkemedelsanvändning", "Medicinsk vetenskap"],
     "Teknik": ["Teknik", "Elektroteknik", "Inbyggda system", "Materialteknik"],
 
     "Samhällsvetenskap": [

@@ -41,8 +41,8 @@
       :to="{
         path: '/jamfor',
         query: {
-          left: getProgramName(programs[0]),
-          right: getProgramName(programs[1])
+          left: programs[0],
+          right: programs[1]
         }
       }"
       class="compare-button"
