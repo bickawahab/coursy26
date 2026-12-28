@@ -2,7 +2,6 @@
  visar pollid och elever som ansluter-->
 
 <template>
-
   <!-- Navigering -->
   <div class="top-bar">
     <div class="backToHome">
@@ -100,12 +99,13 @@ export default {
       uiLabels: {},
     }
   },
+  //körs när createview skapas
   created: function () {
     socket.on( "uiLabels", labels => this.uiLabels = labels );
     socket.on("pollData", (data, pollId) => {
     this.pollData = data;
     this.pollId = pollId;
-    this.$router.replace({ query: { pollId } });
+    this.$router.replace({ query: { pollId } }); //lägger till pinkoden i webbadressen
       socket.emit("joinPoll", pollId);
 });
     socket.on( "participantsUpdate", p => this.pollData.participants = p );
@@ -117,7 +117,8 @@ export default {
     socket.emit( "getUILabels", this.lang );
     
     // Läs Poll-ID:t från adressen, t.ex. /create/?pollId=123456.
-    const existingPollId = this.$route.query.pollId; // Läs koden i adressen.
+    //om inte finns körs createpoll via this.creatpol
+    const existingPollId = this.$route.query.pollId; 
     if (typeof existingPollId === "string") {
       socket.emit("checkPoll", existingPollId, exists => {
         if (exists) {
@@ -137,7 +138,7 @@ export default {
 
   methods: {
     createPoll: function () {
-      // Be servern skapa en poll. Servern väljer koden.
+      // Be servern (socket) skapa en poll. Servern väljer koden.
       socket.emit("createPoll", { lang: this.lang });
     },
       startPoll: function () {

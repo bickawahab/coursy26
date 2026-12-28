@@ -58,7 +58,7 @@ quiz eller skapa ett eget quiz.
       <!-- Skapa ett klassrum -->
       <section class="classroom-card">
         <div class="classroom-icon">
-          <Presentation :size="28" />
+          <Presentation :size="28" /> <!--importerad ikon-->
         </div>
 
         <h2>{{ uiLabels.CREATECLASSROOM }}</h2>
@@ -66,7 +66,7 @@ quiz eller skapa ett eget quiz.
 
         <router-link to="/create/" class="classroom-button">
           {{ uiLabels.classroomCreateAction }} →
-        </router-link>
+        </router-link> <!--skickar till CreateView-->
       </section>
 
     </div>

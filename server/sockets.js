@@ -13,17 +13,16 @@ function sockets(io, socket, data, staticData) {
   socket.on('getRandomCourseQuestion', function(lang) {
     socket.emit('randomCourseQuestion', staticData.getRandomCourseQuestion(lang));
   });
-
+//lyssnar efter event med namn createPoll
   socket.on("createPoll", function ({ lang }) {
-    let pollId;
-
+    let pollId;//variabel
   do {
     // Slumpa en sexsiffrig kod tills vi hittar en ledig.
     pollId = String(Math.floor(100000 + Math.random() * 900000));
-  } while (data.pollExists(pollId));
+  } while (data.pollExists(pollId)); //kollar om redan finns
   const questions = staticData.getQuestions(lang); //anropar metod i static, hämtar alla färdiga frågor på valt språk
-  const poll = data.createPoll(pollId, lang, questions); //skapar poll med frågor på valt språk
-  socket.emit("pollData", poll, pollId);
+  const poll = data.createPoll(pollId, lang, questions); //skapar poll med frågor på valt språk (via data)
+  socket.emit("pollData", poll, pollId); //skickar tbx till createview ett klassrumsobjekt samt pollID
   });
 
   socket.on('addQuestion', function(d) {

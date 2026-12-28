@@ -27,7 +27,7 @@ https://developer.mozilla.org/en-US/docs/Web/JavaScript/Closures
 
 Data.prototype.pollExists = function (pollId) {
   return typeof this.polls[pollId] !== "undefined"
-}
+} //om rum redan har pin returneras false
 
 Data.prototype.createPoll = function(pollId, lang="en", questions=[]) {
   if (!this.pollExists(pollId)) {

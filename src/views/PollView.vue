@@ -105,7 +105,7 @@
         <Check :size="30" />
       </div>
 
-      <h1>{{ uiLabels.Noted }}</h1>
+      <h1>{{ uiLabels.ThankForAnswer?.[ThankForAnswerIndex] }}</h1>
       <p>{{ uiLabels.WaitingResult }}</p>
 
     </section>
@@ -126,9 +126,7 @@
         studentambassador@uu.se
       </a>
     </div>
-
   </main>
-
 </template>
 
 <script>
