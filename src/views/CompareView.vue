@@ -55,51 +55,8 @@
    <p>
      för
      {{ leftSegments.reduce((sum, segment) => sum + segment.credits, 0) }}
-     av 180 hp.
+     av {{ getProgramTotalCredits(leftProgram) }} hp.
    </p>
-
-  <div class="program-bar">
-    <button
-      v-for="segment in leftSegments"
-      :key="segment.label"
-      type="button"
-      :style="{
-        height: `${segment.percent}%`,
-        backgroundColor: getSubjectColor(segment.label)
-      }"
-      :aria-label="segment.label"
-      @click="openLeftSegment = segment"
-    ></button>
-  </div>
-
-  <ul>
-    <li v-for="segment in leftSegments" :key="segment.label">
-      <button type="button" @click="openLeftSegment = segment">
-        {{ segment.label }} · {{ segment.percent.toFixed(1) }} %
-      </button>
-    </li>
-  </ul>
-
-  <div v-if="openLeftSegment">
-    <h4>{{ openLeftSegment.label }}</h4>
-
-    <template v-if="openLeftSegment.profiles">
-      <div v-for="(courses, profile) in openLeftSegment.profiles" :key="profile">
-        <h5>{{ profile }}</h5>
-        <ul>
-          <li v-for="course in courses" :key="course.code">
-            {{ course.name }} ({{ course.code }}) · {{ course.credits }} hp
-          </li>
-        </ul>
-      </div>
-    </template>
-
-    <ul v-else>
-      <li v-for="course in openLeftSegment.courses" :key="course.code">
-       {{ course.name }} ({{ course.code }}) · {{ course.credits }} hp
-      </li>
-    </ul>
-  </div>
 </div>
     </section>
 
@@ -134,53 +91,91 @@
    <p>
     för
      {{ rightSegments.reduce((sum, segment) => sum + segment.credits, 0) }}
-    av 180 hp.
+    av {{ getProgramTotalCredits(rightProgram) }} hp.
   </p>
-
-  <div class="program-bar">
-    <button
-      v-for="segment in rightSegments"
-      :key="segment.label"
-      type="button"
-      :style="{
-        height: `${segment.percent}%`,
-        backgroundColor: getSubjectColor(segment.label)
-      }"
-      :aria-label="segment.label"
-      @click="openRightSegment = segment"
-    ></button>
-  </div>
-
-  <ul>
-    <li v-for="segment in rightSegments" :key="segment.label">
-      <button type="button" @click="openRightSegment = segment">
-        {{ segment.label }} · {{ segment.percent.toFixed(1) }} %
-      </button>
-    </li>
-  </ul>
-
-  <div v-if="openRightSegment">
-    <h4>{{ openRightSegment.label }}</h4>
-
-    <template v-if="openRightSegment.profiles">
-      <div v-for="(courses, profile) in openRightSegment.profiles" :key="profile">
-        <h5>{{ profile }}</h5>
-        <ul>
-          <li v-for="course in courses" :key="course.code">
-            {{ course.name }} ({{ course.code }}) · {{ course.credits }} hp
-          </li>
-        </ul>
-      </div>
-    </template>
-
-    <ul v-else>
-      <li v-for="course in openRightSegment.courses" :key="course.code">
-       {{ course.name }} ({{ course.code }}) · {{ course.credits }} hp
-      </li>
-    </ul>
-  </div>
 </div>
     </section>
+
+<!-- Båda programmens ämnesstaplar med en gemensam kurslista som öppnas vid valt ämne -->
+  <div
+  v-if="leftSegments.length || rightSegments.length"
+  class="subject-comparison"
+>
+  <div class="subject-pair">
+  <div
+    v-for="column in [
+      { side: 'left', segments: leftSegments },
+      { side: 'right', segments: rightSegments }
+    ]"
+    :key="column.side"
+  >
+    <div
+      v-for="segment in sortSegments(column.segments)"
+      :key="segment.label"
+      class="subject-item"
+      
+    >
+      <button
+        type="button"
+        class="subject-button"
+        :style="{
+        height: `${(segment.credits / 180) * (540 - (column.segments.length - 1) * 6)}px`
+        }"
+        :aria-expanded="coursePreview?.label === segment.label"
+        @click="togglePreview(column.side, segment.label)"
+        @keydown.esc="closePreview"
+      >
+        <span
+          class="subject-color"
+          :style="{ backgroundColor: getSubjectColor(segment.label) }"
+          aria-hidden="true"
+          @pointerenter="previewSubject($event, column.side, segment.label)"
+          @pointerleave="leavePreview"
+        ></span>
+        <span>
+          {{ segment.label }} {{ ((segment.credits / 180) * 100).toFixed(1) }} %
+        </span>
+      </button>
+
+    <Teleport to="body">
+      <div
+        v-if="coursePreview?.label === segment.label"
+        class="course-card"
+        :class="{
+          'course-card--hover': coursePreview?.fromHover,
+          'course-card--left': column.side === 'left'
+            && rightSegments.some(item => item.label === segment.label),
+          'course-card--right': column.side === 'right'
+            && leftSegments.some(item => item.label === segment.label)
+        }"
+        :style="{ borderTopColor: getSubjectColor(segment.label) }"
+      >
+        <strong>{{ segment.label }}</strong>
+
+        <template v-if="segment.profiles">
+          <div v-for="(courses, profile) in segment.profiles" :key="profile">
+            <h4>{{ profile }}</h4>
+            <ul class="subject-courses">
+              <li v-for="course in courses" :key="course.code">
+                <span>{{ course.name }}</span>
+                <span>{{ course.credits }} hp</span>
+              </li>
+            </ul>
+          </div>
+        </template>
+
+        <ul v-else class="subject-courses">
+          <li v-for="course in segment.courses" :key="course.code">
+            <span>{{ course.name }}</span>
+            <span>{{ course.countedCredits ?? course.credits }} hp</span>
+          </li>
+        </ul>
+       </div>
+      </Teleport>
+     </div>
+   </div>
+ </div>
+</div>
 </div>
 
     </main>
@@ -192,11 +187,36 @@ import programNamesSv from '../../server/data/program_names_sv.json';
 import programNamesEn from '../../server/data/program_names_en.json';
 const socket = io();
 
+// Definierar ordningen på ämnena för att få snygg färgordning 
+const subjectOrder = [
+  "Fysik",              // Gul
+  "Ekonomi",            // Orange
+  "Matematik",          // Röd
+  "Teknik",             // Rosa
+  "Data och IT",        // Mörklila
+  "Samhällsvetenskap",
+  "Energi",             // Turkos
+  "Biologi",            // Klargrön
+  "Kemi",               // Mörkgrön
+  "Miljö",
+  "Profilering",
+  "Oklassificerat",
+];
+
 export default {
   data() {
-  const programs = Object.keys(programNamesSv) //hämtar programkoden
-  .filter(code => programNamesSv[code][0]
-  .startsWith("Civilingenjörsprogrammet"));
+  const programs = Object.keys(programNamesSv).filter(code => {
+    const name = programNamesSv[code][0];
+
+    return name.startsWith("Civilingenjörsprogrammet") ||
+        name.startsWith("Högskoleingenjörsprogrammet");
+    
+  }).sort((a, b) => {
+    const nameA = programNamesSv[a][0];
+    const nameB = programNamesSv[b][0];
+
+    return nameA.localeCompare(nameB, "sv");
+  });
   const { left, right } = this.$route.query
 
   return {
@@ -210,8 +230,9 @@ export default {
     
     leftSegments: [],
     rightSegments: [],
-    openLeftSegment: null,
-    openRightSegment: null,
+    coursePreview: null,
+    previewOpenTimer: null,
+    
   }
 },
 
@@ -220,7 +241,8 @@ computed: {
     return this.lang === "sv"
     ? programNamesSv
     : programNamesEn
-  }
+  },
+
 },
 
   created: function () {
@@ -245,6 +267,10 @@ computed: {
 
   
   methods: {
+  
+    getProgramTotalCredits(programCode) {
+    return programCode === "TKK1Y" ? 60 : 180;  // för att hantera det specialfallet med TKK1Y som har 60 hp istället för 180 hp
+},
     async openLeftProgram() {
         this.editingLeft = true;
         await this.$nextTick();
@@ -269,18 +295,18 @@ computed: {
     },
     getSubjectColor(label) {
         const colors = {
-            "Matematik": "#C62828",        // Röd
-            "Data och IT": "#651B48",     // Mörkt plommonröd
-            "Fysik": "#EBC342",           // Gul
-            "Kemi": "#135A32",            // Mörkgrön
-            "Biologi": "#54BC40",         // Klargrön
-            "Teknik": "#E77FA8",          // Rosa
-            "Samhällsvetenskap": "#4169A1", // Blå
-            "Energi": "#1BB7B0",          // Turkos
-            "Miljö": "#8D7F3B",           // Olivgrön
-            "Ekonomi": "#E87822",         // Orange
-            "Profilering": "#7151A1",     // Lila
-            "Oklassificerat": "#A1A1AA"   // Grå
+            "Matematik": "#F2545B",        // Röd
+            "Data och IT": "#A17AF4",     // Lila
+            "Fysik": "#F9DB4E",           // Solgul
+            "Kemi": "#39AD80",            // Grön
+            "Biologi": "#83D65D",         // Klargrön
+            "Teknik": "#F783BC",          // Rosa
+            "Samhällsvetenskap": "#5AA8F5", // Blå
+            "Energi": "#35C9CE",          // Turkos
+            "Miljö": "#C2DF64",           // Ljus gulgrön
+            "Ekonomi": "#FF9F43",         // Orange
+            "Profilering": "#A1B3CC",     // Blågrå
+            "Oklassificerat": "#D1D5DB"   // Ljusgrå
         };
 
         return colors[label] ?? "#A1A1AA";
@@ -296,6 +322,48 @@ computed: {
     });
 }
 },
+ // Sorterar segmenten enligt subjectOrder
+
+    sortSegments(segments) {
+      const position = (label) => {
+        const index = subjectOrder.indexOf(label);
+        return index === -1 ? subjectOrder.length : index;
+      };
+
+      return [...segments].sort(
+        (a, b) => position(a.label) - position(b.label)
+      );
+},
+
+    previewSubject(event, side, label) {
+      if (event.pointerType !== "mouse") return;
+
+      clearTimeout(this.previewOpenTimer);
+      this.previewOpenTimer = setTimeout(() => {
+        this.coursePreview = { side, label, fromHover: true };
+      }, 400);
+ },
+
+    leavePreview(event) {
+      if (event.pointerType === "mouse") {
+        this.closePreview();
+      }
+ },
+
+    closePreview() {
+      clearTimeout(this.previewOpenTimer);
+      this.coursePreview = null;
+ },
+
+    togglePreview(side, label) {
+      const isOpen = this.coursePreview?.label === label;
+      this.closePreview();
+
+      if (!isOpen) {
+        this.coursePreview = { side, label };
+      }
+    },
+
   }
 }
 </script>
@@ -315,6 +383,110 @@ computed: {
   align-items: flex-start;
   gap: 150px;
   margin-top: 60px;
+
+  --comparison-gap: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--comparison-gap);
+  width: min(85%, 1200px);
+  margin-inline: auto;
+
+}
+
+.comparison-instruction {
+  text-align: center;
+}
+
+.subject-comparison {
+  grid-column: 1 / -1;
+}
+
+.subject-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--comparison-gap);
+}
+
+.subject-button {
+  display: grid;
+  grid-template-columns: clamp(1.5rem, 5vw, 3.5rem) minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.subject-color {
+  display: block;
+  width: 100%;
+  border-radius: 4px;
+  box-shadow: 0 2px 5px #0002;
+  transition: box-shadow 150ms ease, filter 150ms ease;
+}
+
+.subject-color:hover,
+.subject-button:focus-visible .subject-color {
+  box-shadow: 0 4px 12px #0004, 0 0 0 2px #0002;
+  filter: brightness(1.06);
+}
+
+.subject-button.is-open {
+  font-weight: 700;
+}
+
+.shared-course-panel {
+  margin: 0.5rem 0;
+  padding: 1rem;
+  border-top: 3px solid;
+  background: white;
+  scroll-margin-top: 24px;
+}
+
+.shared-course-panel .subject-pair > :nth-child(2) {
+  padding-left: 1rem;
+  border-left: 1px solid #e8dedb;
+}
+
+.subject-courses {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.subject-courses li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: 0.75rem;
+  padding: 0.35rem 0;
+}
+
+.close-course-panel {
+  display: block;
+  width: 44px;
+  height: 44px;
+  margin: 0.75rem auto 0;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: white;
+  color: #780d24;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.subject-button:focus-visible,
+.close-course-panel:focus-visible {
+  outline: 2px solid #780d24;
+  outline-offset: 3px;
+}
+
+.subject-color {
+  align-self: stretch;
 }
 
 .program-bar {
@@ -333,6 +505,67 @@ computed: {
   padding: 0;
   border: 0;
   cursor: pointer;
+}
+
+.subject-item {
+  position: relative;
+}
+
+.subject-item + .subject-item {
+  margin-top: 6px;
+}
+
+.course-card {
+  position: fixed;
+  z-index: 10;
+  top: 20vh;
+  left: 50%;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  width: min(calc(100vw - 2rem), 24rem);
+  max-height: 70vh;
+  overflow: auto;
+  padding: 0.75rem 1rem;
+  border-top: 3px solid;
+  border-radius: 0 0 0.5rem 0.5rem;
+  background: white;
+  box-shadow: 0 4px 16px #0002;
+}
+
+.course-card--hover {
+  pointer-events: none;
+}
+
+.course-card--left,
+.course-card--right {
+  width: min(calc((100vw - 3rem) / 2), 24rem);
+}
+
+.course-card--left {
+  left: calc(50% - 0.5rem);
+  transform: translateX(-100%);
+}
+
+.course-card--right {
+  left: calc(50% + 0.5rem);
+  transform: none;
+}
+
+@media (max-width: 600px) {
+  .course-card--left,
+  .course-card--right {
+    left: 50%;
+    width: min(calc(100vw - 2rem), 24rem);
+    transform: translate(-50%, -50%);
+  }
+
+  .course-card--left {
+    top: 27%;
+  }
+
+  .course-card--right {
+    top: 73%;
+  }
 }
 
 </style>

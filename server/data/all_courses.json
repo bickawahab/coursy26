@@ -7591,7 +7591,14 @@
                     {
                         "semester": 5,
                         "period": 1,
-                        "profile": "kärnkraft"
+                        "profile": "produktutveckling",
+                        "courseType": "mandatory"
+                    },
+                    {
+                        "semester": 5,
+                        "period": 1,
+                        "profile": "produktionsledning",
+                        "courseType": "mandatory"
                     }
                 ],
                 "mandatory": false
@@ -7659,18 +7666,9 @@
                     {
                         "semester": 6,
                         "period": 3,
-                        "profile": "kärnkraft"
-                    },
-                    {
-                        "semester": 6,
-                        "period": 3,
-                        "profile": "produktutveckling"
-                    },
-                    {
-                        "semester": 6,
-                        "period": 3,
-                        "profile": "produktionsledning"
+                        "courseType": "mandatory"
                     }
+                    
                 ],
                 "mandatory": false
             },
@@ -7753,7 +7751,7 @@
                 "semester-period": [
                     {
                         "semester": 6,
-                        "period": 3.5,
+                        "period": 4,
                         "courseType": "mandatory"
                     }
                 ],
@@ -11127,12 +11125,14 @@
                     {
                         "semester": 5,
                         "period": 1,
-                        "profile": "mot elektroteknik"
+                        "profile": "mot elektroteknik",
+                        "courseType": "elective"
                     },
                     {
                         "semester": 6,
                         "period": 3,
-                        "profile": "mot elektroteknik"
+                        "profile": "mot elektroteknik",
+                        "courseType": "elective"
                     }
                 ],
                 "mandatory": false
@@ -11185,7 +11185,14 @@
                     {
                         "semester": 5,
                         "period": 1,
-                        "profile": "kärnkraft"
+                        "profile": "produktutveckling",
+                        "courseType": "elective"
+                    },
+                    {
+                        "semester": 5,
+                        "period": 1,
+                        "profile": "produktionsledning",
+                        "courseType": "elective"
                     }
                 ],
                 "mandatory": false
@@ -14995,7 +15002,8 @@
                     {
                         "semester": 6,
                         "period": 3,
-                        "profile": "mot elektroteknik"
+                        "profile": "mot elektroteknik",
+                        "courseType": "elective"
                     }
                 ],
                 "mandatory": false
@@ -15035,7 +15043,8 @@
                     {
                         "semester": 6,
                         "period": 3,
-                        "profile": "mot elektroteknik"
+                        "profile": "mot elektroteknik",
+                        "courseType": "elective"
                     }
                 ],
                 "mandatory": false
@@ -15611,7 +15620,7 @@
                     {
                         "semester": 5,
                         "period": 1,
-                        "profile": "kärnkraft"
+                        "courseType": "mandatory"
                     }
                 ],
                 "mandatory": false
@@ -15709,7 +15718,8 @@
                     {
                         "semester": 5,
                         "period": 1,
-                        "profile": "mot elektroteknik"
+                        "profile": "mot elektroteknik",
+                        "courseType": "mandatory"
                     }
                 ],
                 "mandatory": false
@@ -15739,7 +15749,8 @@
                     {
                         "semester": 5,
                         "period": 1,
-                        "profile": "mot elektroteknik"
+                        "profile": "mot elektroteknik",
+                        "courseType": "elective"
                     }
                 ],
                 "mandatory": false
@@ -15780,7 +15791,9 @@
                     {
                         "semester": 5,
                         "period": 2,
-                        "profile": "mot elektroteknik"
+                        "profile": "mot elektroteknik",
+                        "courseType": "alternative",
+                        "choiceGroup": "electrical-systems"
                     }
                 ],
                 "mandatory": false
@@ -15799,7 +15812,9 @@
                     {
                         "semester": 5,
                         "period": 2,
-                        "profile": "mot elektroteknik"
+                        "profile": "mot elektroteknik",
+                        "courseType": "alternative",
+                        "choiceGroup": "electrical-systems"
                     }
                 ],
                 "mandatory": false
@@ -15819,7 +15834,8 @@
                     {
                         "semester": 5,
                         "period": 1,
-                        "profile": "mot kärnkraftteknik"
+                        "profile": "mot kärnkraftteknik",
+                        "courseType": "mandatory"
                     }
                 ],
                 "mandatory": false
@@ -15861,7 +15877,8 @@
                     {
                         "semester": 5,
                         "period": 1,
-                        "profile": "mot kärnkraftteknik"
+                        "profile": "mot kärnkraftteknik",
+                        "courseType": "mandatory"
                     }
                 ],
                 "mandatory": false
@@ -15872,7 +15889,8 @@
                     {
                         "semester": 5,
                         "period": 1,
-                        "profile": "kärnkraft"
+                        "profile": "kärnkraft",
+                        "courseType": "elective"
                     }
                 ],
                 "mandatory": false
@@ -15891,7 +15909,8 @@
                     {
                         "semester": 5,
                         "period": 2,
-                        "profile": "mot kärnkraftteknik"
+                        "profile": "mot kärnkraftteknik",
+                        "courseType": "mandatory"
                     }
                 ],
                 "mandatory": false
@@ -15913,7 +15932,8 @@
                     {
                         "semester": 5,
                         "period": 2,
-                        "profile": "kärnkraft"
+                        "profile": "kärnkraft",
+                        "courseType": "elective"
                     }
                 ],
                 "mandatory": false
@@ -15961,7 +15981,8 @@
                     {
                         "semester": 6,
                         "period": 3,
-                        "profile": "mot elektroteknik"
+                        "profile": "mot elektroteknik",
+                        "courseType": "elective"
                     }
                 ],
                 "mandatory": false
@@ -15992,7 +16013,8 @@
                     {
                         "semester": 6,
                         "period": 3,
-                        "profile": "mot elektroteknik"
+                        "profile": "mot elektroteknik",
+                        "courseType": "elective"
                     }
                 ],
                 "mandatory": false
@@ -16069,7 +16091,8 @@
                     {
                         "semester": 6,
                         "period": 3,
-                        "profile": "mot elektroteknik"
+                        "profile": "mot elektroteknik",
+                        "courseType": "elective"
                     }
                 ],
                 "mandatory": false
@@ -16109,7 +16132,8 @@
                     {
                         "semester": 6,
                         "period": 3,
-                        "profile": "mot kärnkraftteknik"
+                        "profile": "mot kärnkraftteknik",
+                        "courseType": "mandatory"
                     }
                 ],
                 "mandatory": false
@@ -16131,7 +16155,8 @@
                     {
                         "semester": 6,
                         "period": 3,
-                        "profile": "kärnkraft"
+                        "profile": "kärnkraft",
+                        "courseType": "mandatory"
                     }
                 ],
                 "mandatory": false
@@ -16149,8 +16174,7 @@
                 "semester-period": [
                     {
                         "semester": 6,
-                        "period": 3.5,
-                        "profile": "mot kärnkraftteknik",
+                        "period": 4,
                         "courseType": "mandatory"
                     }
                 ],
@@ -36969,7 +36993,20 @@
                     {
                         "semester": 5,
                         "period": 2,
-                        "profile": "kärnkraft"
+                        "profile": "kärnkraft",
+                        "courseType": "elective"
+                    },
+                    {
+                        "semester": 5,
+                        "period": 2,
+                        "profile": "produktutveckling",
+                        "courseType": "elective"
+                    },
+                    {
+                        "semester": 5,
+                        "period": 2,
+                        "profile": "produktionsledning",
+                        "courseType": "elective"
                     }
                 ],
                 "mandatory": false
@@ -37020,7 +37057,8 @@
                     {
                         "semester": 6,
                         "period": 3,
-                        "profile": "kärnkraft"
+                        "profile": "kärnkraft",
+                        "courseType": "mandatory"
                     }
                 ],
                 "mandatory": false
@@ -37058,7 +37096,7 @@
                 "semester-period": [
                     {
                         "semester": 2,
-                        "period": 3.5,
+                        "period": 4,
                         "courseType": "mandatory"
                     }
                 ],
@@ -41956,7 +41994,7 @@
                     {
                         "semester": 5,
                         "period": 2,
-                        "profile": "kärnkraft"
+                        "courseType": "mandatory"
                     }
                 ],
                 "mandatory": false
@@ -41986,7 +42024,14 @@
                     {
                         "semester": 5,
                         "period": 1,
-                        "profile": "kärnkraft"
+                        "profile": "produktutveckling",
+                        "courseType": "elective"
+                    },
+                    {
+                        "semester": 5,
+                        "period": 1,
+                        "profile": "produktionsledning",
+                        "courseType": "elective"
                     }
                 ],
                 "mandatory": false
@@ -42005,7 +42050,14 @@
                     {
                         "semester": 5,
                         "period": 2,
-                        "profile": "kärnkraft"
+                        "profile": "produktutveckling",
+                        "courseType": "elective"
+                    },
+                    {
+                        "semester": 5,
+                        "period": 2,
+                        "profile": "produktionsledning",
+                        "courseType": "elective"
                     }
                 ],
                 "mandatory": false
@@ -42024,7 +42076,8 @@
                     {
                         "semester": 6,
                         "period": 3,
-                        "profile": "produktutveckling"
+                        "profile": "produktutveckling",
+                        "courseType": "mandatory"
                     }
                 ],
                 "mandatory": false
@@ -42043,7 +42096,8 @@
                     {
                         "semester": 6,
                         "period": 3,
-                        "profile": "produktionsledning"
+                        "profile": "produktionsledning",
+                        "courseType": "mandatory"
                     }
                 ],
                 "mandatory": false
@@ -42061,8 +42115,7 @@
                 "semester-period": [
                     {
                         "semester": 6,
-                        "period": 3.5,
-                        "profile": "produktionsledning",
+                        "period": 4,
                         "courseType": "mandatory"
                     }
                 ],
@@ -42082,11 +42135,10 @@
                     {
                         "semester": 6,
                         "period": 3.5,
-                        "profile": "produktionsledning",
-                        "courseType": "mandatory"
+                        "courseType": "elective"
                     }
                 ],
-                "mandatory": true
+                "mandatory": false
             }
         ]
     },
@@ -42102,11 +42154,10 @@
                     {
                         "semester": 6,
                         "period": 3.5,
-                        "profile": "produktionsledning",
-                        "courseType": "mandatory"
+                        "courseType": "elective"
                     }
                 ],
-                "mandatory": true
+                "mandatory": false
             }
         ]
     },
@@ -44612,7 +44663,9 @@
     },
     "1TM036": {
         "credits": 5,
-        "classifications": [],
+        "classifications": [
+            "Teknik G1N"
+        ],
         "in_programs": [
             {
                 "program": "TME1Y",
