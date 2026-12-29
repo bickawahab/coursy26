@@ -210,7 +210,7 @@ export default {
   methods: {
       compareProgramsForInterest: function (interest) {
       const programScores = [];
-
+//kollar om fler har valt högskole då går man efter det och vice versa, om lika så spelar det ingen roll
       const lengthAnswers = this.classAnswers[0] || {};
       const hogskole = Number(lengthAnswers[0] || 0);
       const civil= Number(lengthAnswers[1] || 0);

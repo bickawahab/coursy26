@@ -216,18 +216,25 @@ export default {
     socket.emit("joinPoll", { pollId: this.pollId, playerId: this.playerId });
   },
   methods: {
-
+ 
      compareProgramsForInterest: function (interest) {
       const programScores = [];
+      const lengthAnswer = Number(this.personalAnswers[1]); //svaret första frågan
 
       // Object.entries gör om namnfilen till en lista med par av programkod och namnlista.
         const programs = Object.entries(programNames)
 
-        // Välj civilingenjörsprogrammen. Koder med understreck väljs bort.
-        .filter(([code, [name]]) =>
-        !code.includes("_") && name.startsWith("Civilingenjörsprogrammet i "))
+        // Välj civilingenjörsprogrammen/högeskole. Koder med understreck väljs bort.
+        .filter(([code, [name]]) => {
+          if (code.includes("_")) return false;
 
-        // Plocka ut programkoden och det första namnet i namnlistan.
+          const isCiving = name.startsWith("Civilingenjörsprogrammet i ");
+          const isHing = name.startsWith("Högskoleingenjörsprogrammet i ");
+
+          if (lengthAnswer === 1) return isHing;   // 3 år -> bara högskoleingenjör
+          if (lengthAnswer === 2) return isCiving; // 5 år -> bara civilingenjör
+          return isCiving || isHing;  })
+       
         .map(([code, [name]]) => ({ code, name }));
 
 // Hämta ämnena för det intresse som eleven valde.
