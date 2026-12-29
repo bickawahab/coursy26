@@ -186,10 +186,9 @@ export default {
 }
 
 .prev-button{
-  position: fixed;
-  bottom: 30px;
-  left: 30px;
-  margin-top: 15px;
+  display: block;
+  margin-top: 30px;
+  margin-bottom: 30px;
   font-size: 15px;
   background-color:white;
   text-decoration: none; /* Ingen understrykning */
