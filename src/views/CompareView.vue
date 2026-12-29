@@ -25,28 +25,19 @@
 
 <div class="comparison">
       <section class="program-field">
-        <h2 v-if="leftProgram">{{ programNames[leftProgram][0] }}</h2>
+<label class="program-label">
+{{ uiLabels.firstProgram }}
 
-        <button v-if="!editingLeft" type="button" @click="openLeftProgram">
-          {{ leftProgram ? uiLabels.changeProgram : uiLabels.chooseProgram }}
-        </button>
+<select class="program-select" v-model="leftProgram">
+<option value="" disabled>
+{{ uiLabels.chooseProgram }}
+</option>
 
-        <template v-else>
-          <select
-            ref="leftProgramSelect"
-            v-model="leftProgram"
-            :aria-label="uiLabels.firstProgram"
-            @change="editingLeft = false"
-        >
-            <option value="" disabled>{{ uiLabels.chooseProgram }}</option>
-            <option v-for="program in programs" :key="program" :value="program">
-              {{ programNames[program][0] }}
-            </option>
-        </select>
-        <button type="button" @click="editingLeft = false">
-          {{ uiLabels.cancelProgramChange }}
-        </button>
-      </template>
+<option v-for="program in programs" :key="program" :value="program">
+  {{ programNames[program][0] }}
+</option>
+</select>
+</label>
 
 <!-- Här börjar ämnesfördelningen för vänster program -->
 
@@ -61,29 +52,19 @@
     </section>
 
     <section class="program-field">
-      <h2 v-if="rightProgram">{{ programNames[rightProgram][0] }}</h2>
+     <label class="program-label">
+{{ uiLabels.secondProgram }}
 
-      <button v-if="!editingRight" type="button" @click="openRightProgram">
-        {{ rightProgram ? uiLabels.changeProgram : uiLabels.chooseProgram }}
-      </button>
+<select class="program-select" v-model="rightProgram">
+<option value="" disabled>
+{{ uiLabels.chooseProgram }}
+</option>
 
-      <template v-else>
-        <select
-          ref="rightProgramSelect"
-          v-model="rightProgram"
-          :aria-label="uiLabels.secondProgram"
-          @change="editingRight = false"
-        >
-          <option value="" disabled>{{ uiLabels.chooseProgram }}</option>
-          <option v-for="program in programs" :key="program" :value="program">
-            {{ programNames[program][0]}}
-          </option>
-        </select>
-        <button type="button" @click="editingRight = false">
-          {{ uiLabels.cancelProgramChange }}
-        </button>
-      </template>
-
+<option v-for="program in programs" :key="program" :value="program">
+  {{ programNames[program][0] }}
+</option>
+</select>
+</label>
 <!-- Här börjar ämnesfördelningen för höger program -->
 
 <div v-if="rightSegments.length">
@@ -271,23 +252,7 @@ computed: {
     getProgramTotalCredits(programCode) {
     return programCode === "TKK1Y" ? 60 : 180;  // för att hantera det specialfallet med TKK1Y som har 60 hp istället för 180 hp
 },
-    async openLeftProgram() {
-        this.editingLeft = true;
-        await this.$nextTick();
 
-        const select = this.$refs.leftProgramSelect;
-        select.focus();
-        select.showPicker?.();
-},
-
-    async openRightProgram() {
-        this.editingRight = true;
-        await this.$nextTick();
-
-        const select = this.$refs.rightProgramSelect;
-        select.focus();
-        select.showPicker?.();
-},
     switchLanguage: function(language) {
       this.lang = language;
       localStorage.setItem( "lang", this.lang ); //sparar språkval i localStorage så att det finns kvar när man navigerar till andra sidor
@@ -383,6 +348,7 @@ computed: {
   align-items: flex-start;
   gap: 150px;
   margin-top: 60px;
+  padding-bottom: 40px;
 
   --comparison-gap: 1.5rem;
   display: grid;
@@ -392,10 +358,54 @@ computed: {
   margin-inline: auto;
 
 }
-
+ .program-field {
+  min-width:0;
+ }
+.program-field h2{
+overflow-wrap: anywhere;
+white-space: normal;
+text-align: center;
+}
+ 
 .comparison-instruction {
   text-align: center;
 }
+.program-label{
+  display: block;
+  font-size: 15px;
+  color: var(--text-muted);
+  text-align:left;
+}
+
+.program-select{
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 15px;
+  margin-top: 10px;
+  margin-bottom: 20px;
+
+  background-color: var(--white);
+  
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+      
+}
+
+.program-select:hover{
+  background-color: var(--accent);
+  border-color: var(--primary);
+}
+
+.program-select:focus{
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
 
 .subject-comparison {
   grid-column: 1 / -1;
