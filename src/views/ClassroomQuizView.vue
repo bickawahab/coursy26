@@ -211,12 +211,31 @@ export default {
       compareProgramsForInterest: function (interest) {
       const programScores = [];
 
+      const lengthAnswers = this.classAnswers[0] || {};
+      const hogskole = Number(lengthAnswers[0] || 0);
+      const civil= Number(lengthAnswers[1] || 0);
+
+      let lengthAnswer = 3;
+      if (hogskole >civil){
+        lengthAnswer = 1;
+      } else if (civil>hogskole){
+        lengthAnswer=2;
+      }
+
       // Object.entries gör om namnfilen till en lista med par av programkod och namnlista.
         const programs = Object.entries(programNames)
 
         // Välj civilingenjörsprogrammen. Koder med understreck väljs bort.
-        .filter(([code, [name]]) =>
-        !code.includes("_") && name.startsWith("Civilingenjörsprogrammet i "))
+        .filter(([code, [name]]) => {
+          if (code.includes("_")) return false;
+
+          const isCiving = name.startsWith("Civilingenjörsprogrammet i ");
+          const isHing = name.startsWith("Högskoleingenjörsprogrammet i ");
+
+          if (lengthAnswer === 1) return isHing;   // 3 år -> bara högskoleingenjör
+          if (lengthAnswer === 2) return isCiving; // 5 år -> bara civilingenjör
+          return isCiving || isHing;               // Spelar ingen roll -> båda
+        })
 
         // Plocka ut programkoden och det första namnet i namnlistan.
         .map(([code, [name]]) => ({ code, name }));

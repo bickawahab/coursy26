@@ -71,9 +71,7 @@
         {{ uiLabels.classroomStartAction }} →
       </button>
 
-      <router-link v-if="pollId" v-bind:to="'/result/' + pollId">
-        {{ uiLabels.showResults }}
-      </router-link>
+      
     </div>
 
   </main>

@@ -105,7 +105,7 @@
         <Check :size="30" />
       </div>
 
-      <h1>{{ uiLabels.ThankForAnswer?.[ThankForAnswerIndex] }}</h1>
+      <h1>{{ uiLabels.ThankForAnswer?.[ThanksMessageIndex] }}</h1>
       <p>{{ uiLabels.WaitingResult }}</p>
 
     </section>

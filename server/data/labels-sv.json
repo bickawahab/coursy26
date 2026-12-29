@@ -75,7 +75,7 @@
 	 "Thanks": "participating",
 	 "PrevQuestion":"Föregående fråga",
 	 
-	 "ThankForAnswer": ["Intressant svar! Nu inväntar vi resten av klassen", "Taggad att se om ni klass svarar tycker samma som dig?",
+	 "ThankForAnswer": ["Intressant svar! Nu inväntar vi resten av klassen", "Taggad att se om ni klass tycker samma som dig?",
 	"Tack för din svar!", "Bra svar!"],
 
 	"WaitingResult": "Väntar på resten av klassen.",
@@ -106,6 +106,8 @@
 "readMorePrograms": "Läs mer om utbildningarna",
 "curiousAboutStudentLife": "Vill du veta mer om studentlivet?",
 "ambassadorContactText": "Du är alltid välkommen att ställa frågor till en studentambassadör."
+
+
     
 
 }
