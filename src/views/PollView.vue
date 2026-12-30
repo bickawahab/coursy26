@@ -150,11 +150,7 @@ export default {
     Check
   },
   data: function () {
-    let playerId = localStorage.getItem("playerId");
-    if (!playerId) {
-      playerId = crypto.randomUUID();
-      localStorage.setItem("playerId", playerId);
-    }
+    const playerId = localStorage.getItem("playerId")
 
     return {
       playerId: playerId,
@@ -195,6 +191,17 @@ export default {
       const saved = localStorage.getItem(`answered_${this.pollId}_${q.id}`);
       if (saved === "true") {
         this.hasAnswered = true;
+      }
+    });
+
+    socket.on("personalAnswers", answers =>{
+      this.personalAnswers = {};
+      for (const[questionId, answerIndex] of Object.entries(answers)){
+        const question = questions.find(q => q.id === Number(questionId));
+
+        if(question && question.a[answerIndex]) {
+          this.personalAnswers[questionId] = question.a[answerIndex].id;
+        }
       }
     });
 

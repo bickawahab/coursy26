@@ -79,29 +79,44 @@ export default {
   name: 'LobbyView',
   components: { UserRound, Clock },
   data: function () {
+    let playerId = localStorage.getItem("playerId");
+    if (!playerId) {
+      playerId = crypto.randomUUID();
+      localStorage.setItem("playerId", playerId);
+    }
+
     return {
       userName: "",
-      pollId: "inactive poll",
-      uiLabels: {},
+      pollId: "",
       joined: false,
-       uiLabels: {},
-      lang: localStorage.getItem("lang") || "en",
-      participants: []
+      playerId: playerId,
+      uiLabels: {},
+      lang: localStorage.getItem("lang") || "en"
+      
     }
   },
   created: function () {
     this.pollId = this.$route.params.id;
     socket.on( "uiLabels", labels => this.uiLabels = labels );
-    socket.on( "participantsUpdate", p => this.participants = p );
     socket.on( "startPoll", () => //lyssnar efter startPoll
     this.$router.push("/poll/" + this.pollId) );
     //navigerar till pollvyn med det aktuella pollid
-    socket.emit( "joinPoll", this.pollId );
+
+    socket.on("lobbyParticipant", participant => {
+      if (participant) {
+        this.userName = participant.name;
+        this.joined = true;
+      }
+    })
+    socket.emit( "joinPoll", {pollId: this.pollId, playerId: this.playerId});
     socket.emit( "getUILabels", this.lang );
   },
   methods: {
     participateInPoll: function () {
-      socket.emit( "participateInPoll", {pollId: this.pollId, name: this.userName} )
+      socket.emit( "participateInPoll", 
+      {pollId: this.pollId, 
+        name: this.userName,
+       playerId: this.playerId} )
       this.joined = true;
     },
      switchLanguage: function(language) {

@@ -1,6 +1,5 @@
 <!-- Skapa klassrum med pollid
  visar pollid och elever som ansluter-->
-
 <template>
   <!-- Navigering -->
   <div class="top-bar">
@@ -70,8 +69,6 @@
       <button v-on:click="startPoll" :disabled="!pollId">
         {{ uiLabels.classroomStartAction }} →
       </button>
-
-      
     </div>
 
   </main>
@@ -90,9 +87,6 @@ export default {
     return {
       lang: localStorage.getItem("lang") || "en",
       pollId: "",
-      question: "",
-      answers: ["", ""],
-      questionNumber: 0,
       pollData: {},
       uiLabels: {},
     }
@@ -106,12 +100,8 @@ export default {
     this.$router.replace({ query: { pollId } }); //lägger till pinkoden i webbadressen
       socket.emit("joinPoll", pollId);
 });
+//elever ansluter
     socket.on( "participantsUpdate", p => this.pollData.participants = p );
-    socket.on( "randomCourseQuestion", question => {
-      this.question = question.q;
-      this.answers = question.a;
-      this.addQuestion();
-    });
     socket.emit( "getUILabels", this.lang );
     
     // Läs Poll-ID:t från adressen, t.ex. /create/?pollId=123456.
@@ -143,18 +133,7 @@ export default {
       socket.emit("startPoll", this.pollId);
       this.$router.push("/classroom/quiz/" + this.pollId);
     },
-    addQuestion: function () {
-      socket.emit("addQuestion", {pollId: this.pollId, q: this.question, a: this.answers } )
-    },
-    getRandomCourseQuestion: function () {
-      socket.emit("getRandomCourseQuestion", this.lang);
-    },
-    addAnswer: function () {
-      this.answers.push("");
-    },
-    runQuestion: function () {
-      socket.emit("runQuestion", {pollId: this.pollId, questionNumber: this.questionNumber})
-    },
+   
      switchLanguage: function(language) {
       this.lang = language;
       localStorage.setItem( "lang", this.lang ); //sparar språkval i localStorage så att det finns kvar när man navigerar till andra sidor

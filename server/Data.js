@@ -1,24 +1,7 @@
 'use strict';
-
 // Store data in an object to keep the global namespace clean. In an actual implementation this would be interfacing a database...
 function Data() {
-  this.polls = {};
-  this.polls['test'] = {
-    lang: "en",
-    questions: [
-      {q: "How old are you?", 
-       a: ["0-13", "14-18", "19-25", "26-35", "36-45","45-"]
-      },
-      {q: "How much do you enjoy coding?", 
-       a: ["1", "2", "3", "4", "5"]
-      }
-    ],
-    answers: [],
-    answeredBy: [],
-    currentQuestion: 0,
-    participants: []
-  }
-}
+  this.polls = {}; }//klassrum, pin som nyckel
 
 /***********************************************
 For performance reasons, methods are added to the
@@ -26,10 +9,12 @@ prototype of the Data object/class
 https://developer.mozilla.org/en-US/docs/Web/JavaScript/Closures
 ***********************************************/
 
+//1. Skapa och hantera klassrum
 Data.prototype.pollExists = function (pollId) {
   return typeof this.polls[pollId] !== "undefined"
-} //om rum redan har pin returneras false
+} //om rum redan har pin returneras true
 
+//skapar ett klassrum
 Data.prototype.createPoll = function(pollId, lang="en", questions=[]) {
   if (!this.pollExists(pollId)) {
     let poll = {};
@@ -37,14 +22,16 @@ Data.prototype.createPoll = function(pollId, lang="en", questions=[]) {
     poll.questions = questions;
     poll.answers = [];
     poll.answeredBy = [];
+    poll.personalAnswers ={}; //vilka som har svarat
     poll.participants = [];
     poll.currentQuestion = 0;              
-    this.polls[pollId] = poll;
+    this.polls[pollId] = poll; //lägg till i serverns samling av klassrum
     console.log("poll created", pollId, poll);
   }
   return this.polls[pollId];
 }
 
+//hämtar befintligt klassrum
 Data.prototype.getPoll = function(pollId) {
   if (this.pollExists(pollId)) {
     return this.polls[pollId];
@@ -52,38 +39,44 @@ Data.prototype.getPoll = function(pollId) {
   return {};
 }
 
-Data.prototype.participateInPoll = function(pollId, name) {
-  console.log("participant will be added to", pollId, name);
+//2. Hantera deltagare
+
+//lägg till deltagare
+Data.prototype.participateInPoll = function(pollId, name, playerId) {
   if (this.pollExists(pollId)) {
-    this.polls[pollId].participants.push({name: name, answers: []})
+    const poll = this.polls[pollId];
+    const existingPlayer = poll.participants.find(
+      player => player.playerId === playerId);
+    
+      if(!existingPlayer){
+        poll.participants.push({
+          name:name,
+          playerId:playerId
+        })
+      }
   }
 }
 
-Data.prototype.getParticipants = function(pollId) {
-  const poll = this.polls[pollId];
-  console.log("participants requested for", pollId);
+Data.prototype.getParticipants = function(pollId, name) {
   if (this.pollExists(pollId)) { 
-    return this.polls[pollId].participants
+    return this.polls[pollId].participants;
   }
   return [];
 }
 
-Data.prototype.addQuestion = function(pollId, q) {
-  if (this.pollExists(pollId)) {
-    this.polls[pollId].questions.push(q);
-  }
-}
-
+//ändra/hämta aktuell fråga
 Data.prototype.activateQuestion = function(pollId, qId = null) {
   if (this.pollExists(pollId)) {
     const poll = this.polls[pollId];
-    if (qId !== null) {
-      poll.currentQuestion = qId;
+    if (qId !== null) { //qId är frågeindex
+      poll.currentQuestion = qId; //om inte null så byter vi fråga
     }
     return poll.questions[poll.currentQuestion];
   }
   return {}
 }
+
+//3.Hantera elevsvar
 // Kollar om spelaren har svarat på frågan så att man inte kan svara flera gånger på samma fråga
 Data.prototype.hasPlayerAnswered = function(pollId, playerId) {
   if (this.pollExists(pollId) && playerId) {
@@ -93,6 +86,48 @@ Data.prototype.hasPlayerAnswered = function(pollId, playerId) {
   }
   return false;
 }
+
+Data.prototype.submitAnswer = function(pollId, answer, playerId) {
+  if (!this.pollExists(pollId) || !playerId) {
+    return false;}
+
+    const poll = this.polls[pollId];
+    const question = poll.questions[poll.currentQuestion];
+
+    if (!question || !Number.isInteger(answer) || answer < 0 || answer >= question.a.length) {
+      return false;
+    }
+    // Om spelaren redan har svarat på nuvarande fråga: avbryt och returnera false
+    if (this.hasPlayerAnswered(pollId, playerId)) {
+      return false;
+    }
+    // Registrera att spelaren nu har svarat på denna fråga
+    if (!poll.answeredBy[poll.currentQuestion]) {
+        poll.answeredBy[poll.currentQuestion] = new Set();
+       }
+    poll.answeredBy[poll.currentQuestion].add(playerId);
+    
+
+    //skapar ett svarobjekt om elev inte har sedan sparar vi aktuellt svar
+    if (!poll.personalAnswers[playerId]){
+        poll.personalAnswers[playerId] = {};
+      }
+    poll.personalAnswers[playerId][question.id] = answer;
+    
+
+    if(!poll.answers[poll.currentQuestion]){
+      poll.personalAnswers[playerId] ={};
+    }
+    poll.personalAnswers[playerId][question.id] = answer;
+
+    if (!poll.answers[poll.currentQuestion]){
+      poll.answers[poll.currentQuestion]= {};
+    }
+    const answers = poll.answers[poll.currentQuestion];
+    answers[answer] = ( answers[answer] || 0) + 1;
+    return true;
+    }
+  
 
 //svar för aktuella frågan multi
 Data.prototype.getSubmittedAnswers = function(pollId) {
@@ -105,7 +140,9 @@ Data.prototype.getSubmittedAnswers = function(pollId) {
   }
   return {}
 }
-//alla svar multi
+//4. hämta resultat
+
+//hela klassens svar
     Data.prototype.getAllSubmittedAnswers = function(pollId){
     if (this.pollExists(pollId)){
      return this.polls[pollId].answers;
@@ -113,44 +150,12 @@ Data.prototype.getSubmittedAnswers = function(pollId) {
       return []
     }
 
-Data.prototype.submitAnswer = function(pollId, answer, playerId) {
-  if (this.pollExists(pollId)) {
-    const poll = this.polls[pollId];
-
-    // Om spelaren redan har svarat på nuvarande fråga: avbryt och returnera false
-    if (playerId && this.hasPlayerAnswered(pollId, playerId)) {
-      console.log("Spelare", playerId, "har redan svarat på fråga", poll.currentQuestion);
-      return false;
-    }
-
-    // Registrera att spelaren nu har svarat på denna fråga
-    if (playerId) {
-      if (!poll.answeredBy[poll.currentQuestion]) {
-        poll.answeredBy[poll.currentQuestion] = new Set();
-      }
-      poll.answeredBy[poll.currentQuestion].add(playerId);
-    }
-
-    let answers = poll.answers[poll.currentQuestion];
-    // skapa svarsobjekt ifall inget svar har skickats
-    if (typeof answers !== 'object') {
-      answers = {};
-      answers[answer] = 1;
-      poll.answers[poll.currentQuestion] = answers;
-    }
-    // skapa svarsegenskap ifall det specifika svaret ännu inte har skickats
-    else if (typeof answers[answer] === 'undefined') {
-      answers[answer] = 1;
-    }
-    // om egenskapen redan existerar, öka antalet
-    else {
-      answers[answer] += 1;
-    }
-
-    console.log("answers looks like ", answers, typeof answers);
-    return true;
+//specik eleves svar
+Data.prototype.getPersonalAnswers = function(pollId, playerId) {
+  if (this.pollExists(pollId)){
+    return this.polls[pollId].personalAnswers[playerId] || {};
   }
-  return false;
+  return {};
 }
 
 export { Data };

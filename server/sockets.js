@@ -6,13 +6,10 @@ const { subjectsByInterest } = JSON.parse(
 
 function sockets(io, socket, data, staticData) {
   
-  socket.on('getUILabels', function(lang) {
+    socket.on('getUILabels', function(lang) {
     socket.emit('uiLabels', staticData.getUILabels(lang));
   });
 
-  socket.on('getRandomCourseQuestion', function(lang) {
-    socket.emit('randomCourseQuestion', staticData.getRandomCourseQuestion(lang));
-  });
 //lyssnar efter event med namn createPoll
   socket.on("createPoll", function ({ lang }) {
     let pollId;//variabel
@@ -25,34 +22,42 @@ function sockets(io, socket, data, staticData) {
   socket.emit("pollData", poll, pollId); //skickar tbx till createview ett klassrumsobjekt samt pollID
   });
 
-  socket.on('addQuestion', function(d) {
-    data.addQuestion(d.pollId, {q: d.q, a: d.a});
-    socket.emit('questionUpdate', data.activateQuestion(d.pollId));
-  });
-  
 socket.on('checkPoll', function(pollId, callback) {
     callback(data.pollExists(pollId));
 });
 
 
-socket.on('joinPoll', function(d) {
   // Hantera både om det kommer en sträng (lärarvyn) eller ett objekt (elevvyn)
+socket.on('joinPoll', function(d) {
   const pollId = typeof d === 'string' ? d : d.pollId;
   const playerId = typeof d === 'object' ? d.playerId : null;
+  
+  if (playerId){
+    const participant = data.getParticipants(pollId).find(
+      player => player.playerId === playerId
+    );
+    socket.emit("lobbyParticipant", participant || null)
+  }
 
   socket.join(pollId);
   socket.emit("participantsUpdate", data.getParticipants(pollId));
   socket.emit('questionUpdate', data.activateQuestion(pollId));
   socket.emit('submittedAnswersUpdate', data.getSubmittedAnswers(pollId));
+  const poll = data.getPoll(pollId);
+  socket.emit("currentQuestionIndex", poll.currentQuestion);
 
   // Om en elev återansluter och redan har svarat på frågan, säg till frontend
   if (playerId && data.hasPlayerAnswered(pollId, playerId)) {
     socket.emit('alreadyAnswered');
   }
+ if (playerId) {
+  socket.emit("personalAnswers",
+    data.getPersonalAnswers(pollId, playerId));
+ };
 });
 
   socket.on('participateInPoll', function(d) {
-    data.participateInPoll(d.pollId, d.name);
+    data.participateInPoll(d.pollId, d.name, d.playerId);
     io.to(d.pollId).emit('participantsUpdate', data.getParticipants(d.pollId));
   });
   socket.on('startPoll', function(pollId) {

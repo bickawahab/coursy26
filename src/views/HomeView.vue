@@ -1,6 +1,4 @@
 <!-- Första sidan på hemsidan -->
-
-
 <template>
   <div class="home-page">
 

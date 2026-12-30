@@ -1,5 +1,4 @@
 <!--hantera quizfrågor i klassrummet-->
-
 <template>
 
   <!-- Navigering -->
@@ -176,6 +175,9 @@ export default {
     socket.emit( "getUILabels", this.lang );
     socket.on( "participantsUpdate", p => {this.participants = p } ); //lyssnar uppdatering deltagarlistan
     socket.on( "submittedAnswersUpdate", sa => {this.submittedAnswers = sa || {}} ); //lyssnar uppdatering av svaren, || för att undvika undefined
+    socket.on("currentQuestionIndex", index =>{
+      this.currentQuestionIndex = index;
+    })
     socket.on('classAnswers', answers => {
     this.classAnswers =answers;
   console.log("klassens samtliga svar:",this.classAnswers);
@@ -184,7 +186,7 @@ export default {
    
     this.pollId = this.$route.params.id;
     socket.emit("joinPoll", this.pollId)
-    this.sendQuestion(); //skicka första frågan när komponenten skapas
+    
   },
 
   computed: {
