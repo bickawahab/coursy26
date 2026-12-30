@@ -20,13 +20,13 @@ Data.prototype.createPoll = function(pollId, lang="en", questions=[]) {
     let poll = {};
     poll.lang = lang;  
     poll.questions = questions;
-    poll.answers = [];
+    poll.answers = questions.map(()=> ({})); //så inte kraschar om någon inte svarar 
     poll.answeredBy = [];
     poll.personalAnswers ={}; //vilka som har svarat
     poll.participants = [];
     poll.currentQuestion = 0;              
     this.polls[pollId] = poll; //lägg till i serverns samling av klassrum
-    console.log("poll created", pollId, poll);
+    poll.phase = "lobby";
   }
   return this.polls[pollId];
 }
@@ -76,6 +76,14 @@ Data.prototype.activateQuestion = function(pollId, qId = null) {
   return {}
 }
 
+Data.prototype.setPhase = function (pollId, phase){
+  if (this.pollExists(pollId)) {
+     this.polls[pollId].phase = phase;
+     return true;
+  }
+  return false;
+}
+
 //3.Hantera elevsvar
 // Kollar om spelaren har svarat på frågan så att man inte kan svara flera gånger på samma fråga
 Data.prototype.hasPlayerAnswered = function(pollId, playerId) {
@@ -113,12 +121,7 @@ Data.prototype.submitAnswer = function(pollId, answer, playerId) {
         poll.personalAnswers[playerId] = {};
       }
     poll.personalAnswers[playerId][question.id] = answer;
-    
-
-    if(!poll.answers[poll.currentQuestion]){
-      poll.personalAnswers[playerId] ={};
-    }
-    poll.personalAnswers[playerId][question.id] = answer;
+  
 
     if (!poll.answers[poll.currentQuestion]){
       poll.answers[poll.currentQuestion]= {};

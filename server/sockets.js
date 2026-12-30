@@ -54,6 +54,10 @@ socket.on('joinPoll', function(d) {
   socket.emit("personalAnswers",
     data.getPersonalAnswers(pollId, playerId));
  };
+ socket.emit("pollPhase", poll.phase)
+ if (!playerId && (poll.phase === "finished" || poll.phase === "unlocked")){
+  socket.emit("classAnswers", data.getAllSubmittedAnswers(pollId));
+ }
 });
 
   socket.on('participateInPoll', function(d) {
@@ -61,25 +65,30 @@ socket.on('joinPoll', function(d) {
     io.to(d.pollId).emit('participantsUpdate', data.getParticipants(d.pollId));
   });
   socket.on('startPoll', function(pollId) {
+    if (!data.setPhase(pollId, "question")) return;
     io.to(pollId).emit('startPoll');
   })
   socket.on('runQuestion', function(d) {
+    if (!data.setPhase(d.pollId, "question")) return;
     let question = data.activateQuestion(d.pollId, d.questionNumber);
     io.to(d.pollId).emit('questionUpdate', question);
     io.to(d.pollId).emit('submittedAnswersUpdate', data.getSubmittedAnswers(d.pollId));
   });
 
   socket.on('closeQuestion', function(d) {
+    if (!data.setPhase(d.pollId, "results")) return;
   io.to(d.pollId).emit('questionClosed');
 });
 
  socket.on('endQuiz', function(d) {
+  if (!data.setPhase(d.pollId, "finished")) return;
   const answers = data.getAllSubmittedAnswers(d.pollId);
   socket.emit('classAnswers', answers);
   io.to(d.pollId).emit('quizEnded');
 });
 
 socket.on('unlockResults', function(d) {
+  if (!data.setPhase(d.pollId, "unlocked")) return;
   io.to(d.pollId).emit('resultsUnlocked');
 });
 

@@ -218,7 +218,12 @@ export default {
     socket.on("resultsUnlocked", () => {
       this.resultsUnlocked = true;
     });
-
+  
+    socket.on("pollPhase", phase => {
+     this.questionClosed = phase === "results";
+     this.quizFinished = phase === "finished" || phase === "unlocked";
+     this.resultsUnlocked = phase === "unlocked";
+    });
     socket.emit("getUILabels", this.lang);
     socket.emit("joinPoll", { pollId: this.pollId, playerId: this.playerId });
   },

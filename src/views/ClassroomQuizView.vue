@@ -22,7 +22,7 @@
 
   <main class="teacher-quiz">
 
-    <div v-if="currentQuestion">
+    <div v-if="currentQuestion && !quizFinished">
 
       <!-- Visar hur långt klassen kommit -->
       <div class="quiz-progress">
@@ -166,13 +166,19 @@ export default {
       showResults: false,
       classAnswers: [], //alla klassens svar
       classProgram: "" ,//klassens matching
-      resultUnlocked: false //om eleverna kan se sina svar
+      resultUnlocked: false,//om eleverna kan se sina svar
+      quizFinished: false,
     }
   },
 
   created: function () {
     socket.on( "uiLabels", labels => this.uiLabels = labels );
     socket.emit( "getUILabels", this.lang );
+    socket.on("pollPhase", phase => {
+      this.showResults = phase === "results";
+      this.quizFinished = phase === "finished" || phase === "unlocked";
+      this.resultUnlocked = phase === "unlocked";
+    })
     socket.on( "participantsUpdate", p => {this.participants = p } ); //lyssnar uppdatering deltagarlistan
     socket.on( "submittedAnswersUpdate", sa => {this.submittedAnswers = sa || {}} ); //lyssnar uppdatering av svaren, || för att undvika undefined
     socket.on("currentQuestionIndex", index =>{
